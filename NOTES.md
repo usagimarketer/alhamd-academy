@@ -181,3 +181,4 @@ Repo ka suggested layout:
 - 2026-11-19: New home card + top-nav item 'Official Board Links' (🌐 icon): Result, Roll No Slip/Date Sheet, Model Papers & Syllabus, Rechecking, Document Verification — all open bisesargodha.edu.pk in new tab.
 - 2026-11-19: Footer disclaimer added: 'Not affiliated with any board. Official BISE links open on bisesargodha.edu.pk.'
 - 2026-12-15: PROJECT_CONTEXT sections 1-3 refreshed (10 cards, NAV=SITE, exclusive accordion, search, Smart Syllabus re-added).
+- 2026-12-15: PERFORMANCE RULES added to PROJECT_CONTEXT section 5 (standing rules, Lighthouse mobile >= 90).
