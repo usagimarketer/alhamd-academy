@@ -182,3 +182,4 @@ Repo ka suggested layout:
 - 2026-11-19: Footer disclaimer added: 'Not affiliated with any board. Official BISE links open on bisesargodha.edu.pk.'
 - 2026-12-15: PROJECT_CONTEXT sections 1-3 refreshed (10 cards, NAV=SITE, exclusive accordion, search, Smart Syllabus re-added).
 - 2026-12-15: PERFORMANCE RULES added to PROJECT_CONTEXT section 5 (standing rules, Lighthouse mobile >= 90).
+- 2026-12-15: Smart Search: SEARCH_SYN synonyms, Urdu/Arabic digit normalization, 1-char typo tolerance (lev), quick chips (focus), 'Did you mean' (lev<=2); index = SITE links + books + notes + past papers; click handling delegated (no per-item listeners). Lighthouse mobile 98.

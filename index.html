@@ -358,6 +358,12 @@ html, body{ overflow-x: hidden; max-width: 100vw; width: 100%; }
 .upd-tag.pdf{background:#dbeafe;color:#1d4ed8}
 .upd-tag.press{background:#212226;color:#fff}
 @media(max-width:768px){.upd-strip{scroll-snap-type:x mandatory}.upd{scroll-snap-align:start}}
+.search-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.search-container .search-chips{position:absolute;top:100%;left:0;right:0;z-index:20;padding:8px 0 4px;background:var(--bg)}
+.chip{padding:6px 12px;border-radius:20px;background:var(--card);border:1px solid var(--ln);font-size:13px;color:var(--mu);cursor:pointer}
+.chip:hover{border-color:var(--pr);color:var(--pr)}
+.search-container .search-chips{display:none}
+.search-container:focus-within .search-chips{display:flex}
 </style>
 </head>
 <body>
@@ -623,55 +629,77 @@ function openTextBooks(){
  go('notes');window.scrollTo(0,0);
 }
 const INFO=t=>()=>{if(!NOTES[t])NOTES[t]={};openNotes([t])};
-/* ===== Global search with autocomplete ===== */
+/* ===== Global search with autocomplete (smart: synonyms, digits, typo-tolerance) ===== */
+const SEARCH_SYN = {
+  book:'textbook book kitab', books:'textbook book kitab', kitab:'book textbook',
+  paper:'past paper model paper', papers:'past paper model paper pastpapers', pastpaper:'past paper', pastpapers:'past paper',
+  syllabus:'smart syllabus 2027', course:'syllabus',
+  notes:'class notes', guide:'notes',
+  pairing:'class pairing scheme', scheme:'class pairing scheme',
+  result:'class result',
+  test:'test series', series:'test series'
+};
+const SEARCH_STOP = {class:1};
+let SRES = [], SIDX = null;
+const sNorm = s => String(s).toLowerCase().replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).trim();
+const lev = (a,b,max) => {
+  if (Math.abs(a.length-b.length) > max) return max+1;
+  let p = [...Array(b.length+1).keys()];
+  for (let i=1;i<=a.length;i++) { const c=[i]; let m=i;
+    for (let j=1;j<=b.length;j++) { c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); if (c[j]<m) m=c[j]; }
+    if (m>max) return max+1; p=c; }
+  return p[b.length];
+};
+const sIndex = () => {
+  if (SIDX) return SIDX;
+  SIDX = []; const seen = {};
+  const add = (text, extra, action) => { const k=text.toLowerCase(); if (seen[k]) return; seen[k]=1;
+    const hay=sNorm(text+' '+extra); SIDX.push({text, hay, tok:hay.split(/[^a-z0-9؀-ۿ]+/).filter(Boolean), action}); };
+  SITE.forEach(c => c.l.forEach(([n,fn]) => add(n, c.t, fn)));
+  for (const cls in BOOKS) for (const sub in BOOKS[cls]) add(BOOKS[cls][sub].title || (cls+' '+sub), cls+' '+sub+' book textbook kitab', () => openBook(BOOKS[cls][sub]));
+  ['9th','10th','11th','12th'].forEach(c => {
+    add(c+' Class Notes', '', INFO(c+' Class Notes'));
+    Object.keys(BOOKS[c+' Text Book'] || {}).forEach(sub => add(c+' '+sub+' Past Papers', 'past paper pastpapers', () => openPastPapers(c, sub)));
+  });
+  return SIDX;
+};
+const sTerms = w => (SEARCH_SYN[w] || SEARCH_SYN[w.replace(/s$/,'')] || '').split(' ').filter(t => t && !SEARCH_STOP[t] && t !== w);
+const sWord = (e, w) => e.hay.includes(w) ? 2 : sTerms(w).some(t => e.hay.includes(t)) ? 1 : (w.length >= 5 && e.tok.some(t => lev(w,t,1) <= 1)) ? 0.5 : 0;
 document.addEventListener('input', function(e) {
   if (e.target.id !== 'globalSearch') return;
-  const query = e.target.value.toLowerCase().trim();
+  const query = sNorm(e.target.value);
   const resBox = document.getElementById('searchResults');
   
   if (query.length < 2) { resBox.style.display = 'none'; return; }
   
-  let results = [];
-  // Search Books
-  for (const cls in BOOKS) {
-    for (const sub in BOOKS[cls]) {
-      const title = BOOKS[cls][sub].title || (cls + ' ' + sub);
-      if (title.toLowerCase().includes(query)) {
-        results.push({ text: title, action: () => openBook(BOOKS[cls][sub]) });
-      }
-    }
-  }
-  // Search Notes/Past Papers
-  ['9th Class Notes', '10th Class Notes', '11th Class Notes', '12th Class Notes'].forEach(n => {
-     if(n.toLowerCase().includes(query)) results.push({ text: n, action: INFO(n) });
-  });
-
-  // Search Past Papers ("9th Physics Past Papers")
   const words = query.split(/\s+/);
-  ['9th', '10th', '11th', '12th'].forEach(c => {
-    Object.keys(BOOKS[c + ' Text Book'] || {}).forEach(sub => {
-      const label = c + ' ' + sub + ' Past Papers';
-      if (words.every(w => label.toLowerCase().includes(w))) {
-        results.push({ text: label, action: () => openPastPapers(c, sub) });
-      }
-    });
-  });
+  const results = sIndex().map(en => { let t = 0;
+    for (const w of words) { const s = sWord(en, w); if (!s) return null; t += s; }
+    return {text: en.text, action: en.action, score: t}; })
+    .filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 8);
+  SRES = results;
 
   // Render Results
   if (results.length > 0) {
-    resBox.innerHTML = results.slice(0, 8).map((r, i) => `<div class="search-item" data-idx="${i}">${r.text}</div>`).join('');
+    resBox.innerHTML = results.map((r, i) => `<div class="search-item" data-idx="${i}">${esc(r.text)}</div>`).join('');
     resBox.style.display = 'block';
-    resBox.querySelectorAll('.search-item').forEach((el, i) => {
-      el.onclick = () => { results[i].action(); resBox.style.display = 'none'; document.getElementById('globalSearch').value = ''; };
-    });
   } else {
-    resBox.innerHTML = '<div class="search-item" style="color:var(--mu)">No results found</div>';
+    let best = null, bd = 3;
+    if (query.length >= 4) for (const cls in BOOKS) for (const sub in BOOKS[cls]) {
+      [BOOKS[cls][sub].title || (cls+' '+sub), sub, cls.split(' ')[0]+' '+sub].forEach(c => { const d = lev(query, sNorm(c), 2); if (d < bd) { bd = d; best = c; } });
+    }
+    resBox.innerHTML = '<div class="search-item" style="color:var(--mu)">No results found</div>' +
+      (best ? `<div class="search-item sdym" data-q="${esc(best)}">Did you mean: <b>${esc(best)}</b>?</div>` : '');
     resBox.style.display = 'block';
   }
 });
 
 // Hide search results when clicking outside
 document.addEventListener('click', function(e) {
+  const rb = document.getElementById('searchResults'), inp = document.getElementById('globalSearch');
+  const si = e.target.closest('#searchResults .search-item[data-idx]'), qd = e.target.closest('#searchResults .sdym, .search-chips .chip');
+  if (si && SRES[+si.dataset.idx]) { SRES[+si.dataset.idx].action(); rb.style.display = 'none'; inp.value = ''; return; }
+  if (qd && inp) { inp.value = qd.dataset.q; inp.dispatchEvent(new Event('input', {bubbles:true})); inp.focus(); return; }
   if (!e.target.closest('.search-container')) {
     const resBox = document.getElementById('searchResults');
     if (resBox) resBox.style.display = 'none';
@@ -752,6 +780,7 @@ function buildSite(){const top=$('.top');top.className='top dk';
        <div class="search-container" style="margin-bottom: 20px; position: relative;">
   <input type="text" id="globalSearch" class="search-input" placeholder="🔍 Search books, notes, past papers..." autocomplete="off">
   <div id="searchResults" class="search-results" style="display:none;"></div>
+  <div class="search-chips"><div class="chip" role="button" tabindex="0" data-q="9th Math Book">9th Math Book</div><div class="chip" role="button" tabindex="0" data-q="10th Chemistry Book">10th Chemistry Book</div><div class="chip" role="button" tabindex="0" data-q="10th Past Papers">10th Past Papers</div><div class="chip" role="button" tabindex="0" data-q="Smart Syllabus 2027">Smart Syllabus 2027</div><div class="chip" role="button" tabindex="0" data-q="Model Papers">Model Papers</div><div class="chip" role="button" tabindex="0" data-q="Pairing Schemes">Pairing Schemes</div></div>
 </div>
        <div class="hg">${SITE.map((c,i)=>card(c,i)).join('')}</div>
        <div class="ftr">AlHamd Online Academy &bull; Sir USama (MS Mathematics) &bull; Not affiliated with any board. Official BISE links open on bisesargodha.edu.pk.</div>
