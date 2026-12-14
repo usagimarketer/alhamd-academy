@@ -2,15 +2,14 @@
 
 Owner: Sir USama (MS Mathematics, Punjab). Languages: Roman Urdu + English.
 Repo: `usagimarketer/alhamd-academy` (branch `main`) · Live: https://usagimarketer.github.io/alhamd-academy
-Last updated: 2026-11-14 · Also see `NOTES.md` (running change log + TODO).
+Last updated: 2026-11-19 · Also see `NOTES.md` (running change log + TODO).
 
 ## 0. Latest changes (quick list, newest state)
-- **UI/UX:** mobile speed optimised (no blur, solid white cards on mobile); home category cards are collapsible **accordions on all devices**; the **Sidebar is removed completely**; home cards match the top menu (Text Books, Notes, Pairing Schemes, Test Series, Past Papers, Results).
-- **Features:** global **Search bar** on Home (searches Book titles + 9th–12th Class Notes; also Past Papers ("9th Physics Past Papers"), max 8 results, no Enter key); **Paper Maker app deleted** (not just hidden) and replaced by a Top Nav dropdown: **Paid = WhatsApp link, Free = PaperDesk link**.
-- **Pending:** real Google Drive links + cover images for the remaining books, and real Past Paper links (`PP_LINKS`, still `#` placeholders).
-
-- **Home cards (order):** Smart Syllabus 2027 (9th–12th Drive links, NEW badge), Pairing Schemes, Model Papers, Test Series, Text Books (Punjab only), Notes, Past Papers, Results, Paper Maker (Paid WhatsApp + Free PaperDesk), Official Board Links (BISE Sargodha). Exclusive accordion; uniform grid.
-- **Latest Updates strip** above the search bar, driven by the `UPDATES` array. Footer has a "not affiliated with any board" disclaimer.
+- UI/UX: mobile speed optimised (no blur, solid white cards on mobile); home cards are collapsible accordions on all devices; Sidebar CSS/wrapper still present but dead (not rendered). Home = hero + Latest Updates strip + search bar + 10 accordion cards + footer.
+- Home cards (SITE = NAV order): Smart Syllabus 2027, Pairing Schemes, Model Papers, Test Series, Text Books, Notes, Past Papers, Results, Paper Maker, Official Board Links.
+- Features: global Search bar on Home (searches Books + Notes + Past Papers); Paper Maker menu = Paid (WhatsApp) + Free (PaperDesk); Latest Updates strip (UPDATES array, top of home); Official Board Links card (BISE Sargodha links in new tab); footer disclaimer.
+- Real links present: 9th Math + 10th Chemistry books, Smart Syllabus 9th-12th, 9th/10th Math Pairing, 10th Math Model Papers, BISE Sargodha official links.
+- Pending: remaining ~31 book Drive url/view + covers; real PP_LINKS past-paper links (all '#'); add/edit/delete UI for Notes/Pairing/Test Series/Past Papers; global view/download counters (needs backend).
 
 ## 1. Project overview
 - Single-file static site: **`index.html`** (plain HTML + CSS + JS, no frameworks), plus `images/` (`logo.jpg`, `9th-math-cover.jpg`, `10th-chemistry-cover.webp`), `NOTES.md`, `README.md`.
@@ -35,10 +34,10 @@ Last updated: 2026-11-14 · Also see `NOTES.md` (running change log + TODO).
 - Consequence: **"Smart Syllabus Exam 2027" (9th and 11th Drive download links) existed only in the sidebar and is now gone from the site.** The links are in git history (commit `290bb0e`); re-add as a card/menu item if the owner wants it.
 
 ## 4. Pending tasks / what's next
-1. Fill real **Google Drive links** (`url` + `view`) for the remaining Text Books in `BOOKS` (about 31 have empty links; the user is adding them manually; 9th/11th Math and 10th Chemistry etc. are done).
-2. Add **cover images** to `images/` and set `cover:'./images/<name>.webp'` for all books (only 9th Math and 10th Chemistry have covers).
-3. Fill **`PP_LINKS`** with real Past Paper links (everything is a `#` placeholder now).
-4. Smart Syllabus links are now present (done). Optional: global view/download counters (needs a backend), Free Service page.
+1. Remaining ~31 Text Books: real Google Drive links (`url` + `view`) in `BOOKS` + cover images in `images/` (`cover:'./images/<name>.webp'`).
+2. Real Past Paper links in `PP_LINKS` (all `#` now; `PAST_PAPERS_LINKS` is an empty object and takes priority when filled).
+3. Add/edit/delete UI for Notes, Pairing, Test Series and Past Papers links.
+4. Optional: global view/download counters (needs a backend).
 
 ## 5. CRITICAL RULES (always follow)
 - Replies short; show only changed lines. **Never send zip files or whole HTML files.**

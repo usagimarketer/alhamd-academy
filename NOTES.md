@@ -174,3 +174,9 @@ Repo ka suggested layout:
 - 2026-11-19: 10th Model Papers > Mathematics ka Drive link add (openNotes mein, Pairing wale block ke baad; NOTES object mein is naam ki entry nahi thi).
 - 2026-12-15: Bugfix: PAST_PAPERS_LINKS khali (dummy 404 links hata), bk-tag click ab sirf toast (page nahi chhodta), Past Papers breadcrumb INFO('<cls> Class Past Papers').
 - 2026-12-15: Latest Updates strip (UPDATES), Official Board Links card (🌐), footer disclaimer, upd-strip CSS; PROJECT_CONTEXT synced.
+- 2026-11-19: Fixed PAST_PAPERS_LINKS dummy 9th_Physics 2026 links (now empty object -> '#' placeholder + toast).
+- 2026-11-19: openBook() .bk-tag click now shows toast('Tag: X') instead of calling #sri.oninput (was jumping to home).
+- 2026-11-19: openPastPapers() breadcrumb key fixed: INFO('<cls> Past Papers') -> INFO('<cls> Class Past Papers').
+- 2026-11-19: Home 'Latest Updates' strip added (UPDATES array, 4 items: date sheet, Smart Syllabus, Model Papers, Result). Horizontal scroll on mobile.
+- 2026-11-19: New home card + top-nav item 'Official Board Links' (🌐 icon): Result, Roll No Slip/Date Sheet, Model Papers & Syllabus, Rechecking, Document Verification — all open bisesargodha.edu.pk in new tab.
+- 2026-11-19: Footer disclaimer added: 'Not affiliated with any board. Official BISE links open on bisesargodha.edu.pk.'
