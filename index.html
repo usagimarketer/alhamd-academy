@@ -383,7 +383,7 @@ function dId(u){const m=String(u).match(/\/d\/([\w-]+)/)||String(u).match(/[?&]i
 function openPastPapers(cls, subject) {
   const currentYear = PP_YEARS[0];
   let html = `<div class="card">
-    <div class="nbc"><button class="bcb" onclick="go('home')">Home</button> › <button class="bcb" onclick="INFO('${cls} Past Papers')()">Past Papers</button> › ${cls} ${subject}</div>
+    <div class="nbc"><button class="bcb" onclick="go('home')">Home</button> › <button class="bcb" onclick="INFO('${cls} Class Past Papers')()">Past Papers</button> › ${cls} ${subject}</div>
     <h1 style="color:var(--tx); margin-bottom:20px;">${cls} ${subject} - Past Papers</h1>`;
 
   // Year Tabs
@@ -504,21 +504,7 @@ const PP_BOARDS = ['BWP', 'LHR', 'SGD', 'GUJ', 'RWP', 'MTN', 'SWL', 'FBD', 'DGK'
 const PP_LINKS = {
   // '9th|Urdu|2026|BWP': 'https://drive.google.com/...',
 };
-const PAST_PAPERS_LINKS = {
-  '9th_Physics': {
-    '2026': {
-      'BWP': 'https://drive.google.com/...', // dummy link for now
-      'LHR': 'https://drive.google.com/...',
-      'SGD': 'https://drive.google.com/...',
-      'GUJ': 'https://drive.google.com/...',
-      'RWP': 'https://drive.google.com/...',
-      'MTN': 'https://drive.google.com/...',
-      'SWL': 'https://drive.google.com/...',
-      'FBD': 'https://drive.google.com/...',
-      'DGK': 'https://drive.google.com/...'
-    }
-  }
-};
+const PAST_PAPERS_LINKS = {};
 const ppUrl = (cls, subject, year, board) => {
   const d = PAST_PAPERS_LINKS[cls+'_'+subject];
   return (d && d[year] && d[year][board]) || PP_LINKS[cls+'|'+subject+'|'+year+'|'+board] || '#';
@@ -611,7 +597,7 @@ function openBook(b){
  const bkD=$('#bkD');if(bkD)bkD.onclick=()=>toast('The download link will be available soon.');
  const bkE=$('#bkE');if(bkE)bkE.onclick=async()=>{try{await navigator.clipboard.writeText('<iframe src="'+b.url+'" width="100%" height="600" style="border:0"></iframe>');toast('Embed code copy ho gaya')}catch(e){}};
  $('#bkR').onclick=()=>{location.href='mailto:alhamdonlineacademy30@gmail.com?subject='+encodeURIComponent('Report: '+b.title)};
- box.querySelectorAll('.bk-tag').forEach(t=>t.onclick=()=>{const si=$('#sri');if(si){si.hidden=false;si.value=t.textContent;si.oninput()}});
+ box.querySelectorAll('.bk-tag').forEach(t=>t.onclick=()=>toast('Tag: '+t.textContent));
  go('notes');window.scrollTo(0,0);
 }
 function openTextBooks(){

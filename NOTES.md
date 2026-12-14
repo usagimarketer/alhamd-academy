@@ -172,3 +172,4 @@ Repo ka suggested layout:
 - 2026-11-15: Smart Syllabus 12th ka asli Drive link add (ab 9th/10th/11th/12th sab links lage).
 - 2026-11-17: 10th Class Pairing > Mathematics ka Drive link add (openNotes mein, 9th wale block ke baad).
 - 2026-11-19: 10th Model Papers > Mathematics ka Drive link add (openNotes mein, Pairing wale block ke baad; NOTES object mein is naam ki entry nahi thi).
+- 2026-12-15: Bugfix: PAST_PAPERS_LINKS khali (dummy 404 links hata), bk-tag click ab sirf toast (page nahi chhodta), Past Papers breadcrumb INFO('<cls> Class Past Papers').
