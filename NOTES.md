@@ -180,3 +180,4 @@ Repo ka suggested layout:
 - 2026-11-19: Home 'Latest Updates' strip added (UPDATES array, 4 items: date sheet, Smart Syllabus, Model Papers, Result). Horizontal scroll on mobile.
 - 2026-11-19: New home card + top-nav item 'Official Board Links' (🌐 icon): Result, Roll No Slip/Date Sheet, Model Papers & Syllabus, Rechecking, Document Verification — all open bisesargodha.edu.pk in new tab.
 - 2026-11-19: Footer disclaimer added: 'Not affiliated with any board. Official BISE links open on bisesargodha.edu.pk.'
+- 2026-12-15: PROJECT_CONTEXT sections 1-3 refreshed (10 cards, NAV=SITE, exclusive accordion, search, Smart Syllabus re-added).
