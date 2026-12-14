@@ -187,3 +187,4 @@ Repo ka suggested layout:
 - 2026-11-19: Student Tools page (p-tools). Tool 1: Math Symbol Keyboard — 5 categories, tap-to-copy. Zero deps, ~2 KB. Home card 'Student Tools' 🧮.
 - 2026-11-19: STUDENT TOOLS RULES added to PROJECT_CONTEXT section 5 (zero ext scripts/fonts/global listeners, own <section> per tool, scoped CSS at end, 44px targets, Lighthouse >= 90).
 - 2026-11-19: Student Tools — Tool 2: Quadratic Solver (ax²+bx+c=0). Shows discriminant, nature of roots, exact + decimal roots (complex supported), vertex, axis, factorised form. Zero deps, ~2 KB. Reached from Student Tools card. Own section p-quad (#qsb).
+- 2026-11-19: Student Tools — Tool 3: Scientific Calculator. Basic + scientific ops (sin/cos/tan, log, ln, √, x^y, x², π, e, (), %, ±), DEG/RAD toggle, safe evaluation (own tokenizer + recursive-descent parser; no eval/new Function at all). Zero deps, ~6 KB. Own section p-calc (#clb). Reached from Student Tools card.
