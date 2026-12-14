@@ -370,6 +370,17 @@ html, body{ overflow-x: hidden; max-width: 100vw; width: 100%; }
 .sym-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px}
 .sym-btn{min-height:44px;font-size:20px;border-radius:10px;border:1px solid var(--ln);background:var(--card);color:var(--tx);cursor:pointer;transition:.15s}
 .sym-btn:hover,.sym-btn:active{background:var(--accent-light);border-color:var(--pr);color:var(--pr);transform:translateY(-2px)}
+.qs-in{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.qs-in input{width:100%;min-height:44px;padding:12px;border:1.5px solid rgba(37,99,235,.25);border-radius:12px;background:var(--card);color:var(--tx);font:inherit;text-align:center;font-size:16px}
+.qs-in input:focus{outline:2px solid var(--pr);border-color:transparent}
+.qs-acts{display:flex;gap:10px;margin-bottom:14px}
+.qs-out{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.qs-out[hidden]{display:none}
+.qs-line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--ln)}
+.qs-line:last-child{border-bottom:0}
+.qs-line b{color:var(--mu);font-size:13px;font-weight:600}
+.qs-line span{font-family:'Courier New',monospace;font-size:16px;font-weight:700;color:var(--pr);text-align:right;word-break:break-word}
+@media(max-width:768px){.qs-in{grid-template-columns:1fr 1fr 1fr}.qs-out{padding:12px}}
 </style>
 </head>
 <body>
@@ -379,6 +390,7 @@ html, body{ overflow-x: hidden; max-width: 100vw; width: 100%; }
 <section class="pg" id="p-info"><div class="card"><h3 id="infot"></h3><p class="hint">Ye page abhi tayyar ho raha hai. Is ka content jald add kiya jayega.</p><button class="btn" onclick="go('home')">🏠 Home par wapas</button></div></section>
 <section class="pg" id="p-notes"><div id="nb"></div></section>
 <section class="pg" id="p-tools"><div id="tb"></div></section>
+<section class="pg" id="p-quad"><div id="qsb"></div></section>
 </main>
 <script>
 const $=s=>document.querySelector(s);
@@ -468,9 +480,58 @@ function renderSymbolKeyboard(cat){
     else go('home');
   };
 }
+function renderQuadSolver(){
+  const box = $('#qsb');
+  box.innerHTML = `<div class="card"><h2 style="margin-bottom:6px">Quadratic Solver — ax² + bx + c = 0</h2><p class="hint">a, b, c likhein aur Solve dabayein.</p>
+  <div class="qs-in"><input id="qs-a" type="number" step="any" placeholder="a" inputmode="decimal"><input id="qs-b" type="number" step="any" placeholder="b" inputmode="decimal"><input id="qs-c" type="number" step="any" placeholder="c" inputmode="decimal"></div>
+  <div class="qs-acts"><button class="btn" data-qs="solve">Solve</button><button class="btn" data-qs="clear">Clear</button></div>
+  <div class="qs-out" id="qs-out" hidden></div>
+  <button class="btn" data-qs="home" style="margin-top:16px">⬅️ Wapas</button></div>`;
+  const gcd = (x, y) => y ? gcd(y, x % y) : Math.abs(x);
+  const fr = (n, d) => { const g = gcd(n, d) || 1; n /= g; d /= g; if (d < 0) { n = -n; d = -d; } return d === 1 ? String(n) : n + '/' + d; };
+  const f4 = n => String(parseFloat(n.toFixed(4)));
+  const sgn = r => r < 0 ? '+ ' + fr(-r.n, r.d) : '− ' + fr(r.n, r.d);
+  const solve = () => {
+    const a = parseFloat($('#qs-a').value), b = parseFloat($('#qs-b').value), c = parseFloat($('#qs-c').value);
+    $('#qs-out').hidden = true;
+    if (isNaN(a) || isNaN(b) || isNaN(c)) { toast('a, b, c teeno likhein'); return; }
+    if (a === 0) { toast('a cannot be 0 for quadratic'); return; }
+    const D = b*b - 4*a*c, ints = [a,b,c].every(Number.isInteger), L = [];
+    const add = (k, v) => L.push(`<div class="qs-line"><b>${k}</b><span>${v}</span></div>`);
+    const sq = ints && D >= 0 && Number.isInteger(Math.sqrt(D)), sd = Math.sqrt(Math.abs(D));
+    add('Discriminant D = b² − 4ac', f4(D));
+    add('Nature of roots', D > 0 ? 'Two distinct real roots' : D === 0 ? 'Two equal real roots' : 'Complex (conjugate) roots');
+    if (D >= 0) {
+      const r1 = (-b + sd) / (2*a), r2 = (-b - sd) / (2*a);
+      const ex = sg => sq ? fr(-b + sg*sd, 2*a) : ints ? `(${-b} ${sg > 0 ? '+' : '−'} √${D}) / ${2*a}` : null;
+      const sh = (e, r) => e && !/^-?\d+$/.test(e) ? e + ' ≈ ' + f4(r) : f4(r);
+      add('x₁', sh(ex(1), r1));
+      add('x₂', sh(ex(-1), r2));
+    } else {
+      const re = -b / (2*a), im = sd / (2*Math.abs(a));
+      const rx = ints ? fr(-b, 2*a) + ' ' : '', ix = ints ? `(√${-D}/${2*Math.abs(a)})` : '';
+      add('x₁', `${ints ? rx + '+ ' + ix + 'i ≈ ' : ''}${f4(re)} + ${f4(im)}i`);
+      add('x₂', `${ints ? rx + '− ' + ix + 'i ≈ ' : ''}${f4(re)} − ${f4(im)}i`);
+    }
+    add('Vertex (h, k)', `(${ints ? fr(-b, 2*a) : f4(-b/(2*a))}, ${ints ? fr(4*a*c - b*b, 4*a) : f4(c - b*b/(4*a))})`);
+    add('Axis of symmetry', 'x = ' + (ints ? fr(-b, 2*a) : f4(-b/(2*a))));
+    if (sq) {
+      const n1 = -b + sd, n2 = -b - sd, d = 2*a, t = (n) => { const g = gcd(n, d) || 1, nn = n/g * (d < 0 ? -1 : 1), dd = Math.abs(d/g); return nn < 0 ? `(x + ${fr(-nn, dd)})` : nn === 0 ? 'x' : `(x − ${fr(nn, dd)})`; };
+      add('Factorised form', (a !== 1 ? (a === -1 ? '−' : a) : '') + (D === 0 ? t(n1) + '²' : t(n1) + t(n2)));
+    }
+    const out = $('#qs-out'); out.innerHTML = L.join(''); out.hidden = false;
+  };
+  box.onclick = e => {
+    const t = e.target.closest('[data-qs]'); if (!t) return;
+    if (t.dataset.qs === 'solve') solve();
+    else if (t.dataset.qs === 'clear') { ['a','b','c'].forEach(k => $('#qs-' + k).value = ''); $('#qs-out').hidden = true; }
+    else go('home');
+  };
+}
 function openTools(kind){
   if(kind === 'symbols') renderSymbolKeyboard();
-  go('tools');
+  if(kind === 'quad') renderQuadSolver();
+  go(kind === 'quad' ? 'quad' : 'tools');
   window.scrollTo(0,0);
 }
 function openNotes(p){
@@ -770,6 +831,7 @@ const SITE=[
  ]},
  {t:'Student Tools', c:'#8b5cf6', k:'🧮', l:[
   ['Math Symbol Keyboard', () => openTools('symbols')],
+  ['Quadratic Solver', () => openTools('quad')],
   ['More tools (coming soon)', () => toast('Aur tools jald add honge')]
  ]}];
 const NAV=SITE; // same order as home cards
