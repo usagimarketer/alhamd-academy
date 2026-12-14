@@ -173,3 +173,4 @@ Repo ka suggested layout:
 - 2026-11-17: 10th Class Pairing > Mathematics ka Drive link add (openNotes mein, 9th wale block ke baad).
 - 2026-11-19: 10th Model Papers > Mathematics ka Drive link add (openNotes mein, Pairing wale block ke baad; NOTES object mein is naam ki entry nahi thi).
 - 2026-12-15: Bugfix: PAST_PAPERS_LINKS khali (dummy 404 links hata), bk-tag click ab sirf toast (page nahi chhodta), Past Papers breadcrumb INFO('<cls> Class Past Papers').
+- 2026-12-15: Latest Updates strip (UPDATES), Official Board Links card (🌐), footer disclaimer, upd-strip CSS; PROJECT_CONTEXT synced.

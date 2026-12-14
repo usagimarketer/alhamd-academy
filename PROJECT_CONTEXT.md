@@ -6,8 +6,11 @@ Last updated: 2026-11-14 · Also see `NOTES.md` (running change log + TODO).
 
 ## 0. Latest changes (quick list, newest state)
 - **UI/UX:** mobile speed optimised (no blur, solid white cards on mobile); home category cards are collapsible **accordions on all devices**; the **Sidebar is removed completely**; home cards match the top menu (Text Books, Notes, Pairing Schemes, Test Series, Past Papers, Results).
-- **Features:** global **Search bar** on Home (searches Book titles + 9th–12th Class Notes; NOT Past Papers, no Enter key); **Paper Maker app deleted** (not just hidden) and replaced by a Top Nav dropdown: **Paid = WhatsApp link, Free = PaperDesk link**.
+- **Features:** global **Search bar** on Home (searches Book titles + 9th–12th Class Notes; also Past Papers ("9th Physics Past Papers"), max 8 results, no Enter key); **Paper Maker app deleted** (not just hidden) and replaced by a Top Nav dropdown: **Paid = WhatsApp link, Free = PaperDesk link**.
 - **Pending:** real Google Drive links + cover images for the remaining books, and real Past Paper links (`PP_LINKS`, still `#` placeholders).
+
+- **Home cards (order):** Smart Syllabus 2027 (9th–12th Drive links, NEW badge), Pairing Schemes, Model Papers, Test Series, Text Books (Punjab only), Notes, Past Papers, Results, Paper Maker (Paid WhatsApp + Free PaperDesk), Official Board Links (BISE Sargodha). Exclusive accordion; uniform grid.
+- **Latest Updates strip** above the search bar, driven by the `UPDATES` array. Footer has a "not affiliated with any board" disclaimer.
 
 ## 1. Project overview
 - Single-file static site: **`index.html`** (plain HTML + CSS + JS, no frameworks), plus `images/` (`logo.jpg`, `9th-math-cover.jpg`, `10th-chemistry-cover.webp`), `NOTES.md`, `README.md`.
@@ -35,7 +38,7 @@ Last updated: 2026-11-14 · Also see `NOTES.md` (running change log + TODO).
 1. Fill real **Google Drive links** (`url` + `view`) for the remaining Text Books in `BOOKS` (about 31 have empty links; the user is adding them manually; 9th/11th Math and 10th Chemistry etc. are done).
 2. Add **cover images** to `images/` and set `cover:'./images/<name>.webp'` for all books (only 9th Math and 10th Chemistry have covers).
 3. Fill **`PP_LINKS`** with real Past Paper links (everything is a `#` placeholder now).
-4. Possibly re-add Smart Syllabus Exam 2027 (see section 3). Optional: global view/download counters (needs a backend), Free Service page.
+4. Smart Syllabus links are now present (done). Optional: global view/download counters (needs a backend), Free Service page.
 
 ## 5. CRITICAL RULES (always follow)
 - Replies short; show only changed lines. **Never send zip files or whole HTML files.**
