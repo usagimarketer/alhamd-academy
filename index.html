@@ -413,6 +413,17 @@ html, body{ overflow-x: hidden; max-width: 100vw; width: 100%; }
 .gpa-table td{padding:8px 6px;border-bottom:1px dashed var(--ln);font-size:14px}
 .gpa-table td:last-child{font-family:'Courier New',monospace;font-weight:700;color:var(--pr)}
 @media(max-width:768px){.gpa-table th,.gpa-table td{padding:8px 3px;font-size:12px}.gpa-res{padding:10px}.gpa-head{grid-template-columns:1fr}.gpa-row{grid-template-columns:1fr 1fr 1fr 44px;gap:6px}.gpa-row input{padding:8px;font-size:14px}.gpa-sum{grid-template-columns:1fr 1fr 1fr;gap:6px}.gpa-kpi b{font-size:18px}}
+.fc-search input{width:100%;min-height:44px;padding:12px;border:1.5px solid rgba(37,99,235,.25);border-radius:12px;background:var(--card);color:var(--tx);font:inherit;font-size:16px;margin-bottom:12px}
+.fc-search input:focus{outline:2px solid var(--pr);border-color:transparent}
+.fc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.fc-tab{min-height:44px;padding:8px 14px;border-radius:20px;border:1px solid rgba(37,99,235,.25);background:var(--card);color:var(--mu);font:inherit;font-size:14px;cursor:pointer}
+.fc-tab.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.fc-card{min-height:44px;padding:12px 14px;border-radius:12px;border:1px solid rgba(37,99,235,.2);background:var(--card);cursor:pointer;transition:.15s}
+.fc-card:hover,.fc-card:active{background:var(--accent-light);border-color:var(--pr);transform:translateY(-2px)}
+.fc-name{font-weight:700;color:var(--tx);margin-bottom:4px}
+.fc-formula{font-family:'Courier New',monospace;font-size:15px;color:var(--pr);word-break:break-word}
+@media(max-width:768px){.fc-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -425,6 +436,7 @@ html, body{ overflow-x: hidden; max-width: 100vw; width: 100%; }
 <section class="pg" id="p-quad"><div id="qsb"></div></section>
 <section class="pg" id="p-calc"><div id="clb"></div></section>
 <section class="pg" id="p-gpa"><div id="gpb"></div></section>
+<section class="pg" id="p-formula"><div id="fcb"></div></section>
 </main>
 <script>
 const $=s=>document.querySelector(s);
@@ -641,12 +653,37 @@ function renderGpaCalc(){
     else if (g === 'clear') { rows.innerHTML = SUBJ.map(row).join(''); $('#gpa-res').hidden = true; }
   };
 }
+const FORMULAS = { Algebra:[['(a+b)²','a² + 2ab + b²'], ['(a−b)²','a² − 2ab + b²'], ['a²−b²','(a+b)(a−b)'], ['(a+b)³','a³+3a²b+3ab²+b³'], ['Quadratic formula','x = (−b ± √(b²−4ac)) / 2a'], ['Sum of roots','α+β = −b/a'], ['Product of roots','αβ = c/a']], Trigonometry:[['sin²θ+cos²θ','1'], ['tanθ','sinθ/cosθ'], ['sin(A+B)','sinAcosB+cosAsinB'], ['cos(A+B)','cosAcosB−sinAsinB'], ['sin2θ','2sinθcosθ'], ['cos2θ','cos²θ−sin²θ']], Calculus:[['d/dx xⁿ','n·xⁿ⁻¹'], ['∫xⁿ dx','xⁿ⁺¹/(n+1) + C'], ['d/dx sinx','cosx'], ['d/dx cosx','−sinx'], ['∫1/x dx','ln|x| + C'], ['Product rule','(uv)′ = u′v + uv′'], ['Chain rule','dy/dx = dy/du · du/dx']], 'Coordinate Geometry':[['Distance','√((x₂−x₁)²+(y₂−y₁)²)'], ['Midpoint','((x₁+x₂)/2, (y₁+y₂)/2)'], ['Slope','(y₂−y₁)/(x₂−x₁)'], ['Circle','(x−h)²+(y−k)² = r²']], Matrices:[['det 2×2','ad − bc'], ['Inverse 2×2','(1/det)·[[d,−b],[−c,a]]'], ['(AB)⁻¹','B⁻¹A⁻¹']], Statistics:[['Mean','Σx/n'], ['Median','middle value (sorted)'], ['Mode','most frequent'], ['Variance','Σ(x−μ)²/n'], ['Std dev','√variance']], Vectors:[['Dot product','a·b = |a||b|cosθ'], ['Cross product','|a||b|sinθ·n̂'], ['Magnitude','√(x²+y²+z²)']] };
+function renderFormula(){
+  const box = $('#fcb'), cats = Object.keys(FORMULAS); let cat = cats[0];
+  box.innerHTML = `<div class="card"><h2 style="margin-bottom:6px">Formula Cheat Sheet</h2><p class="hint">Card par tap karein, formula copy ho jayega.</p>
+  <div class="fc-search"><input id="fc-q" type="search" placeholder="Search formula…" autocomplete="off"></div>
+  <div class="fc-tabs">${cats.map(c => `<button class="fc-tab" data-fc-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+  <div class="fc-grid" id="fc-grid"></div>
+  <button class="btn" data-fc-home style="margin-top:16px">⬅️ Wapas</button></div>`;
+  const draw = () => {
+    const q = $('#fc-q').value.trim().toLowerCase(), list = [];
+    (q ? cats : [cat]).forEach(c => FORMULAS[c].forEach((f, i) => { if (!q || (f[0] + ' ' + f[1]).toLowerCase().includes(q)) list.push([c, i, f]); }));
+    $('#fc-grid').innerHTML = list.length ? list.map(([c, i, f]) => `<div class="fc-card" role="button" tabindex="0" data-c="${esc(c)}" data-i="${i}"><div class="fc-name">${esc(f[0])}</div><div class="fc-formula">${esc(f[1])}</div></div>`).join('') : '<p class="hint">Koi formula nahi mila.</p>';
+    box.querySelectorAll('.fc-tab').forEach(b => b.classList.toggle('on', !q && b.dataset.fcCat === cat));
+  };
+  $('#fc-q').oninput = draw;
+  box.onclick = e => {
+    const t = e.target.closest('[data-fc-cat],[data-fc-home],.fc-card'); if (!t) return;
+    if (t.dataset.fcHome !== undefined) go('home');
+    else if (t.dataset.fcCat) { cat = t.dataset.fcCat; $('#fc-q').value = ''; draw(); }
+    else { const f = FORMULAS[t.dataset.c][+t.dataset.i], ok = () => toast('Copied: ' + f[0]);
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(f[1]).then(ok, () => fbCopy(f[1], ok)); else fbCopy(f[1], ok); }
+  };
+  draw();
+}
 function openTools(kind){
   if(kind === 'symbols') renderSymbolKeyboard();
   if(kind === 'quad') renderQuadSolver();
   if(kind === 'calc') renderCalc();
   if(kind === 'gpa') renderGpaCalc();
-  go({quad:'quad', calc:'calc', gpa:'gpa'}[kind] || 'tools');
+  if(kind === 'formula') renderFormula();
+  go({quad:'quad', calc:'calc', gpa:'gpa', formula:'formula'}[kind] || 'tools');
   window.scrollTo(0,0);
 }
 function openNotes(p){
@@ -949,6 +986,7 @@ const SITE=[
   ['Quadratic Solver', () => openTools('quad')],
   ['Scientific Calculator', () => openTools('calc')],
   ['GPA / Percentage Calculator', () => openTools('gpa')],
+  ['Formula Cheat Sheet', () => openTools('formula')],
   ['More tools (coming soon)', () => toast('Aur tools jald add honge')]
  ]}];
 const NAV=SITE; // same order as home cards
