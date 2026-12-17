@@ -395,6 +395,24 @@ html, body{ overflow-x: hidden; max-width: 100vw; width: 100%; }
 .calc-btn.op{background:rgba(37,99,235,.08);color:var(--pr);border-color:rgba(37,99,235,.2)}
 .calc-btn.clr{background:rgba(224,58,58,.08);color:var(--bad);border-color:rgba(224,58,58,.25)}
 @media(max-width:768px){.calc-btn{min-height:44px;font-size:16px}.calc-res{font-size:24px}}
+.gpa-head{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.gpa-head select{width:100%;min-height:44px;padding:11px 12px;border:1.5px solid rgba(37,99,235,.25);border-radius:12px;background:var(--card);color:var(--tx);font:inherit}
+.gpa-row{display:grid;grid-template-columns:1.4fr 1fr 1fr 44px;gap:8px;margin-bottom:8px;align-items:center}
+.gpa-row input{min-height:44px;padding:10px;border:1.5px solid rgba(37,99,235,.25);border-radius:10px;background:var(--card);color:var(--tx);font:inherit;font-size:15px;width:100%;min-width:0}
+.gpa-row input:focus{outline:2px solid var(--pr);border-color:transparent}
+.gpa-row .gpa-x{min-height:44px;border-radius:10px;border:1px solid rgba(224,58,58,.25);background:rgba(224,58,58,.06);color:var(--bad);font-weight:700;cursor:pointer;font-size:16px}
+.gpa-acts{display:flex;gap:10px;margin:12px 0 14px;flex-wrap:wrap}
+.gpa-res{background:var(--card);border:1px solid rgba(37,99,235,.2);border-radius:14px;padding:14px;margin-top:12px}
+.gpa-res[hidden]{display:none}
+.gpa-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.gpa-kpi{text-align:center;padding:10px;border-radius:12px;background:var(--accent-light);border:1px solid rgba(37,99,235,.15)}
+.gpa-kpi b{display:block;font-size:22px;color:var(--pr);font-weight:800;font-family:'Courier New',monospace}
+.gpa-kpi small{color:var(--mu);font-size:11px;font-weight:700;letter-spacing:.5px}
+.gpa-table{width:100%;border-collapse:collapse;font-size:14px}
+.gpa-table th{text-align:left;padding:8px 6px;color:var(--mu);font-size:12px;font-weight:700;border-bottom:1px solid var(--ln)}
+.gpa-table td{padding:8px 6px;border-bottom:1px dashed var(--ln);font-size:14px}
+.gpa-table td:last-child{font-family:'Courier New',monospace;font-weight:700;color:var(--pr)}
+@media(max-width:768px){.gpa-table th,.gpa-table td{padding:8px 3px;font-size:12px}.gpa-res{padding:10px}.gpa-head{grid-template-columns:1fr}.gpa-row{grid-template-columns:1fr 1fr 1fr 44px;gap:6px}.gpa-row input{padding:8px;font-size:14px}.gpa-sum{grid-template-columns:1fr 1fr 1fr;gap:6px}.gpa-kpi b{font-size:18px}}
 </style>
 </head>
 <body>
@@ -406,6 +424,7 @@ html, body{ overflow-x: hidden; max-width: 100vw; width: 100%; }
 <section class="pg" id="p-tools"><div id="tb"></div></section>
 <section class="pg" id="p-quad"><div id="qsb"></div></section>
 <section class="pg" id="p-calc"><div id="clb"></div></section>
+<section class="pg" id="p-gpa"><div id="gpb"></div></section>
 </main>
 <script>
 const $=s=>document.querySelector(s);
@@ -588,11 +607,46 @@ function renderCalc(){
   };
   draw();
 }
+function renderGpaCalc(){
+  const box = $('#gpb');
+  const SUBJ = ['Urdu','English','Mathematics','Physics','Chemistry','Biology'];
+  const row = n => `<div class="gpa-row"><input class="gpa-n" placeholder="Subject" value="${esc(n)}"><input class="gpa-o" type="number" min="0" step="any" inputmode="decimal" placeholder="Obtained"><input class="gpa-t" type="number" min="0" step="any" inputmode="decimal" placeholder="Total" value="100"><button class="gpa-x" data-g="rm" aria-label="Remove">✕</button></div>`;
+  const opt = a => a.map(x => `<option>${x}</option>`).join('');
+  box.innerHTML = `<div class="card"><h2 style="margin-bottom:6px">GPA / Percentage Calculator</h2><p class="hint">Marks obtained aur total likhein, phir Calculate dabayein.</p>
+  <div class="gpa-head"><select id="gpa-cls">${opt(['9th','10th','11th','12th'])}</select><select id="gpa-grp">${opt(['Science','Arts'])}</select></div>
+  <div id="gpa-rows">${SUBJ.map(row).join('')}</div>
+  <div class="gpa-acts"><button class="btn" data-g="calc">Calculate</button><button class="btn" data-g="add" style="background:#fff;color:var(--pr);border:1px solid var(--pr)">+ Add Subject</button><button class="btn" data-g="clear" style="background:#fff;color:var(--mu);border:1px solid rgba(37,99,235,.25)">Clear</button></div>
+  <div class="gpa-res" id="gpa-res" hidden></div>
+  <button class="btn" data-g="home" style="margin-top:16px">⬅️ Wapas</button></div>`;
+  const grade = p => p >= 80 ? ['A+', 4] : p >= 70 ? ['A', 4] : p >= 60 ? ['B', 3] : p >= 50 ? ['C', 2] : p >= 40 ? ['D', 1] : ['F', 0];
+  const calc = () => {
+    const rs = [...box.querySelectorAll('.gpa-row')], out = []; let so = 0, st = 0, sg = 0;
+    for (let i = 0; i < rs.length; i++) {
+      const o = parseFloat(rs[i].querySelector('.gpa-o').value), t = parseFloat(rs[i].querySelector('.gpa-t').value);
+      if (isNaN(o) || isNaN(t) || t <= 0 || o < 0 || o > t) { toast('Invalid marks in row ' + (i + 1)); $('#gpa-res').hidden = true; return; }
+      const p = o / t * 100, g = grade(p); so += o; st += t; sg += g[1];
+      out.push(`<tr><td>${esc(rs[i].querySelector('.gpa-n').value || 'Subject ' + (i + 1))}</td><td>${o}</td><td>${t}</td><td>${p.toFixed(2)}</td><td>${g[0]}</td><td>${g[1].toFixed(1)}</td></tr>`);
+    }
+    const op = so / st * 100, og = grade(op)[0], gpa = (sg / rs.length).toFixed(2), r = $('#gpa-res');
+    r.innerHTML = `<div class="gpa-sum"><div class="gpa-kpi"><b>${op.toFixed(2)}%</b><small>OVERALL</small></div><div class="gpa-kpi"><b>${og}</b><small>GRADE</small></div><div class="gpa-kpi"><b>${gpa}</b><small>GPA (4.0)</small></div></div>
+    <div style="overflow-x:auto"><table class="gpa-table"><thead><tr><th>Subject</th><th>Obt.</th><th>Total</th><th>%</th><th>Grade</th><th>GPA</th></tr></thead><tbody>${out.join('')}</tbody></table></div>`;
+    r.hidden = false;
+  };
+  box.onclick = e => {
+    const t = e.target.closest('[data-g]'); if (!t) return; const g = t.dataset.g, rows = $('#gpa-rows');
+    if (g === 'home') go('home');
+    else if (g === 'calc') calc();
+    else if (g === 'add') rows.insertAdjacentHTML('beforeend', row(''));
+    else if (g === 'rm') { if (rows.children.length > 1) t.closest('.gpa-row').remove(); else toast('Kam az kam 1 subject zaroori hai'); }
+    else if (g === 'clear') { rows.innerHTML = SUBJ.map(row).join(''); $('#gpa-res').hidden = true; }
+  };
+}
 function openTools(kind){
   if(kind === 'symbols') renderSymbolKeyboard();
   if(kind === 'quad') renderQuadSolver();
   if(kind === 'calc') renderCalc();
-  go({quad:'quad', calc:'calc'}[kind] || 'tools');
+  if(kind === 'gpa') renderGpaCalc();
+  go({quad:'quad', calc:'calc', gpa:'gpa'}[kind] || 'tools');
   window.scrollTo(0,0);
 }
 function openNotes(p){
@@ -894,6 +948,7 @@ const SITE=[
   ['Math Symbol Keyboard', () => openTools('symbols')],
   ['Quadratic Solver', () => openTools('quad')],
   ['Scientific Calculator', () => openTools('calc')],
+  ['GPA / Percentage Calculator', () => openTools('gpa')],
   ['More tools (coming soon)', () => toast('Aur tools jald add honge')]
  ]}];
 const NAV=SITE; // same order as home cards
