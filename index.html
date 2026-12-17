@@ -435,6 +435,20 @@ html, body{ overflow-x: hidden; max-width: 100vw; width: 100%; }
 .uc-out{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border-radius:14px;background:var(--accent-light);border:1px solid rgba(37,99,235,.15)}
 .uc-val{font-family:'Courier New',monospace;font-size:20px;font-weight:800;color:var(--pr);word-break:break-all}
 @media(max-width:768px){.uc-row{grid-template-columns:1fr}.uc-swap{width:100%}.uc-val{font-size:18px}}
+.tg-ctl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.tg-ctl select{width:100%;min-height:44px;padding:11px 12px;border:1.5px solid rgba(37,99,235,.25);border-radius:12px;background:var(--card);color:var(--tx);font:inherit}
+.tg-acts{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.tg-hist{font-size:13px;color:var(--mu);margin-bottom:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tg-chip{padding:4px 10px;border-radius:20px;background:var(--accent-light);color:var(--pr);font-weight:700}
+.tg-chip small{color:var(--mu);font-weight:500}
+.tg-q{padding:12px 0;border-bottom:1px dashed var(--ln)}
+.tg-qt{font-weight:700;color:var(--tx);margin-bottom:8px}
+.tg-o{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;margin-bottom:6px;border-radius:10px;border:1px solid rgba(37,99,235,.2);background:var(--card);cursor:pointer}
+.tg-o input{width:20px;height:20px;flex:none}
+.tg-o.ok{background:#dcfce7;border-color:#22c55e}
+.tg-o.bad{background:#fee2e2;border-color:#ef4444}
+#tg-score{font-size:20px;font-weight:800;color:var(--pr);margin-top:6px}
+@media(max-width:768px){.tg-ctl{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -449,6 +463,7 @@ html, body{ overflow-x: hidden; max-width: 100vw; width: 100%; }
 <section class="pg" id="p-gpa"><div id="gpb"></div></section>
 <section class="pg" id="p-formula"><div id="fcb"></div></section>
 <section class="pg" id="p-unit"><div id="ucb"></div></section>
+<section class="pg" id="p-test"><div id="tgb"></div></section>
 </main>
 <script>
 const $=s=>document.querySelector(s);
@@ -723,6 +738,55 @@ function renderUnitConverter(){
   };
   setCat(cat);
 }
+const MCQ_BANK = { '9th|Mathematics': [
+  {q:'If 2x + 3 = 11, then x = ?', o:['2','3','4','5'], a:2},
+  {q:'(a + b)² = ?', o:['a² + b²','a² + 2ab + b²','a² − 2ab + b²','2a + 2b'], a:1},
+  {q:'Which of these is a rational number?', o:['√2','π','3/4','√5'], a:2},
+  {q:'The sum of the angles of a triangle is:', o:['90°','180°','270°','360°'], a:1},
+  {q:'The square root of 144 is:', o:['10','11','12','14'], a:2},
+  {q:'The value of 2³ is:', o:['6','8','9','12'], a:1},
+  {q:'Area of a circle of radius r is:', o:['2πr','πr²','πr','2πr²'], a:1},
+  {q:'a² − b² = ?', o:['(a + b)(a − b)','(a − b)²','(a + b)²','a² + b²'], a:0},
+  {q:'25% of 80 is:', o:['15','20','25','30'], a:1},
+  {q:'A hexagon has how many sides?', o:['5','6','7','8'], a:1}
+] };
+function renderTestGen(){
+  const box = $('#tgb'), CL = ['9th','10th','11th','12th'];
+  const opt = a => a.map(x => `<option>${esc(x)}</option>`).join('');
+  box.innerHTML = `<div class="card"><h2 style="margin-bottom:6px">Random Test Generator</h2><p class="hint">Sample MCQs abhi sirf 9th Mathematics ke hain.</p>
+  <div class="tg-ctl"><select id="tg-cls">${opt(CL)}</select><select id="tg-sub"></select><select id="tg-n">${opt([5,10,15,20])}</select></div>
+  <div class="tg-acts"><button class="btn" data-tg="gen">Generate</button></div>
+  <div class="tg-hist" id="tg-hist"></div>
+  <div id="tg-test"></div>
+  <button class="btn" data-tg="home" style="margin-top:16px">⬅️ Wapas</button></div>`;
+  const key = () => 'tg_hist_' + $('#tg-cls').value + '_' + $('#tg-sub').value;
+  const getH = () => { try { return JSON.parse(localStorage.getItem(key())) || []; } catch (e) { return []; } };
+  const hist = () => { const h = getH(); $('#tg-hist').innerHTML = h.length ? '<b>Last scores:</b> ' + h.map(x => `<span class="tg-chip">${x.s}/${x.n} <small>${esc(x.d)}</small></span>`).join('') : ''; };
+  const subs = () => { $('#tg-sub').innerHTML = opt(Object.keys(BOOKS[$('#tg-cls').value + ' Text Book'] || {})); $('#tg-test').innerHTML = ''; hist(); };
+  let cur = [], shown = false;
+  const gen = () => {
+    const bank = MCQ_BANK[$('#tg-cls').value + '|' + $('#tg-sub').value];
+    if (!bank) { toast('Is subject ke MCQs jald add honge'); return; }
+    const a = bank.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    cur = a.slice(0, +$('#tg-n').value); shown = false;
+    $('#tg-test').innerHTML = cur.map((m, i) => `<div class="tg-q"><div class="tg-qt">${i + 1}. ${esc(m.q)}</div>${m.o.map((o, k) => `<label class="tg-o"><input type="radio" name="tq${i}" value="${k}"><span>${esc(o)}</span></label>`).join('')}</div>`).join('') +
+      `<div class="tg-acts"><button class="btn" data-tg="ans">Show Answers</button><button class="btn" data-tg="new" style="background:#fff;color:var(--pr);border:1px solid var(--pr)">New Test</button></div><div id="tg-score"></div>`;
+  };
+  const ans = () => {
+    if (shown) return; shown = true; let sc = 0;
+    cur.forEach((m, i) => { const q = box.querySelectorAll('.tg-q')[i], c = q.querySelector('input:checked'); q.querySelectorAll('input').forEach(x => x.disabled = true);
+      q.querySelectorAll('.tg-o')[m.a].classList.add('ok'); if (c && +c.value === m.a) sc++; else if (c) c.closest('.tg-o').classList.add('bad'); });
+    $('#tg-score').textContent = 'Score: ' + sc + ' / ' + cur.length;
+    try { const h = getH(); h.unshift({s: sc, n: cur.length, d: new Date().toLocaleDateString()}); localStorage.setItem(key(), JSON.stringify(h.slice(0, 5))); } catch (e) {}
+    hist();
+  };
+  box.onchange = e => { if (e.target.id === 'tg-cls') subs(); else if (e.target.id === 'tg-sub') { $('#tg-test').innerHTML = ''; hist(); } };
+  box.onclick = e => {
+    const t = e.target.closest('[data-tg]'); if (!t) return; const g = t.dataset.tg;
+    if (g === 'gen') gen(); else if (g === 'ans') ans(); else if (g === 'new') $('#tg-test').innerHTML = ''; else go('home');
+  };
+  subs();
+}
 function openTools(kind){
   if(kind === 'symbols') renderSymbolKeyboard();
   if(kind === 'quad') renderQuadSolver();
@@ -730,7 +794,8 @@ function openTools(kind){
   if(kind === 'gpa') renderGpaCalc();
   if(kind === 'formula') renderFormula();
   if(kind === 'unit') renderUnitConverter();
-  go({quad:'quad', calc:'calc', gpa:'gpa', formula:'formula', unit:'unit'}[kind] || 'tools');
+  if(kind === 'test') renderTestGen();
+  go({quad:'quad', calc:'calc', gpa:'gpa', formula:'formula', unit:'unit', test:'test'}[kind] || 'tools');
   window.scrollTo(0,0);
 }
 function openNotes(p){
@@ -1035,6 +1100,7 @@ const SITE=[
   ['GPA / Percentage Calculator', () => openTools('gpa')],
   ['Formula Cheat Sheet', () => openTools('formula')],
   ['Unit Converter', () => openTools('unit')],
+  ['Random Test Generator', () => openTools('test')],
   ['More tools (coming soon)', () => toast('Aur tools jald add honge')]
  ]}];
 const NAV=SITE; // same order as home cards
