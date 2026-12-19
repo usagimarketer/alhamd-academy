@@ -195,3 +195,4 @@ Repo ka suggested layout:
 - 2026-12-19: Deleted Syllabus (Mark on Book) structure: DELETED data (10th|Physics ch 10-21, titles/urls empty), openDeleted(), button on 10th Physics book page only, section p-deleted (#dlb). No card/search yet. ~2.5 KB.
 - 2026-12-19: Home card 'Deleted Syllabus' (after Smart Syllabus, link -> openDeleted('10th','Physics'), small 'Updated' note .upd-note). Book-page button kept. Cards now 12.
 - 2026-12-19: DELETED['10th|Physics'] chapter titles 10-21 filled (urls still empty).
+- 2026-12-19: Sticky WhatsApp button (#waSticky, all pages, bottom-right) + Lead magnet card (.lm-card, below hero, FREE PDF 9th Math Pairing Scheme 2027 -> WhatsApp). ~3 KB.
