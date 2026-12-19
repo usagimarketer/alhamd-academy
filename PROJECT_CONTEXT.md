@@ -52,3 +52,4 @@ Last updated: 2026-11-19 · Also see `NOTES.md` (running change log + TODO).
 - The user's handwritten notes/formulas must be used exactly as written. Do not invent data (leave blank / placeholder). If a pasted prompt has unfilled placeholders, ask once.
 - Data on the live site (counters, saved items) is per-browser (localStorage) only.
 - Pasted code from the user may be cut off or use class names that do not exist (e.g. `.link-btn`, `.top-nav`); check the real names in `index.html` first and tell the user what was adapted.
+- Online Tuition page (p-tuition): registration form -> WhatsApp pre-filled; no backend.

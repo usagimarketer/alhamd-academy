@@ -466,6 +466,19 @@ html, body{ overflow-x: hidden; max-width: 100vw; width: 100%; }
 .lm-btn:active{transform:scale(.96)}
 @media(max-width:768px){.wa-sticky{width:52px;height:52px;right:12px}.lm-card{padding:12px}.lm-btn{width:100%;justify-content:center}}
 @media print{.wa-sticky,.lm-card{display:none!important}}
+.tu-sub{color:var(--mu);margin:4px 0 14px}
+.tu-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.tu-step{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:14px;background:var(--accent-light);border:1px solid rgba(37,99,235,.15)}
+.tu-step b{width:28px;height:28px;border-radius:50%;background:var(--pr);color:#fff;display:inline-flex;align-items:center;justify-content:center;margin-bottom:4px}
+.tu-step span{font-weight:700;color:var(--tx)}
+.tu-step small{color:var(--mu);font-size:12px}
+.tu-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tu-form label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--mu)}
+.tu-form input,.tu-form select{width:100%;min-height:44px;padding:11px 12px;border:1.5px solid rgba(37,99,235,.25);border-radius:12px;background:var(--card);color:var(--tx);font:inherit;font-size:16px;font-weight:400}
+.tu-form input:focus,.tu-form select:focus{outline:2px solid var(--pr);border-color:transparent}
+.tu-form .btn{grid-column:1/-1;width:100%;min-height:48px}
+.tu-note{color:var(--mu);font-size:13px;margin-top:10px}
+@media(max-width:768px){.tu-steps{grid-template-columns:1fr}.tu-form{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -475,6 +488,7 @@ html, body{ overflow-x: hidden; max-width: 100vw; width: 100%; }
 <section class="pg" id="p-info"><div class="card"><h3 id="infot"></h3><p class="hint">Ye page abhi tayyar ho raha hai. Is ka content jald add kiya jayega.</p><button class="btn" onclick="go('home')">🏠 Home par wapas</button></div></section>
 <section class="pg" id="p-notes"><div id="nb"></div></section>
 <section class="pg" id="p-tools"><div id="tb"></div></section>
+<section class="pg" id="p-tuition"><div id="tub"></div></section>
 <section class="pg" id="p-quad"><div id="qsb"></div></section>
 <section class="pg" id="p-calc"><div id="clb"></div></section>
 <section class="pg" id="p-gpa"><div id="gpb"></div></section>
@@ -487,7 +501,7 @@ html, body{ overflow-x: hidden; max-width: 100vw; width: 100%; }
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function go(t){document.querySelectorAll('.pg').forEach(e=>e.classList.toggle('on',e.id==='p-'+t));$('main').classList.toggle('wide',t==='home');const hb=$('#hmb');if(hb)hb.classList.toggle('on',t==='home');scrollTo(0,0)}
-const IC={"🧮":["<rect x='3' y='3' width='18' height='18' rx='2'/><path d='M7 8h10M7 12h10M7 16h6'/>"],"🌐":["<circle cx='12' cy='12' r='10'/><path d='M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20'/>"],"📊":["<path d='M4 20v-8M10 20V4M16 20v-11M22 20H2'/>"],"📚":["<path d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/>"],"🎓":["<path d='M22 10L12 5 2 10l10 5z'/><path d='M6 12v5c3 3 9 3 12 0v-5'/>"],"📝":["<path d='M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'/>"],"📋":["<rect x='8' y='2' width='8' height='4' rx='1'/><path d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12h6M9 16h4'/>"],"📑":["<path d='M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11'/>"]};
+const IC={"👨‍🏫":["<circle cx='12' cy='8' r='4'/><path d='M4 21a8 8 0 0 1 16 0'/>"],"🧮":["<rect x='3' y='3' width='18' height='18' rx='2'/><path d='M7 8h10M7 12h10M7 16h6'/>"],"🌐":["<circle cx='12' cy='12' r='10'/><path d='M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20'/>"],"📊":["<path d='M4 20v-8M10 20V4M16 20v-11M22 20H2'/>"],"📚":["<path d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/>"],"🎓":["<path d='M22 10L12 5 2 10l10 5z'/><path d='M6 12v5c3 3 9 3 12 0v-5'/>"],"📝":["<path d='M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'/>"],"📋":["<rect x='8' y='2' width='8' height='4' rx='1'/><path d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12h6M9 16h4'/>"],"📑":["<path d='M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11'/>"]};
 function circ(k,c){return `<div class="ci" style="background:${c}"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k][0]}</svg></div>`}
 const BRAND="./images/logo.jpg";
 /* ===== Notes browser (Class > Subject > Unit > Exercise > Question) =====
@@ -805,6 +819,33 @@ function renderTestGen(){
   };
   subs();
 }
+function openTuition(){
+  const box = $('#tub'), WA = 'https://wa.me/923040947667';
+  const opt = a => a.map(x => `<option>${esc(x)}</option>`).join('');
+  box.innerHTML = `<div class="card"><div class="nbc"><button class="bcb" data-tu="home">Home</button> › Online Tuition</div>
+  <h1 style="color:var(--tx)">Online Tuition</h1><p class="tu-sub">Sir USama (MS Mathematics) — 1-on-1 online classes for 9th–12th.</p>
+  <div class="tu-steps"><div class="tu-step"><b>1</b><span>Form bharein</span><small>naam, class, subject, time</small></div><div class="tu-step"><b>2</b><span>Rabta</span><small>Sir USama WhatsApp par jawab denge</small></div><div class="tu-step"><b>3</b><span>Demo class</span><small>details WhatsApp par confirm hongi</small></div></div>
+  <form id="tuForm" class="tu-form" novalidate>
+   <label>Naam<input id="tuName" type="text" autocomplete="name" placeholder="Student ka naam" required></label>
+   <label>Class<select id="tuCls">${opt(['9th','10th','11th','12th'])}</select></label>
+   <label>Subject<select id="tuSub">${opt(['Mathematics','Physics','Chemistry','Biology','English','Urdu','Computer','Islamiat-PakStudies'])}</select></label>
+   <label>Time<select id="tuTime">${opt(['Morning','Afternoon','Evening'])}</select></label>
+   <label>WhatsApp number<input id="tuPh" type="tel" inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx" required></label>
+   <label>Note (optional)<input id="tuNote" type="text" placeholder="Koi khaas baat"></label>
+   <button class="btn" type="submit">Register on WhatsApp</button></form>
+  <p class="tu-note">Fee, timings aur demo class ki details WhatsApp par confirm hongi.</p>
+  <a class="lm-btn" href="${WA}?text=${encodeURIComponent('Assalam o Alaikum Sir, mujhe online tuition ke baare mein maloomat chahiye.')}" target="_blank" rel="noopener" style="margin-top:12px">Direct WhatsApp Help</a>
+  <div><button class="btn" data-tu="home" style="margin-top:16px">⬅️ Wapas</button></div></div>`;
+  $('#tuForm').onsubmit = e => {
+    e.preventDefault();
+    const v = id => $('#' + id).value.trim(), n = v('tuName'), ph = v('tuPh');
+    if (!n || !ph) { toast('Naam aur WhatsApp number likhein'); return; }
+    const m = ['Assalam o Alaikum Sir, mujhe online tuition ke liye register karna hai.', 'Name: ' + n, 'Class: ' + v('tuCls'), 'Subject: ' + v('tuSub'), 'Time: ' + v('tuTime'), 'Phone: ' + ph, 'Note: ' + (v('tuNote') || '-')].join('\n');
+    window.open(WA + '?text=' + encodeURIComponent(m), '_blank', 'noopener');
+  };
+  box.onclick = e => { if (e.target.closest('[data-tu="home"]')) go('home'); };
+  go('tuition'); window.scrollTo(0, 0);
+}
 function openTools(kind){
   if(kind === 'symbols') renderSymbolKeyboard();
   if(kind === 'quad') renderQuadSolver();
@@ -1110,6 +1151,10 @@ function openDeleted(cls, subject){
   go('deleted'); window.scrollTo(0, 0);
 }
 const SITE=[
+ {t:'Online Tuition', c:'#7c3aed', k:'👨‍🏫', l:[
+  ['Register for Online Class', () => openTuition()],
+  ['Direct Help on WhatsApp', () => window.open('https://wa.me/923040947667?text=Assalam%20o%20Alaikum%20Sir%2C%20mujhe%20abhi%20online%20tuition%20ke%20liye%20help%20chahiye','_blank','noopener')]
+ ]},
  {t:'Smart Syllabus 2027', c:'#ef4444', k:'📑', l:[['9th Class Syllabus', () => window.open('https://drive.google.com/file/d/1Pyjevb4jM8RkniMj-XBjvL4_vrcTpJI6/view?usp=drive_link', '_blank')], ['10th Class Syllabus', () => window.open('https://drive.google.com/file/d/1iFzh0K2JFsb1PS7TG__JSCxO5oXv_0SF/view?usp=drive_link', '_blank')], ['11th Class Syllabus', () => window.open('https://drive.google.com/file/d/1mOB6A6Q0jyB3W3MXlP-56MmGxEurFBCz/view?usp=drive_link', '_blank')], ['12th Class Syllabus', () => window.open('https://drive.google.com/file/d/1C8ceE7veWo22Oy5vHMQjVNzZSIEmQFJd/view?usp=drivesdk', '_blank')]]},
  {t:'Deleted Syllabus', c:'#ef4444', k:'📑', l:[['Physics 10th — Mark on Book', () => openDeleted('10th','Physics')]]},
  {t:'Pairing Schemes',c:'#9c27b0',k:'📋',l:CL('Class Pairing')},
