@@ -456,6 +456,7 @@ html, body{ overflow-x: hidden; max-width: 100vw; width: 100%; }
 .del-dl{flex:none;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid rgba(37,99,235,.25);background:rgba(37,99,235,.08);color:var(--pr);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .del-dl:hover,.del-dl:active{background:var(--pr);color:#fff}
 @media(max-width:768px){.del-dl{padding:8px 10px;font-size:13px}}
+.upd-note{background:rgba(37,99,235,.1);color:var(--pr);font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:8px;vertical-align:middle;letter-spacing:.3px}
 </style>
 </head>
 <body>
@@ -1101,6 +1102,7 @@ function openDeleted(cls, subject){
 }
 const SITE=[
  {t:'Smart Syllabus 2027', c:'#ef4444', k:'📑', l:[['9th Class Syllabus', () => window.open('https://drive.google.com/file/d/1Pyjevb4jM8RkniMj-XBjvL4_vrcTpJI6/view?usp=drive_link', '_blank')], ['10th Class Syllabus', () => window.open('https://drive.google.com/file/d/1iFzh0K2JFsb1PS7TG__JSCxO5oXv_0SF/view?usp=drive_link', '_blank')], ['11th Class Syllabus', () => window.open('https://drive.google.com/file/d/1mOB6A6Q0jyB3W3MXlP-56MmGxEurFBCz/view?usp=drive_link', '_blank')], ['12th Class Syllabus', () => window.open('https://drive.google.com/file/d/1C8ceE7veWo22Oy5vHMQjVNzZSIEmQFJd/view?usp=drivesdk', '_blank')]]},
+ {t:'Deleted Syllabus', c:'#ef4444', k:'📑', l:[['Physics 10th — Mark on Book', () => openDeleted('10th','Physics')]]},
  {t:'Pairing Schemes',c:'#9c27b0',k:'📋',l:CL('Class Pairing')},
  {t:'Model Papers', c:'#f59e0b', k:'📝', l:CL('Model Papers')},
  {t:'Test Series',c:'#2196f3',k:'📝',l:CL('Test Series')},
@@ -1138,7 +1140,7 @@ function buildSite(){const top=$('.top');top.className='top dk';
  document.addEventListener('click',()=>{dd.hidden=true});$('#hmb').onclick=()=>go('home');
  const si=$('#sri');$('#srb').onclick=e=>{e.stopPropagation();si.hidden=!si.hidden;if(!si.hidden)si.focus()};si.onclick=e=>e.stopPropagation();
  si.oninput=()=>{go('home');const q=si.value.trim().toLowerCase();document.querySelectorAll('#site .lk').forEach(b=>{b.style.display=(!q||b.textContent.toLowerCase().includes(q))?'':'none'});document.querySelectorAll('#site .hc2').forEach(c=>{c.style.display=(!q||[...c.querySelectorAll('.lk')].some(b=>b.style.display!=='none'))?'':'none'})};
- const card=(c,i)=>{const hl=c.t.includes('Smart Syllabus');return `<div class="hc2${hl?' highlight-card':''}" style="--c:${c.c}">${circ(c.k,c.c)}<h3>${c.t}${hl?' <span class="new-badge">NEW</span>':''} <span class="toggle-icon" style="float:right; font-size:12px;">▼</span></h3><div class="link-list">${c.l.map((l,j)=>`<button class="lk" data-c="${i}" data-l="${j}">${l[0]}${hl?' <span class="new-badge">NEW</span>':''}</button>`).join('')}</div></div>`};
+ const card=(c,i)=>{const hl=c.t.includes('Smart Syllabus');return `<div class="hc2${hl?' highlight-card':''}" style="--c:${c.c}">${circ(c.k,c.c)}<h3>${c.t}${hl?' <span class="new-badge">NEW</span>':''}${c.t==='Deleted Syllabus'?' <span class="upd-note">Updated</span>':''} <span class="toggle-icon" style="float:right; font-size:12px;">▼</span></h3><div class="link-list">${c.l.map((l,j)=>`<button class="lk" data-c="${i}" data-l="${j}">${l[0]}${hl?' <span class="new-badge">NEW</span>':''}</button>`).join('')}</div></div>`};
  const os=$('#site');if(os)os.remove();
  const site=document.createElement('div');site.id='site';
  const scr=i=>`document.querySelectorAll('#site .hc2')[${i}].scrollIntoView({behavior:'smooth',block:'center'})`;
