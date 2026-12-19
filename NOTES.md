@@ -197,3 +197,4 @@ Repo ka suggested layout:
 - 2026-12-19: DELETED['10th|Physics'] chapter titles 10-21 filled (urls still empty).
 - 2026-12-19: Sticky WhatsApp button (#waSticky, all pages, bottom-right) + Lead magnet card (.lm-card, below hero, FREE PDF 9th Math Pairing Scheme 2027 -> WhatsApp). ~3 KB.
 - Online Tuition page (p-tuition) + registration form -> WhatsApp pre-filled; first SITE card; no backend. (+4.3 KB, LH 98)
+- Removed FREE PDF lead-magnet card (.lm-* CSS); tuition WhatsApp link got own .tu-wa style; #waSticky kept.
