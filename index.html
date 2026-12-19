@@ -449,6 +449,13 @@ html, body{ overflow-x: hidden; max-width: 100vw; width: 100%; }
 .tg-o.bad{background:#fee2e2;border-color:#ef4444}
 #tg-score{font-size:20px;font-weight:800;color:var(--pr);margin-top:6px}
 @media(max-width:768px){.tg-ctl{grid-template-columns:1fr}}
+.del-list{display:flex;flex-direction:column;gap:8px}
+.del-row{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border-radius:12px;border:1px solid rgba(37,99,235,.2);background:var(--card)}
+.del-n{flex:none;min-width:36px;height:36px;border-radius:50%;background:var(--pr);color:#fff;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.del-t{flex:1;font-weight:600;color:var(--tx);min-width:0;word-break:break-word}
+.del-dl{flex:none;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid rgba(37,99,235,.25);background:rgba(37,99,235,.08);color:var(--pr);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.del-dl:hover,.del-dl:active{background:var(--pr);color:#fff}
+@media(max-width:768px){.del-dl{padding:8px 10px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -464,6 +471,7 @@ html, body{ overflow-x: hidden; max-width: 100vw; width: 100%; }
 <section class="pg" id="p-formula"><div id="fcb"></div></section>
 <section class="pg" id="p-unit"><div id="ucb"></div></section>
 <section class="pg" id="p-test"><div id="tgb"></div></section>
+<section class="pg" id="p-deleted"><div id="dlb"></div></section>
 </main>
 <script>
 const $=s=>document.querySelector(s);
@@ -955,7 +963,7 @@ function openBook(b){
  <div class="bk"><aside><div class="bk-cover">${b.view?`<a class="bk-imglink" id="bkV" href="${esc(b.view)}" target="_blank" rel="noopener" title="Read online" aria-label="Read ${esc(b.title)} online">`:''}<div class="bk-img${b.cover?' has-img':''}">${b.cover?`<img src="${esc(b.cover)}" alt="${esc(b.title)}" loading="lazy" decoding="async">`:`<b>${parseInt(b.cls)}</b><span>${esc(subj)}</span><small>Punjab Text Books</small>`}</div>${b.view?'</a>':''}
   ${b.rating?`<div class="bk-stars" aria-label="Rating ${b.rating} of 5">${[1,2,3,4,5].map(n=>star(n<=b.rating)).join('')}</div>`:''}</div></aside>
  <div>
-  <div class="bk-box"><div class="bk-acts"><button class="bk-act" id="bkS">${I(ic.share)}Share</button><button class="bk-act${fav?' on':''}" id="bkF">${I(ic.heart)}Favorite</button>${b.url?`<button class="bk-act" id="bkE">${I('<path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>')}Embed</button>`:''}<button class="bk-act" id="bkR">${I(ic.flag)}Report</button></div></div>
+  <div class="bk-box"><div class="bk-acts"><button class="bk-act" id="bkS">${I(ic.share)}Share</button><button class="bk-act${fav?' on':''}" id="bkF">${I(ic.heart)}Favorite</button>${b.url?`<button class="bk-act" id="bkE">${I('<path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>')}Embed</button>`:''}<button class="bk-act" id="bkR">${I(ic.flag)}Report</button>${b.title==='10th Class Physics'?'<button class="bk-act" id="bkDel"><span style="font-size:18px;line-height:20px">📑</span>Deleted Syllabus</button>':''}</div></div>
   ${b.url?`<a class="bk-dl" id="bkDL" href="${esc(b.url)}" target="_blank" rel="noopener" download>${I(ic.dl)} Download PDF${b.size?' ('+esc(b.size)+')':''}</a>`:`<button class="bk-dl" id="bkD">${I(ic.dl)} Download PDF</button>`}
   ${b.overview?`<div class="bk-box bk-ov" style="margin-top:16px"><h3>Overview</h3><p>${esc(b.overview)}</p></div>`:''}
   <div class="bk-box"><h3>Tags</h3><div class="bk-tags">${tags.map(t=>`<button class="bk-tag">${esc(t)}</button>`).join('')}</div></div>
@@ -970,6 +978,7 @@ function openBook(b){
  $('#bkF').onclick=e=>{fav=!fav;e.currentTarget.classList.toggle('on',fav);try{localStorage.setItem('fav_'+b.title,fav?'1':'0')}catch(x){}};
  const bump=k=>{try{cnt=Object.assign({v:0,d:0},JSON.parse(localStorage.getItem(CK)||'{}'))}catch(e){}cnt[k]=(+cnt[k]||0)+1;try{localStorage.setItem(CK,JSON.stringify(cnt))}catch(e){}const el=box.querySelector('[data-mk="'+(k==='v'?'Views':'Downloads')+'"] b');if(el)el.textContent=String((parseInt(k==='v'?b.views:b.downloads)||0)+cnt[k])};
  const bkV=$('#bkV');if(bkV)bkV.onclick=()=>bump('v');
+ const bkDel=$('#bkDel');if(bkDel)bkDel.onclick=()=>openDeleted('10th','Physics');
  const bkDL=$('#bkDL');if(bkDL)bkDL.onclick=()=>bump('d');
  const bkD=$('#bkD');if(bkD)bkD.onclick=()=>toast('The download link will be available soon.');
  const bkE=$('#bkE');if(bkE)bkE.onclick=async()=>{try{await navigator.clipboard.writeText('<iframe src="'+b.url+'" width="100%" height="600" style="border:0"></iframe>');toast('Embed code copy ho gaya')}catch(e){}};
@@ -1076,6 +1085,20 @@ const UPDATES = [
   {text:'BISE Sargodha Model Papers & Syllabus', date:'2026-11-12', link:'https://bisesargodha.edu.pk/', tag:'PDF'},
   {text:'BISE Sargodha Result portal', date:'2026-11-10', link:'https://results.bisesargodha.edu.pk/', tag:'NEW'}
 ];
+// Fill title + url per chapter later. Format: <ch>: {title:"Chapter N — Name", url:"https://drive.google.com/file/d/ID/view"}
+const DELETED = { '10th|Physics': { 10:{title:'', url:''}, 11:{title:'', url:''}, 12:{title:'', url:''}, 13:{title:'', url:''}, 14:{title:'', url:''}, 15:{title:'', url:''}, 16:{title:'', url:''}, 17:{title:'', url:''}, 18:{title:'', url:''}, 19:{title:'', url:''}, 20:{title:'', url:''}, 21:{title:'', url:''} } };
+function openDeleted(cls, subject){
+  const box = $('#dlb'), d = DELETED[cls + '|' + subject] || {}, ks = Object.keys(d);
+  box.innerHTML = `<div class="card"><h2 style="margin-bottom:4px">${esc(cls)} ${esc(subject)} — Deleted Syllabus (Mark on Book)</h2><p class="hint">${ks.length} chapters</p>
+  <div class="del-list">${ks.map(k => `<div class="del-row"><span class="del-n">${esc(k)}</span><span class="del-t">${esc(d[k].title || 'Chapter ' + k)}</span><button class="del-dl" data-ch="${esc(k)}">📄 Download</button></div>`).join('')}</div>
+  <button class="btn" data-del-home style="margin-top:16px">⬅️ Wapas</button></div>`;
+  box.onclick = e => {
+    const t = e.target.closest('[data-ch],[data-del-home]'); if (!t) return;
+    if (t.dataset.ch) { const u = (d[t.dataset.ch] || {}).url; if (u) window.open(u, '_blank', 'noopener'); else toast('Link jald add hoga'); }
+    else go('home');
+  };
+  go('deleted'); window.scrollTo(0, 0);
+}
 const SITE=[
  {t:'Smart Syllabus 2027', c:'#ef4444', k:'📑', l:[['9th Class Syllabus', () => window.open('https://drive.google.com/file/d/1Pyjevb4jM8RkniMj-XBjvL4_vrcTpJI6/view?usp=drive_link', '_blank')], ['10th Class Syllabus', () => window.open('https://drive.google.com/file/d/1iFzh0K2JFsb1PS7TG__JSCxO5oXv_0SF/view?usp=drive_link', '_blank')], ['11th Class Syllabus', () => window.open('https://drive.google.com/file/d/1mOB6A6Q0jyB3W3MXlP-56MmGxEurFBCz/view?usp=drive_link', '_blank')], ['12th Class Syllabus', () => window.open('https://drive.google.com/file/d/1C8ceE7veWo22Oy5vHMQjVNzZSIEmQFJd/view?usp=drivesdk', '_blank')]]},
  {t:'Pairing Schemes',c:'#9c27b0',k:'📋',l:CL('Class Pairing')},

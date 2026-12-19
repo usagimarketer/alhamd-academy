@@ -192,3 +192,4 @@ Repo ka suggested layout:
 - 2026-12-17: Student Tools — Tool 5: Formula Cheat Sheet. 7 categories, 35 formulas (exact user list), live search across all categories, tap-to-copy. Zero deps, ~4.5 KB. Own section p-formula (#fcb).
 - 2026-12-17: Student Tools — Tool 6: Unit Converter (Length, Weight, Temperature, Area, Speed, Time). Live convert, swap, copy; 6 sig. digits. Zero deps, ~4 KB. Own section p-unit (#ucb).
 - 2026-12-17: Student Tools — Tool 7: Random Test Generator. Class/subject/count select, shuffled MCQs (MCQ_BANK: 10 SAMPLE placeholder MCQs for 9th Mathematics only), Show Answers + score, last 5 scores in localStorage (tg_hist_<cls>_<sub>). Zero deps, ~5.3 KB. Own section p-test (#tgb).
+- 2026-12-19: Deleted Syllabus (Mark on Book) structure: DELETED data (10th|Physics ch 10-21, titles/urls empty), openDeleted(), button on 10th Physics book page only, section p-deleted (#dlb). No card/search yet. ~2.5 KB.
