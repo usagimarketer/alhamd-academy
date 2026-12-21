@@ -521,6 +521,8 @@ html, body{ overflow-x: hidden; max-width: 100vw; width: 100%; }
 .ann-ft{display:flex;justify-content:center;padding:10px 16px 18px}
 .ann-c{min-height:44px;padding:10px 36px;border:0;border-radius:30px;background:#e5e7eb;color:#374151;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
 @media(max-width:768px){.ann-box{width:92vw}.ann-t{font-size:19px}}
+.ann-o{display:block;margin:10px auto 0;min-height:44px;padding:8px 18px;border:0;background:transparent;color:#dc2626;font:inherit;font-size:14px;font-weight:700;text-decoration:underline;cursor:pointer}
+.bu-off{margin-left:8px;min-height:44px;padding:6px 8px;border:0;background:transparent;color:var(--pr);font:inherit;font-size:12px;font-weight:700;cursor:pointer;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -1177,12 +1179,16 @@ const CL=s=>['9th','10th','11th','12th'].map(x=>{const n=x+' '+s;return [n,INFO(
 const TB=[['Punjab Text Books',openTextBooks]];
 // Important Announcements popup (opened from Board Updates page). 1 line per announcement; url = Drive /view link, empty => "Link jald add hoga" toast.
 const ANNOUNCEMENTS = [
- {title:'Date Sheet for Mock Examination Plan 2026-27', url:''}
+ {
+  title: 'Date Sheet for Mock Examination Plan 2026-27',
+  url: 'https://drive.google.com/file/d/1OdTxbBjtfpzgqw_hyUw5R4Sq1Y3KaLCI/view?usp=drive_link',
+  official: 'http://bisesargodha.edu.pk/uploads/news/1c561bec-69f0-4ce2-a071-6db7e2f5ad5e_DateSheetforMOCKExaminationPlan.pdf'
+ }
 ];
 // Add update = copy one line; url = Drive share link (/view). Empty url => "Link jald add hoga" toast.
 // tag: SCHEDULE | PRESS | DOWNLOAD | RESULT | DATE SHEET
 const BOARD_UPDATES = [
- {date:'2026-12-14', title:'Date Sheet for Mock Examination Plan 2026-27', tag:'SCHEDULE', url:''},
+ {date:'2026-12-21', title:'Date Sheet for Mock Examination Plan 2026-27', tag:'SCHEDULE', url:'https://drive.google.com/file/d/1OdTxbBjtfpzgqw_hyUw5R4Sq1Y3KaLCI/view?usp=drive_link', official:'http://bisesargodha.edu.pk/uploads/news/1c561bec-69f0-4ce2-a071-6db7e2f5ad5e_DateSheetforMOCKExaminationPlan.pdf'},
  {date:'2026-12-12', title:'Press Note: E-Sheet System for Annual Exams 2027', tag:'PRESS', url:''},
  {date:'2026-11-18', title:'BISE Sargodha 10th Class Date Sheet 2027', tag:'DATE SHEET', url:'https://bisesargodha.edu.pk/'},
  {date:'2026-11-15', title:'Smart Syllabus 2026-27 (9th–12th) — updated', tag:'DOWNLOAD', url:''},
@@ -1209,7 +1215,7 @@ function annOpen(){
     m = document.createElement('div'); m.id = 'annModal'; m.className = 'ann-ov'; m.hidden = true; m.tabIndex = -1;
     m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Important Announcements');
     m.innerHTML = `<div class="ann-box"><div class="ann-hd"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 8a5 5 0 0 1 0 8M18 5a9 9 0 0 1 0 14"/></svg><span class="ann-ht">IMPORTANT ANNOUNCEMENTS</span><button class="ann-x" data-a="close" aria-label="Close">✕</button></div>
-    <div class="ann-bd"><button class="ann-ar" data-a="prev" aria-label="Previous">‹</button><div class="ann-mid"><h2 class="ann-t" id="annT"></h2><button class="ann-v" data-a="view">View Document</button></div><button class="ann-ar" data-a="next" aria-label="Next">›</button></div>
+    <div class="ann-bd"><button class="ann-ar" data-a="prev" aria-label="Previous">‹</button><div class="ann-mid"><h2 class="ann-t" id="annT"></h2><button class="ann-v" data-a="view">View Document</button><button class="ann-o" data-a="off">Official PDF</button></div><button class="ann-ar" data-a="next" aria-label="Next">›</button></div>
     <div class="ann-dots" id="annD"></div><div class="ann-ft"><button class="ann-c" data-a="close">Close</button></div></div>`;
     document.body.append(m);
     const n = ANNOUNCEMENTS.length, draw = () => {
@@ -1218,6 +1224,7 @@ function annOpen(){
       m.querySelectorAll('.ann-ar').forEach(b => b.style.visibility = n > 1 ? 'visible' : 'hidden');
       m.querySelector('#annD').style.display = n > 1 ? 'flex' : 'none';
       m.querySelector('.ann-v').style.display = n ? '' : 'none';
+      m.querySelector('.ann-o').style.display = n && ANNOUNCEMENTS[i].official ? '' : 'none';
     };
     const close = () => { m.hidden = true; };
     m._show = () => { i = 0; draw(); m.hidden = false; m.focus(); };
@@ -1229,6 +1236,7 @@ function annOpen(){
       if (a === 'close') close();
       else if (a === 'prev') { i = (i - 1 + n) % n; draw(); }
       else if (a === 'next') { i = (i + 1) % n; draw(); }
+      else if (a === 'off') { const u = ANNOUNCEMENTS[i] && ANNOUNCEMENTS[i].official; if (u) window.open(u, '_blank', 'noopener'); }
       else if (a === 'view') { const u = ANNOUNCEMENTS[i] && ANNOUNCEMENTS[i].url; if (u) window.open(u, '_blank', 'noopener'); else toast('Link jald add hoga'); }
     };
     m.onkeydown = e => { if (e.key === 'Escape') close(); else if (n > 1 && e.key === 'ArrowLeft') { i = (i - 1 + n) % n; draw(); } else if (n > 1 && e.key === 'ArrowRight') { i = (i + 1) % n; draw(); } };
@@ -1260,14 +1268,15 @@ function openBoardUpdates(){
     $('#bu-l').innerHTML = rows.length ? rows.map(([u, i]) => {
       const d = u.date.split('-'), off = u.url ? '' : ' off';
       return `<div class="bu-row"><div class="bu-date"><b>${+d[2]}</b><span>${MO[+d[1] - 1] || ''} ${d[0]}</span></div>
-      <div class="bu-body"><div class="bu-t">${esc(u.title)}</div><span class="bu-tag ${buCls(u.tag)}">${esc(u.tag)}</span></div>
+      <div class="bu-body"><div class="bu-t">${esc(u.title)}</div><span class="bu-tag ${buCls(u.tag)}">${esc(u.tag)}</span>${u.official ? `<button class="bu-off" data-bu-o="${i}">Official PDF ↗</button>` : ''}</div>
       <div class="bu-acts"><button class="bu-b${off}" data-bu-v="${i}" aria-disabled="${!u.url}">View</button><button class="bu-b bu-b2${off}" data-bu-d="${i}" aria-disabled="${!u.url}">Download</button></div></div>`;
     }).join('') : '<p class="hint">No updates found.</p>';
   };
   box.oninput = e => { if (e.target.id === 'bu-q') draw(); };
   box.onclick = e => {
     if (e.target.closest('#annOpen')) { annOpen(); return; }
-    const t = e.target.closest('[data-bu],[data-bu-tab],[data-bu-v],[data-bu-d]'); if (!t) return;
+    const t = e.target.closest('[data-bu],[data-bu-tab],[data-bu-v],[data-bu-d],[data-bu-o]'); if (!t) return;
+    if (t.dataset.buO !== undefined) { const o = list[+t.dataset.buO]; if (o && o.official) window.open(o.official, '_blank', 'noopener'); return; }
     if (t.dataset.bu) { go('home'); return; }
     if (t.dataset.buTab) { tab = t.dataset.buTab; box.querySelectorAll('.bu-tab').forEach(b => b.classList.toggle('on', b.dataset.buTab === tab)); draw(); return; }
     const isD = t.dataset.buD !== undefined, u = list[+(isD ? t.dataset.buD : t.dataset.buV)];
