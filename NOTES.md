@@ -202,3 +202,4 @@ Repo ka suggested layout:
 - 2026-12-21: TASK 22 Important Announcements popup (ANNOUNCEMENTS array, annOpen modal, red banner on Board Updates page only; manual arrows/dots, Esc/overlay close, no autoplay). +5.3 KB (128.6 KB total), LH mobile 98.
 - 2026-12-21: TASK 22b Mock Date Sheet links added (Drive url + official PDF) to ANNOUNCEMENTS and first BOARD_UPDATES row; 'Official PDF' link in modal and row.
 - 2026-12-21: TASK 18b-3 Deleted Syllabus 10th Physics Chapter 10 Drive link added (ch 11-21 still empty).
+- 2026-12-21: TASK 18b-4 Deleted Syllabus 10th Physics Chapter 11 Drive link added.
