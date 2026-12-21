@@ -199,3 +199,4 @@ Repo ka suggested layout:
 - Online Tuition page (p-tuition) + registration form -> WhatsApp pre-filled; first SITE card; no backend. (+4.3 KB, LH 98)
 - Removed FREE PDF lead-magnet card (.lm-* CSS); tuition WhatsApp link got own .tu-wa style; #waSticky kept.
 - 2026-12-21: TASK 21 Board Updates page (p-updates, openBoardUpdates, BOARD_UPDATES replaces UPDATES; home strip + search read it; SITE card after Smart Syllabus). +6.9 KB, LH mobile 98.
+- 2026-12-21: TASK 22 Important Announcements popup (ANNOUNCEMENTS array, annOpen modal, red banner on Board Updates page only; manual arrows/dots, Esc/overlay close, no autoplay). +5.3 KB (128.6 KB total), LH mobile 98.

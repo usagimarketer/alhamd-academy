@@ -501,6 +501,26 @@ html, body{ overflow-x: hidden; max-width: 100vw; width: 100%; }
 .bu-b.off{opacity:.5}
 .bu-disc{margin-top:16px;padding:12px 14px;border-radius:12px;background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d;font-size:13px;line-height:1.6}
 @media(max-width:768px){.bu-row{flex-wrap:wrap;gap:10px}.bu-date{width:auto;display:flex;gap:6px;align-items:baseline;padding:6px 10px}.bu-date b{display:inline;font-size:16px}.bu-date span{font-size:12px}.bu-body{flex:1 1 calc(100% - 110px)}.bu-acts{flex:1 1 100%}.bu-b{flex:1;width:100%}}
+.ann-open{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:0 0 12px;padding:12px 16px;border:0;border-radius:12px;background:#dc2626;color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(220,38,38,.3)}
+.ann-open:active{transform:scale(.98)}
+.ann-ov{position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;outline:none}
+.ann-ov[hidden]{display:none}
+.ann-box{width:100%;max-width:520px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.ann-hd{display:flex;align-items:center;gap:10px;background:#dc2626;color:#fff;padding:12px 14px}
+.ann-ht{flex:1;font-weight:800;font-size:15px;letter-spacing:.5px}
+.ann-x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:18px;font-weight:700;cursor:pointer}
+.ann-bd{display:flex;align-items:center;gap:8px;padding:22px 10px 8px}
+.ann-mid{flex:1;min-width:0;text-align:center}
+.ann-t{margin:0 0 18px;font-size:22px;line-height:1.3;font-weight:800;color:#111827;word-break:break-word}
+.ann-ar{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #e5e7eb;background:#f3f4f6;color:#111827;font-size:26px;line-height:1;cursor:pointer}
+.ann-v{min-height:44px;padding:10px 26px;border:0;border-radius:30px;background:#dc2626;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.ann-dots{display:flex;justify-content:center;gap:4px;padding:10px 0 4px}
+.ann-dot{width:28px;height:28px;border:0;background:transparent;cursor:pointer;position:relative;padding:0}
+.ann-dot::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#d1d5db}
+.ann-dot.on::after{background:#111827}
+.ann-ft{display:flex;justify-content:center;padding:10px 16px 18px}
+.ann-c{min-height:44px;padding:10px 36px;border:0;border-radius:30px;background:#e5e7eb;color:#374151;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+@media(max-width:768px){.ann-box{width:92vw}.ann-t{font-size:19px}}
 </style>
 </head>
 <body>
@@ -1155,6 +1175,10 @@ document.addEventListener('click', function(e) {
 
 const CL=s=>['9th','10th','11th','12th'].map(x=>{const n=x+' '+s;return [n,INFO(n)]});
 const TB=[['Punjab Text Books',openTextBooks]];
+// Important Announcements popup (opened from Board Updates page). 1 line per announcement; url = Drive /view link, empty => "Link jald add hoga" toast.
+const ANNOUNCEMENTS = [
+ {title:'Date Sheet for Mock Examination Plan 2026-27', url:''}
+];
 // Add update = copy one line; url = Drive share link (/view). Empty url => "Link jald add hoga" toast.
 // tag: SCHEDULE | PRESS | DOWNLOAD | RESULT | DATE SHEET
 const BOARD_UPDATES = [
@@ -1179,6 +1203,38 @@ function openDeleted(cls, subject){
   };
   go('deleted'); window.scrollTo(0, 0);
 }
+function annOpen(){
+  let m = document.getElementById('annModal'), i = 0;
+  if (!m) {
+    m = document.createElement('div'); m.id = 'annModal'; m.className = 'ann-ov'; m.hidden = true; m.tabIndex = -1;
+    m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Important Announcements');
+    m.innerHTML = `<div class="ann-box"><div class="ann-hd"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 8a5 5 0 0 1 0 8M18 5a9 9 0 0 1 0 14"/></svg><span class="ann-ht">IMPORTANT ANNOUNCEMENTS</span><button class="ann-x" data-a="close" aria-label="Close">✕</button></div>
+    <div class="ann-bd"><button class="ann-ar" data-a="prev" aria-label="Previous">‹</button><div class="ann-mid"><h2 class="ann-t" id="annT"></h2><button class="ann-v" data-a="view">View Document</button></div><button class="ann-ar" data-a="next" aria-label="Next">›</button></div>
+    <div class="ann-dots" id="annD"></div><div class="ann-ft"><button class="ann-c" data-a="close">Close</button></div></div>`;
+    document.body.append(m);
+    const n = ANNOUNCEMENTS.length, draw = () => {
+      m.querySelector('#annT').textContent = n ? ANNOUNCEMENTS[i].title : 'No announcements right now.';
+      m.querySelector('#annD').innerHTML = ANNOUNCEMENTS.map((_, k) => `<button class="ann-dot${k === i ? ' on' : ''}" data-d="${k}" aria-label="Announcement ${k + 1}"></button>`).join('');
+      m.querySelectorAll('.ann-ar').forEach(b => b.style.visibility = n > 1 ? 'visible' : 'hidden');
+      m.querySelector('#annD').style.display = n > 1 ? 'flex' : 'none';
+      m.querySelector('.ann-v').style.display = n ? '' : 'none';
+    };
+    const close = () => { m.hidden = true; };
+    m._show = () => { i = 0; draw(); m.hidden = false; m.focus(); };
+    m.onclick = e => {
+      if (e.target === m) { close(); return; }
+      const t = e.target.closest('[data-a],[data-d]'); if (!t) return;
+      if (t.dataset.d !== undefined) { i = +t.dataset.d; draw(); return; }
+      const a = t.dataset.a;
+      if (a === 'close') close();
+      else if (a === 'prev') { i = (i - 1 + n) % n; draw(); }
+      else if (a === 'next') { i = (i + 1) % n; draw(); }
+      else if (a === 'view') { const u = ANNOUNCEMENTS[i] && ANNOUNCEMENTS[i].url; if (u) window.open(u, '_blank', 'noopener'); else toast('Link jald add hoga'); }
+    };
+    m.onkeydown = e => { if (e.key === 'Escape') close(); else if (n > 1 && e.key === 'ArrowLeft') { i = (i - 1 + n) % n; draw(); } else if (n > 1 && e.key === 'ArrowRight') { i = (i + 1) % n; draw(); } };
+  }
+  m._show();
+}
 const buSorted = () => BOARD_UPDATES.slice().sort((a, b) => b.date.localeCompare(a.date));
 const buCls = t => String(t).toLowerCase().replace(/\s+/g, '-');
 const driveId = u => { const m = String(u || '').match(/\/d\/([\w-]+)/) || String(u || '').match(/[?&]id=([\w-]+)/); return m ? m[1] : ''; };
@@ -1187,6 +1243,7 @@ function openBoardUpdates(){
   const MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   let tab = 'All';
   box.innerHTML = `<div class="card bu"><div class="nbc"><button class="bcb" data-bu="home">Home</button> › Board Updates</div>
+  <button class="ann-open" id="annOpen">📢 Important Announcements</button>
   <h1 class="bu-h" style="color:var(--tx)">BISE Sargodha — Board Updates</h1>
   <p class="bu-sub">Latest official notifications, date sheets and press notes. Manually updated.</p>
   <p class="bu-src">Updated: ${list.length ? esc(list[0].date) : '-'} · Source: <a href="https://bisesargodha.edu.pk/" target="_blank" rel="noopener">bisesargodha.edu.pk</a></p>
@@ -1209,6 +1266,7 @@ function openBoardUpdates(){
   };
   box.oninput = e => { if (e.target.id === 'bu-q') draw(); };
   box.onclick = e => {
+    if (e.target.closest('#annOpen')) { annOpen(); return; }
     const t = e.target.closest('[data-bu],[data-bu-tab],[data-bu-v],[data-bu-d]'); if (!t) return;
     if (t.dataset.bu) { go('home'); return; }
     if (t.dataset.buTab) { tab = t.dataset.buTab; box.querySelectorAll('.bu-tab').forEach(b => b.classList.toggle('on', b.dataset.buTab === tab)); draw(); return; }
