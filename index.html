@@ -476,6 +476,31 @@ html, body{ overflow-x: hidden; max-width: 100vw; width: 100%; }
 @media(max-width:768px){.tu-steps{grid-template-columns:1fr}.tu-form{grid-template-columns:1fr}}
 .tu-wa{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:30px;background:#25D366;color:#fff;font-weight:700;font-size:14px;text-decoration:none}
 @media(max-width:768px){.tu-wa{width:100%;justify-content:center}}
+.upd-tag.schedule,.upd-tag.download,.upd-tag.result,.upd-tag.date-sheet{background:#fee2e2;color:#b91c1c}
+.bu-sub{color:var(--mu);margin:4px 0 6px}
+.bu-src{color:var(--mu);font-size:13px;margin:0 0 14px}
+.bu-src a{color:var(--pr);font-weight:600}
+.bu-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;-webkit-overflow-scrolling:touch}
+.bu-tab{flex:0 0 auto;min-height:44px;padding:8px 16px;border-radius:22px;border:1px solid rgba(37,99,235,.25);background:var(--card);color:var(--mu);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.bu-tab.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.bu-q{width:100%;min-height:44px;padding:11px 14px;border:1.5px solid rgba(37,99,235,.25);border-radius:12px;background:var(--card);color:var(--tx);font:inherit;font-size:16px;margin-bottom:8px}
+.bu-q:focus{outline:2px solid var(--pr);border-color:transparent}
+.bu-count{color:var(--mu);font-size:13px;font-weight:600;margin:0 0 8px}
+.bu-list{display:flex;flex-direction:column;gap:10px}
+.bu-row{display:flex;align-items:center;gap:14px;padding:12px;border-radius:14px;border:1px solid rgba(37,99,235,.15);background:var(--card)}
+.bu-date{flex:none;width:64px;text-align:center;padding:8px 4px;border-radius:12px;background:var(--accent-light);color:var(--pr)}
+.bu-date b{display:block;font-size:22px;line-height:1.1}
+.bu-date span{font-size:11px;font-weight:700}
+.bu-body{flex:1;min-width:0}
+.bu-t{font-weight:600;color:var(--tx);margin-bottom:6px;word-break:break-word}
+.bu-tag{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:800;letter-spacing:.4px;background:#fee2e2;color:#b91c1c}
+.bu-tag.press{background:#212226;color:#fff}
+.bu-acts{flex:none;display:flex;gap:8px}
+.bu-b{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--pr);background:var(--pr);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.bu-b.bu-b2{background:transparent;color:var(--pr)}
+.bu-b.off{opacity:.5}
+.bu-disc{margin-top:16px;padding:12px 14px;border-radius:12px;background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d;font-size:13px;line-height:1.6}
+@media(max-width:768px){.bu-row{flex-wrap:wrap;gap:10px}.bu-date{width:auto;display:flex;gap:6px;align-items:baseline;padding:6px 10px}.bu-date b{display:inline;font-size:16px}.bu-date span{font-size:12px}.bu-body{flex:1 1 calc(100% - 110px)}.bu-acts{flex:1 1 100%}.bu-b{flex:1;width:100%}}
 </style>
 </head>
 <body>
@@ -493,12 +518,13 @@ html, body{ overflow-x: hidden; max-width: 100vw; width: 100%; }
 <section class="pg" id="p-unit"><div id="ucb"></div></section>
 <section class="pg" id="p-test"><div id="tgb"></div></section>
 <section class="pg" id="p-deleted"><div id="dlb"></div></section>
+<section class="pg" id="p-updates"><div id="ub"></div></section>
 </main>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function go(t){document.querySelectorAll('.pg').forEach(e=>e.classList.toggle('on',e.id==='p-'+t));$('main').classList.toggle('wide',t==='home');const hb=$('#hmb');if(hb)hb.classList.toggle('on',t==='home');scrollTo(0,0)}
-const IC={"👨‍🏫":["<circle cx='12' cy='8' r='4'/><path d='M4 21a8 8 0 0 1 16 0'/>"],"🧮":["<rect x='3' y='3' width='18' height='18' rx='2'/><path d='M7 8h10M7 12h10M7 16h6'/>"],"🌐":["<circle cx='12' cy='12' r='10'/><path d='M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20'/>"],"📊":["<path d='M4 20v-8M10 20V4M16 20v-11M22 20H2'/>"],"📚":["<path d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/>"],"🎓":["<path d='M22 10L12 5 2 10l10 5z'/><path d='M6 12v5c3 3 9 3 12 0v-5'/>"],"📝":["<path d='M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'/>"],"📋":["<rect x='8' y='2' width='8' height='4' rx='1'/><path d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12h6M9 16h4'/>"],"📑":["<path d='M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11'/>"]};
+const IC={"📢":["<path d='M3 11v2a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1z'/><path d='M15 8a5 5 0 0 1 0 8M18 5a9 9 0 0 1 0 14'/>"],"👨‍🏫":["<circle cx='12' cy='8' r='4'/><path d='M4 21a8 8 0 0 1 16 0'/>"],"🧮":["<rect x='3' y='3' width='18' height='18' rx='2'/><path d='M7 8h10M7 12h10M7 16h6'/>"],"🌐":["<circle cx='12' cy='12' r='10'/><path d='M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20'/>"],"📊":["<path d='M4 20v-8M10 20V4M16 20v-11M22 20H2'/>"],"📚":["<path d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/>"],"🎓":["<path d='M22 10L12 5 2 10l10 5z'/><path d='M6 12v5c3 3 9 3 12 0v-5'/>"],"📝":["<path d='M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'/>"],"📋":["<rect x='8' y='2' width='8' height='4' rx='1'/><path d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12h6M9 16h4'/>"],"📑":["<path d='M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11'/>"]};
 function circ(k,c){return `<div class="ci" style="background:${c}"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k][0]}</svg></div>`}
 const BRAND="./images/logo.jpg";
 /* ===== Notes browser (Class > Subject > Unit > Exercise > Question) =====
@@ -1095,7 +1121,9 @@ document.addEventListener('input', function(e) {
   const results = sIndex().map(en => { let t = 0;
     for (const w of words) { const s = sWord(en, w); if (!s) return null; t += s; }
     return {text: en.text, action: en.action, score: t}; })
-    .filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 8);
+    .filter(Boolean);
+  BOARD_UPDATES.forEach(u => { const h = sNorm(u.title); let t = 0; for (const w of words) { if (!h.includes(w)) { t = 0; break; } t += 1; } if (t) results.push({text: 'Board Update — ' + u.title, action: () => openBoardUpdates(), score: t}); });
+  results.sort((a, b) => b.score - a.score); results.length = Math.min(results.length, 8);
   SRES = results;
 
   // Render Results
@@ -1127,11 +1155,15 @@ document.addEventListener('click', function(e) {
 
 const CL=s=>['9th','10th','11th','12th'].map(x=>{const n=x+' '+s;return [n,INFO(n)]});
 const TB=[['Punjab Text Books',openTextBooks]];
-const UPDATES = [
-  {text:'BISE Sargodha 10th Class Date Sheet 2027', date:'2026-11-18', link:'https://bisesargodha.edu.pk/', tag:'NEW'},
-  {text:'Smart Syllabus 2026-27 (9th–12th) — updated', date:'2026-11-15', link:'#smart-syllabus', tag:'PDF'},
-  {text:'BISE Sargodha Model Papers & Syllabus', date:'2026-11-12', link:'https://bisesargodha.edu.pk/', tag:'PDF'},
-  {text:'BISE Sargodha Result portal', date:'2026-11-10', link:'https://results.bisesargodha.edu.pk/', tag:'NEW'}
+// Add update = copy one line; url = Drive share link (/view). Empty url => "Link jald add hoga" toast.
+// tag: SCHEDULE | PRESS | DOWNLOAD | RESULT | DATE SHEET
+const BOARD_UPDATES = [
+ {date:'2026-12-14', title:'Date Sheet for Mock Examination Plan 2026-27', tag:'SCHEDULE', url:''},
+ {date:'2026-12-12', title:'Press Note: E-Sheet System for Annual Exams 2027', tag:'PRESS', url:''},
+ {date:'2026-11-18', title:'BISE Sargodha 10th Class Date Sheet 2027', tag:'DATE SHEET', url:'https://bisesargodha.edu.pk/'},
+ {date:'2026-11-15', title:'Smart Syllabus 2026-27 (9th–12th) — updated', tag:'DOWNLOAD', url:''},
+ {date:'2026-11-12', title:'BISE Sargodha Model Papers & Syllabus', tag:'DOWNLOAD', url:'https://bisesargodha.edu.pk/'},
+ {date:'2026-11-10', title:'BISE Sargodha Result portal', tag:'RESULT', url:'https://results.bisesargodha.edu.pk/'}
 ];
 // Fill title + url per chapter later. Format: <ch>: {title:"Chapter N — Name", url:"https://drive.google.com/file/d/ID/view"}
 const DELETED = { '10th|Physics': { 10:{title:'Chapter 10 — Thermal Physics', url:''}, 11:{title:'Chapter 11 — Transfer of Thermal Energy', url:''}, 12:{title:'Chapter 12 — Waves', url:''}, 13:{title:'Chapter 13 — Sound', url:''}, 14:{title:'Chapter 14 — Light', url:''}, 15:{title:'Chapter 15 — Electrostatics', url:''}, 16:{title:'Chapter 16 — Electricity', url:''}, 17:{title:'Chapter 17 — Electromagnetism', url:''}, 18:{title:'Chapter 18 — Electromagnetic Induction and Electromagnetic Waves', url:''}, 19:{title:'Chapter 19 — Electronics', url:''}, 20:{title:'Chapter 20 — Atomic and Nuclear Physics', url:''}, 21:{title:'Chapter 21 — Space and Environment', url:''} } };
@@ -1147,12 +1179,53 @@ function openDeleted(cls, subject){
   };
   go('deleted'); window.scrollTo(0, 0);
 }
+const buSorted = () => BOARD_UPDATES.slice().sort((a, b) => b.date.localeCompare(a.date));
+const buCls = t => String(t).toLowerCase().replace(/\s+/g, '-');
+const driveId = u => { const m = String(u || '').match(/\/d\/([\w-]+)/) || String(u || '').match(/[?&]id=([\w-]+)/); return m ? m[1] : ''; };
+function openBoardUpdates(){
+  const box = $('#ub'), list = buSorted(), TABS = ['All', 'Schedule', 'Press', 'Download', 'Result', 'Date Sheet'];
+  const MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  let tab = 'All';
+  box.innerHTML = `<div class="card bu"><div class="nbc"><button class="bcb" data-bu="home">Home</button> › Board Updates</div>
+  <h1 class="bu-h" style="color:var(--tx)">BISE Sargodha — Board Updates</h1>
+  <p class="bu-sub">Latest official notifications, date sheets and press notes. Manually updated.</p>
+  <p class="bu-src">Updated: ${list.length ? esc(list[0].date) : '-'} · Source: <a href="https://bisesargodha.edu.pk/" target="_blank" rel="noopener">bisesargodha.edu.pk</a></p>
+  <div class="bu-tabs">${TABS.map(t => `<button class="bu-tab${t === 'All' ? ' on' : ''}" data-bu-tab="${t}">${t}</button>`).join('')}</div>
+  <input id="bu-q" class="bu-q" type="search" placeholder="Search updates…" autocomplete="off">
+  <p class="bu-count" id="bu-n"></p>
+  <div class="bu-list" id="bu-l"></div>
+  <div class="bu-disc">AlHamd Online Academy is an independent educational website. It is not affiliated with or endorsed by BISE Sargodha. Updates are shared for educational information only. Always verify from the official website bisesargodha.edu.pk. If any content owner wants removal, contact us and it will be removed promptly.</div>
+  <button class="btn" data-bu="home" style="margin-top:16px">⬅️ Back</button></div>`;
+  const draw = () => {
+    const q = $('#bu-q').value.trim().toLowerCase();
+    const rows = list.map((u, i) => [u, i]).filter(([u]) => (tab === 'All' || u.tag.toUpperCase() === tab.toUpperCase()) && (!q || u.title.toLowerCase().includes(q)));
+    $('#bu-n').textContent = rows.length + (rows.length === 1 ? ' update' : ' updates');
+    $('#bu-l').innerHTML = rows.length ? rows.map(([u, i]) => {
+      const d = u.date.split('-'), off = u.url ? '' : ' off';
+      return `<div class="bu-row"><div class="bu-date"><b>${+d[2]}</b><span>${MO[+d[1] - 1] || ''} ${d[0]}</span></div>
+      <div class="bu-body"><div class="bu-t">${esc(u.title)}</div><span class="bu-tag ${buCls(u.tag)}">${esc(u.tag)}</span></div>
+      <div class="bu-acts"><button class="bu-b${off}" data-bu-v="${i}" aria-disabled="${!u.url}">View</button><button class="bu-b bu-b2${off}" data-bu-d="${i}" aria-disabled="${!u.url}">Download</button></div></div>`;
+    }).join('') : '<p class="hint">No updates found.</p>';
+  };
+  box.oninput = e => { if (e.target.id === 'bu-q') draw(); };
+  box.onclick = e => {
+    const t = e.target.closest('[data-bu],[data-bu-tab],[data-bu-v],[data-bu-d]'); if (!t) return;
+    if (t.dataset.bu) { go('home'); return; }
+    if (t.dataset.buTab) { tab = t.dataset.buTab; box.querySelectorAll('.bu-tab').forEach(b => b.classList.toggle('on', b.dataset.buTab === tab)); draw(); return; }
+    const isD = t.dataset.buD !== undefined, u = list[+(isD ? t.dataset.buD : t.dataset.buV)];
+    if (!u || !u.url) { toast('Link jald add hoga'); return; }
+    const id = driveId(u.url);
+    window.open(isD && id ? 'https://drive.google.com/uc?export=download&id=' + id : u.url, '_blank', 'noopener');
+  };
+  draw(); go('updates'); window.scrollTo(0, 0);
+}
 const SITE=[
  {t:'Online Tuition', c:'#7c3aed', k:'👨‍🏫', l:[
   ['Register for Online Class', () => openTuition()],
   ['Direct Help on WhatsApp', () => window.open('https://wa.me/923040947667?text=Assalam%20o%20Alaikum%20Sir%2C%20mujhe%20abhi%20online%20tuition%20ke%20liye%20help%20chahiye','_blank','noopener')]
  ]},
  {t:'Smart Syllabus 2027', c:'#ef4444', k:'📑', l:[['9th Class Syllabus', () => window.open('https://drive.google.com/file/d/1Pyjevb4jM8RkniMj-XBjvL4_vrcTpJI6/view?usp=drive_link', '_blank')], ['10th Class Syllabus', () => window.open('https://drive.google.com/file/d/1iFzh0K2JFsb1PS7TG__JSCxO5oXv_0SF/view?usp=drive_link', '_blank')], ['11th Class Syllabus', () => window.open('https://drive.google.com/file/d/1mOB6A6Q0jyB3W3MXlP-56MmGxEurFBCz/view?usp=drive_link', '_blank')], ['12th Class Syllabus', () => window.open('https://drive.google.com/file/d/1C8ceE7veWo22Oy5vHMQjVNzZSIEmQFJd/view?usp=drivesdk', '_blank')]]},
+ {t:'Board Updates', c:'#dc2626', k:'📢', l:[['BISE Sargodha — All Updates', () => openBoardUpdates()]]},
  {t:'Deleted Syllabus', c:'#ef4444', k:'📑', l:[['Physics 10th — Mark on Book', () => openDeleted('10th','Physics')]]},
  {t:'Pairing Schemes',c:'#9c27b0',k:'📋',l:CL('Class Pairing')},
  {t:'Model Papers', c:'#f59e0b', k:'📝', l:CL('Model Papers')},
@@ -1224,7 +1297,7 @@ function buildSite(){const top=$('.top');top.className='top dk';
    <div style="margin-bottom:20px">${hero}</div>
    <div class="sidebar-wrap">
      <div class="main-content">
-       <div class="upd-strip">${UPDATES.slice(0,5).map(u=>`<a class="upd" href="${u.link}" target="_blank" rel="noopener"><span class="upd-tag ${u.tag.toLowerCase()}">${u.tag}</span><span class="upd-tx">${u.text}</span><small>${u.date}</small></a>`).join('')}</div>
+       <div class="upd-strip">${buSorted().slice(0,5).map((u,i)=>`<a class="upd" href="#" onclick="event.preventDefault();openBoardUpdates()"><span class="upd-tag ${buCls(u.tag)}">${esc(u.tag)}</span><span class="upd-tx">${esc(u.title)}</span><small>${u.date}</small></a>`).join('')}</div>
        <div class="search-container" style="margin-bottom: 20px; position: relative;">
   <input type="text" id="globalSearch" class="search-input" placeholder="🔍 Search books, notes, past papers..." autocomplete="off">
   <div id="searchResults" class="search-results" style="display:none;"></div>

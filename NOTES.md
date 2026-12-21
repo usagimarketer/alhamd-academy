@@ -198,3 +198,4 @@ Repo ka suggested layout:
 - 2026-12-19: Sticky WhatsApp button (#waSticky, all pages, bottom-right) + Lead magnet card (.lm-card, below hero, FREE PDF 9th Math Pairing Scheme 2027 -> WhatsApp). ~3 KB.
 - Online Tuition page (p-tuition) + registration form -> WhatsApp pre-filled; first SITE card; no backend. (+4.3 KB, LH 98)
 - Removed FREE PDF lead-magnet card (.lm-* CSS); tuition WhatsApp link got own .tu-wa style; #waSticky kept.
+- 2026-12-21: TASK 21 Board Updates page (p-updates, openBoardUpdates, BOARD_UPDATES replaces UPDATES; home strip + search read it; SITE card after Smart Syllabus). +6.9 KB, LH mobile 98.
