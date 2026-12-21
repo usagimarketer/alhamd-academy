@@ -204,3 +204,4 @@ Repo ka suggested layout:
 - 2026-12-21: TASK 18b-3 Deleted Syllabus 10th Physics Chapter 10 Drive link added (ch 11-21 still empty).
 - 2026-12-21: TASK 18b-4 Deleted Syllabus 10th Physics Chapter 11 Drive link added.
 - 2026-12-21: TASK 18b-5 Deleted Syllabus 10th Physics Chapter 12 Drive link added.
+- 2026-12-21: TASK 18b-6 Deleted Syllabus 10th Physics Chapter 13 Drive link added.
