@@ -211,3 +211,4 @@ Repo ka suggested layout:
 - 2026-12-23: TASK 23 cursor/touch-following dot pattern (#cursorPattern, rAF lerp .12, reduced-motion off, no blur). +2.7 KB, LH mobile 97.
 - 2026-12-23: TASK 23b cursor pattern darker (2 dot layers rgba(30,64,175,.48/.28), mobile opacity .85).
 - 2026-12-23: TASK 24 Navy+Gold theme, new logo images/logo.webp (BRAND), hero tagline 'Learn • Prepare • Excel', hero auto-adjusts mobile. +1.9 KB (138.1 KB), LH mobile 97.
+- 2026-12-23: TASK 24b hero tagline now Urdu quote (rtl, Nastaliq font stack: Jameel Kasheeda -> Noto Nastaliq Urdu fallback); no new font loaded.
