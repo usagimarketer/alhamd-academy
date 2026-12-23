@@ -568,7 +568,7 @@ body{background-color:#f4f7fc}
 .pf{position:fixed;left:0;top:0;width:40px;height:40px;pointer-events:none;z-index:9990;opacity:0;transition:opacity .18s;will-change:transform;transform-origin:6px 34px;filter:drop-shadow(0 4px 6px rgba(11,37,89,.25))}
 .pf.on{opacity:1}
 .pf svg{display:block}
-@media (hover:none),(pointer:coarse){.pf{display:none!important}#cursorPattern{display:none!important}}
+@media (hover:none),(pointer:coarse){.pf{display:none!important}}
 @media (prefers-reduced-motion:reduce){.pf{display:none!important}}
 /* TASK 26: math-symbol pattern (inline SVG, no extra request) */
 #cursorPattern{
@@ -580,6 +580,23 @@ body{background-color:#f4f7fc}
 @media(max-width:768px){
   #cursorPattern{background-size:108px 108px!important}
   #cursorPattern.on{opacity:.75!important}
+}
+/* TASK 27: larger, spaced-out math symbols */
+#cursorPattern{
+  opacity:.9!important;
+  width:560px!important;height:560px!important;margin:-280px 0 0 -280px!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg font-family='Georgia,serif' font-style='italic'%3E%3Ctext x='18' y='54' font-size='32' fill='%230b2559' fill-opacity='.40'%3E%E2%88%91%3C/text%3E%3Ctext x='168' y='52' font-size='32' fill='%23d9a100' fill-opacity='.55'%3E%CF%80%3C/text%3E%3Ctext x='40' y='122' font-size='34' fill='%230b2559' fill-opacity='.36'%3E%E2%88%AB%3C/text%3E%3Ctext x='150' y='126' font-size='34' fill='%23d9a100' fill-opacity='.50'%3E%E2%88%9A%3C/text%3E%3Ctext x='22' y='202' font-size='32' fill='%23d9a100' fill-opacity='.50'%3E%E2%88%9E%3C/text%3E%3Ctext x='96' y='206' font-size='30' fill='%230b2559' fill-opacity='.40'%3E%CE%B8%3C/text%3E%3Ctext x='176' y='202' font-size='30' fill='%230b2559' fill-opacity='.36'%3E%CE%94%3C/text%3E%3C/g%3E%3C/svg%3E")!important;
+  background-size:240px 240px!important;
+  background-repeat:repeat!important;
+  background-position:0 0!important;
+}
+/* Pencil visible on mobile too, smaller */
+@media (hover:none),(pointer:coarse){.pf{display:block!important;width:30px!important;height:30px!important;opacity:0;transform-origin:4px 26px}}
+.pf svg{width:100%!important;height:100%!important}
+@media (max-width:768px){
+  #cursorPattern{width:420px!important;height:420px!important;margin:-210px 0 0 -210px!important;background-size:200px 200px!important;opacity:.85!important}
+  /* soft translucent cards (NO blur) so symbols show through on mobile */
+  .card,.hc2,.bk-box{background:rgba(255,255,255,.88)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 }
 </style>
 </head>
@@ -1476,49 +1493,42 @@ const toastEl=document.createElement('div');toastEl.id='toast';document.body.app
 let tmr;function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tmr);tmr=setTimeout(()=>toastEl.classList.remove('on'),3500)}
 buildSite();
 (function(){
-  if (window.matchMedia && (matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(pointer:coarse)').matches)) return;
-  const init = () => {
-  const el = document.getElementById('cursorPattern'); if (!el) return;
-  let tx = 0, ty = 0, x = 0, y = 0, raf = 0, on = false, half = el.offsetWidth / 2;
-  const tick = () => {
-    x += (tx - x) * 0.12; y += (ty - y) * 0.12;
-    el.style.transform = 'translate3d(' + (x - half) + 'px,' + (y - half) + 'px,0)';
-    raf = on && (Math.abs(tx - x) > 0.3 || Math.abs(ty - y) > 0.3) ? requestAnimationFrame(tick) : 0;
-  };
-  const stop = () => { on = false; el.classList.remove('on'); if (raf) { cancelAnimationFrame(raf); raf = 0; } };
-  const move = (cx, cy) => {
-    tx = cx; ty = cy;
-    if (!on) { on = true; half = el.offsetWidth / 2; x = tx; y = ty; el.classList.add('on'); }
-    if (!raf) raf = requestAnimationFrame(tick);
-  };
-  document.addEventListener('pointermove', e => move(e.clientX, e.clientY), {passive: true});
-  /* touch events keep firing while the page scrolls (pointer events get cancelled by the browser) */
-  const tm = e => { const t = e.touches[0]; if (t) move(t.clientX, t.clientY); };
-  document.addEventListener('touchstart', tm, {passive: true});
-  document.addEventListener('touchmove', tm, {passive: true});
-  document.addEventListener('touchend', stop, {passive: true});
-  document.addEventListener('touchcancel', stop, {passive: true});
-  document.documentElement.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') stop(); }, {passive: true}); /* touch: pointerleave fires when scrolling starts, touchend handles it */
-  window.addEventListener('blur', stop);
-  };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-})();
-(function(){
  const init=()=>{
- const el=document.getElementById('pencilFollower');
- if(!el||matchMedia('(pointer:coarse)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
- let tx=innerWidth/2,ty=innerHeight/2,cx=tx,cy=ty,px=tx,py=ty,raf=null,idle=null;
- const move=e=>{tx=e.clientX;ty=e.clientY;if(!el.classList.contains('on')){cx=px=tx;cy=py=ty}el.classList.add('on');if(!raf)raf=requestAnimationFrame(loop);clearTimeout(idle);idle=setTimeout(()=>{el.classList.remove('on')},1800);};
- function loop(){
-  cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;
-  const dx=cx-px,dy=cy-py,spd=Math.min(22,Math.hypot(dx,dy));
-  const ang=Math.max(-28,Math.min(28,dx*1.6));
-  el.style.transform=`translate3d(${cx-6}px,${cy-34}px,0) rotate(${ang}deg) scale(${1+Math.min(.08,spd*.004)})`;
-  px=cx;py=cy;
-  if(Math.hypot(tx-cx,ty-cy)>.5||spd>.5){raf=requestAnimationFrame(loop)}else{raf=null}
+ const pat=document.getElementById('cursorPattern'), pen=document.getElementById('pencilFollower');
+ if(!pat||!pen) return;
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){pat.style.display='none';pen.style.display='none';return}
+ const coarse=matchMedia('(pointer:coarse)').matches, OX=coarse?4:6, OY=coarse?26:34;
+ let tx=innerWidth/2,ty=innerHeight/2,cx=tx,cy=ty,px=tx,py=ty,raf=null,last=0;
+ let autoT=0, penActive=false, penHide=null, penShown=false, lx=null;
+ function loop(now){
+  const dt=Math.min(48,now-last||16); last=now;
+  /* pattern: gentle idle drift + follow pointer/touch (CSS margin centres the box on the point) */
+  autoT+=dt*.00035;
+  const gx=tx+Math.cos(autoT)*90, gy=ty+Math.sin(autoT*1.3)*70;
+  cx+=(gx-cx)*.08; cy+=(gy-cy)*.08;
+  pat.style.transform=`translate3d(${cx}px,${cy}px,0)`;
+  /* pencil: follows touch/pointer with small tilt, light hover while active */
+  if(penActive){
+   const ptx=tx+Math.cos(autoT)*18, pty=ty+Math.sin(autoT*1.4)*14;
+   px+=(ptx-px)*.18; py+=(pty-py)*.18;
+   const ang=Math.max(-26,Math.min(26,(px-(lx===null?px:lx))*1.5)); lx=px;
+   pen.style.transform=`translate3d(${px-OX}px,${py-OY}px,0) rotate(${ang}deg)`;
+   if(!penShown){pen.style.opacity='.95';penShown=true}
+  } else if(penShown){pen.style.opacity='0';penShown=false}
+  raf=requestAnimationFrame(loop);
  }
- addEventListener('pointermove',move,{passive:true});
- addEventListener('pointerdown',e=>{el.animate([{transform:el.style.transform+' scale(1)'},{transform:el.style.transform+' scale(.9)'},{transform:el.style.transform+' scale(1)'}],{duration:180});},{passive:true});
+ function wake(x,y){
+  tx=x;ty=y;
+  if(!penActive){px=x;py=y;lx=null}
+  penActive=true; clearTimeout(penHide); penHide=setTimeout(()=>{penActive=false},1400);
+ }
+ addEventListener('pointermove',e=>wake(e.clientX,e.clientY),{passive:true});
+ addEventListener('touchmove',e=>{if(e.touches[0])wake(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+ addEventListener('touchstart',e=>{if(e.touches[0])wake(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+ addEventListener('pointerdown',e=>{wake(e.clientX,e.clientY); if(pen.animate){try{pen.animate([{filter:'drop-shadow(0 4px 6px rgba(11,37,89,.25))'},{filter:'drop-shadow(0 8px 12px rgba(217,161,0,.6))'},{filter:'drop-shadow(0 4px 6px rgba(11,37,89,.25))'}],{duration:220})}catch(_){}}},{passive:true});
+ /* show pencil briefly on mobile so it is visible without touching */
+ if(coarse){tx=innerWidth*.5; ty=innerHeight*.55; cx=px=tx; cy=py=ty; penActive=true; penHide=setTimeout(()=>{penActive=false},2500);}
+ raf=requestAnimationFrame(loop);
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
