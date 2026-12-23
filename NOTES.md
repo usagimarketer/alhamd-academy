@@ -209,3 +209,4 @@ Repo ka suggested layout:
 - 2026-12-23: TASK 18f 10th Mathematics Deleted Syllabus (12 Units + Drive links), openDeleted Unit/Chapter wording, book-page button, search parity.
 - 2026-12-23: Home 'Deleted Syllabus' card got 'Mathematics 10th — Mark on Book' button.
 - 2026-12-23: TASK 23 cursor/touch-following dot pattern (#cursorPattern, rAF lerp .12, reduced-motion off, no blur). +2.7 KB, LH mobile 97.
+- 2026-12-23: TASK 23b cursor pattern darker (2 dot layers rgba(30,64,175,.48/.28), mobile opacity .85).
