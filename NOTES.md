@@ -213,3 +213,4 @@ Repo ka suggested layout:
 - 2026-12-23: TASK 24 Navy+Gold theme, new logo images/logo.webp (BRAND), hero tagline 'Learn • Prepare • Excel', hero auto-adjusts mobile. +1.9 KB (138.1 KB), LH mobile 97.
 - 2026-12-23: TASK 24b hero tagline now Urdu quote (rtl, Nastaliq font stack: Jameel Kasheeda -> Noto Nastaliq Urdu fallback); no new font loaded.
 - 2026-12-23: TASK 25 pencil cursor follower (#pencilFollower, desktop fine-pointer only; off on touch/reduced-motion). #cursorPattern now also off on coarse pointers (display:none + JS skip).
+- 2026-12-23: TASK 26 cursor pattern changed from dots to math symbols (inline SVG data URI, CSS only, no extra request).
