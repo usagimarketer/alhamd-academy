@@ -564,6 +564,12 @@ body{background-color:#f4f7fc}
  .hero2 h1{font-size:22px!important}
  .hero2 .hero-tag{font-size:16px!important;line-height:1.9!important;text-align:left;margin-top:4px!important}
 }
+/* pencil cursor follower (desktop fine pointer only) */
+.pf{position:fixed;left:0;top:0;width:40px;height:40px;pointer-events:none;z-index:9990;opacity:0;transition:opacity .18s;will-change:transform;transform-origin:6px 34px;filter:drop-shadow(0 4px 6px rgba(11,37,89,.25))}
+.pf.on{opacity:1}
+.pf svg{display:block}
+@media (hover:none),(pointer:coarse){.pf{display:none!important}#cursorPattern{display:none!important}}
+@media (prefers-reduced-motion:reduce){.pf{display:none!important}}
 </style>
 </head>
 <body>
@@ -1459,7 +1465,7 @@ const toastEl=document.createElement('div');toastEl.id='toast';document.body.app
 let tmr;function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tmr);tmr=setTimeout(()=>toastEl.classList.remove('on'),3500)}
 buildSite();
 (function(){
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia && (matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(pointer:coarse)').matches)) return;
   const init = () => {
   const el = document.getElementById('cursorPattern'); if (!el) return;
   let tx = 0, ty = 0, x = 0, y = 0, raf = 0, on = false, half = el.offsetWidth / 2;
@@ -1486,8 +1492,35 @@ buildSite();
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+(function(){
+ const init=()=>{
+ const el=document.getElementById('pencilFollower');
+ if(!el||matchMedia('(pointer:coarse)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+ let tx=innerWidth/2,ty=innerHeight/2,cx=tx,cy=ty,px=tx,py=ty,raf=null,idle=null;
+ const move=e=>{tx=e.clientX;ty=e.clientY;if(!el.classList.contains('on')){cx=px=tx;cy=py=ty}el.classList.add('on');if(!raf)raf=requestAnimationFrame(loop);clearTimeout(idle);idle=setTimeout(()=>{el.classList.remove('on')},1800);};
+ function loop(){
+  cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;
+  const dx=cx-px,dy=cy-py,spd=Math.min(22,Math.hypot(dx,dy));
+  const ang=Math.max(-28,Math.min(28,dx*1.6));
+  el.style.transform=`translate3d(${cx-6}px,${cy-34}px,0) rotate(${ang}deg) scale(${1+Math.min(.08,spd*.004)})`;
+  px=cx;py=cy;
+  if(Math.hypot(tx-cx,ty-cy)>.5||spd>.5){raf=requestAnimationFrame(loop)}else{raf=null}
+ }
+ addEventListener('pointermove',move,{passive:true});
+ addEventListener('pointerdown',e=>{el.animate([{transform:el.style.transform+' scale(1)'},{transform:el.style.transform+' scale(.9)'},{transform:el.style.transform+' scale(1)'}],{duration:180});},{passive:true});
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
 </script>
 <a id="waSticky" class="wa-sticky" href="https://wa.me/923040947667?text=Assalam%20o%20Alaikum%20Sir%2C%20mujhe%20AlHamd%20Online%20Academy%20ke%20baare%20mein%20maloomat%20chahiye" target="_blank" rel="noopener" aria-label="WhatsApp Sir USama"><svg viewBox="0 0 24 24" width="28" height="28" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
 <div id="cursorPattern" aria-hidden="true"></div>
+<div id="pencilFollower" class="pf" aria-hidden="true">
+  <svg viewBox="0 0 64 64" width="40" height="40">
+    <path d="M8 56l4-12L44 12l10 10L22 54 8 56z" fill="#d9a100" stroke="#0b2559" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M44 12l4-4a4 4 0 0 1 6 0l4 4a4 4 0 0 1 0 6l-4 4z" fill="#f5b301" stroke="#0b2559" stroke-width="3"/>
+    <path d="M8 56l4-12 8 8z" fill="#0b2559"/>
+    <circle cx="50" cy="14" r="2.5" fill="#fff"/>
+  </svg>
+</div>
 </body>
 </html>
