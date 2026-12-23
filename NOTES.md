@@ -215,3 +215,4 @@ Repo ka suggested layout:
 - 2026-12-23: TASK 25 pencil cursor follower (#pencilFollower, desktop fine-pointer only; off on touch/reduced-motion). #cursorPattern now also off on coarse pointers (display:none + JS skip).
 - 2026-12-23: TASK 26 cursor pattern changed from dots to math symbols (inline SVG data URI, CSS only, no extra request).
 - 2026-12-23: TASK 27 bigger/spaced math symbols, pattern + pencil now visible on mobile, ONE shared rAF loop (continuous drift), translucent no-blur cards on mobile. LH mobile 97.
+- 2026-12-23: TASK 24c Urdu hero tagline centred + larger (26-36px) on desktop >=769px; mobile unchanged.
