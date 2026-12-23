@@ -208,3 +208,4 @@ Repo ka suggested layout:
 - 2026-12-23: TASK 18b-7 Deleted Syllabus 10th Physics Chapters 14-21 Drive links added (all 10-21 now filled).
 - 2026-12-23: TASK 18f 10th Mathematics Deleted Syllabus (12 Units + Drive links), openDeleted Unit/Chapter wording, book-page button, search parity.
 - 2026-12-23: Home 'Deleted Syllabus' card got 'Mathematics 10th — Mark on Book' button.
+- 2026-12-23: TASK 23 cursor/touch-following dot pattern (#cursorPattern, rAF lerp .12, reduced-motion off, no blur). +2.7 KB, LH mobile 97.
