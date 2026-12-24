@@ -1249,7 +1249,7 @@ document.addEventListener('input', function(e) {
     return {text: en.text, action: en.action, score: t}; })
     .filter(Boolean);
   BOARD_UPDATES.forEach(u => { const h = sNorm(u.title); let t = 0; for (const w of words) { if (!h.includes(w)) { t = 0; break; } t += 1; } if (t) results.push({text: 'Board Update — ' + u.title, action: () => openBoardUpdates(), score: t}); });
-  Object.keys(DELETED).forEach(key => { const [c, sb] = key.split('|'), W = sb === 'Mathematics' ? 'Unit' : 'Chapter'; Object.keys(DELETED[key]).forEach(k => { const t = DELETED[key][k].title || ''; const h = sNorm(c + ' ' + sb + ' ' + W + ' ' + k + ' ' + t + ' deleted syllabus'); let sc = 0; for (const w of words) { if (!h.includes(w)) { sc = 0; break; } sc += 1; } if (sc) results.push({text: c + ' ' + sb + ' Deleted — ' + (/^(Unit|Chapter)\b/i.test(t) ? t : W + ' ' + k + (t ? ' — ' + t : '')), action: () => openDeleted(c, sb), score: sc}); }); });
+  Object.keys(DELETED).forEach(key => { const [c, sb] = key.split('|'), W = sb === 'Mathematics' ? 'Unit' : 'Chapter'; Object.keys(DELETED[key]).forEach(k => { const t = DELETED[key][k].title || '', isN = /^\d+$/.test(k); const h = sNorm(c + ' ' + sb + ' ' + (isN ? W + ' ' + k : '') + ' ' + t + ' deleted syllabus'); let sc = 0; for (const w of words) { if (!h.includes(w)) { sc = 0; break; } sc += 1; } if (sc) results.push({text: c + ' ' + sb + ' Deleted — ' + (!isN ? (t || k) : /^(Unit|Chapter)\b/i.test(t) ? t : W + ' ' + k + (t ? ' — ' + t : '')), action: () => openDeleted(c, sb), score: sc}); }); });
   results.sort((a, b) => b.score - a.score); results.length = Math.min(results.length, 8);
   SRES = results;
 
@@ -1315,12 +1315,14 @@ const DELETED = { '10th|Physics': { 10:{title:'Chapter 10 — Thermal Physics', 
  9:{title:'Unit 9 — Tangent and Angles of a Circle', url:'https://drive.google.com/file/d/1jO2Ww-pqNyk45WA6oUve_PmQDoS926Gd/view?usp=drive_link'},
  10:{title:'Unit 10 — Practical Geometry of Circles', url:'https://drive.google.com/file/d/1jZQKyfA_LkPtD8Mu32gdpi3iLFJeKQes/view?usp=drive_link'},
  11:{title:'Unit 11 — Information Handling', url:'https://drive.google.com/file/d/1QZh_-Vg3HQrlenF4lJHyS-xxK4FBIHNJ/view?usp=drive_link'},
- 12:{title:'Unit 12 — Probability', url:'https://drive.google.com/file/d/1354vmIo8RmdA4cWtxvrMrfXgvGFz2kMX/view?usp=drive_link'}
+ 12:{title:'Unit 12 — Probability', url:'https://drive.google.com/file/d/1354vmIo8RmdA4cWtxvrMrfXgvGFz2kMX/view?usp=drive_link'},
+ 'Answers':{title:'Answers', url:'https://drive.google.com/file/d/1jFWZLXZ8ixDOx1E05iJSisnsh1BQfFvg/view?usp=drive_link'},
+ 'Glossary':{title:'Glossary', url:'https://drive.google.com/file/d/1dR_w6VW318a59JPSIY9DwInyqFwXmZ0F/view?usp=drive_link'}
 } };
 function openDeleted(cls, subject){
-  const box = $('#dlb'), d = DELETED[cls + '|' + subject] || {}, ks = Object.keys(d), W = subject === 'Mathematics' ? 'Unit' : 'Chapter';
-  box.innerHTML = `<div class="card"><h2 style="margin-bottom:4px">${esc(cls)} ${esc(subject)} — Deleted Syllabus (Mark on Book)</h2><p class="hint">${ks.length} ${W}s</p>
-  <div class="del-list">${ks.map(k => `<div class="del-row"><span class="del-n">${esc(k)}</span><span class="del-t">${esc(/^(Unit|Chapter)\b/i.test(d[k].title || '') ? d[k].title : (W + ' ' + k + (d[k].title ? ' — ' + d[k].title : '')))}</span><button class="del-dl" data-ch="${esc(k)}">📄 Download</button></div>`).join('')}</div>
+  const box = $('#dlb'), d = DELETED[cls + '|' + subject] || {}, ks = Object.keys(d), W = subject === 'Mathematics' ? 'Unit' : 'Chapter', num = k => /^\d+$/.test(k), nn = ks.filter(num).length, ex = ks.length - nn;
+  box.innerHTML = `<div class="card"><h2 style="margin-bottom:4px">${esc(cls)} ${esc(subject)} — Deleted Syllabus (Mark on Book)</h2><p class="hint">${nn} ${W}s${ex ? ' + ' + ex : ''}</p>
+  <div class="del-list">${ks.map(k => `<div class="del-row"><span class="del-n">${esc(num(k) ? k : k.charAt(0).toUpperCase())}</span><span class="del-t">${esc(!num(k) ? (d[k].title || k) : /^(Unit|Chapter)\b/i.test(d[k].title || '') ? d[k].title : (W + ' ' + k + (d[k].title ? ' — ' + d[k].title : '')))}</span><button class="del-dl" data-ch="${esc(k)}">📄 Download</button></div>`).join('')}</div>
   <button class="btn" data-del-home style="margin-top:16px">⬅️ Wapas</button></div>`;
   box.onclick = e => {
     const t = e.target.closest('[data-ch],[data-del-home]'); if (!t) return;
