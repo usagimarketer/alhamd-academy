@@ -220,3 +220,4 @@ Repo ka suggested layout:
 - 2026-12-24: TASK 29 icon constellation canvas (#constellationCanvas, sprites ∑π√∞θΔx²≠ + book + cap, own rAF, 36 nodes desktop/18 mobile@30fps, pauses when hidden) replaces #cursorPattern (hidden). +4.4 KB (149.4 KB), LH mobile 97.
 - 2026-12-24: TASK 18e-3 replaced all 12 Drive links in DELETED['10th|Mathematics'].
 - 2026-12-24: TASK 18e-4 10th Mathematics Deleted Syllabus: added Answers + Glossary rows after Unit 12 (A/G badges, subtitle '12 Units + 2'); search shows them by title.
+- 2026-12-24 TASK 30: constellation canvas upgraded — 11 colorful educational vector icon sprites + 5 math symbols (offscreen 40x40), 52/26 nodes, darker navy/gold lines, opacity .95/.85, batched Path2D, single rAF.
