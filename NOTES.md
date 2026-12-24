@@ -217,3 +217,4 @@ Repo ka suggested layout:
 - 2026-12-23: TASK 27 bigger/spaced math symbols, pattern + pencil now visible on mobile, ONE shared rAF loop (continuous drift), translucent no-blur cards on mobile. LH mobile 97.
 - 2026-12-23: TASK 24c Urdu hero tagline centred + larger (26-36px) on desktop >=769px; mobile unchanged.
 - 2026-12-24: TASK 28 book + graduation cap added to cursor pattern SVG tile (260px; mobile 220px). CSS only; SVG paths self-closed to keep the data URI valid.
+- 2026-12-24: TASK 29 icon constellation canvas (#constellationCanvas, sprites ∑π√∞θΔx²≠ + book + cap, own rAF, 36 nodes desktop/18 mobile@30fps, pauses when hidden) replaces #cursorPattern (hidden). +4.4 KB (149.4 KB), LH mobile 97.
