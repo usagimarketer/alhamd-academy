@@ -223,3 +223,4 @@ Repo ka suggested layout:
 - 2026-12-24 TASK 30: constellation canvas upgraded — 11 colorful educational vector icon sprites + 5 math symbols (offscreen 40x40), 52/26 nodes, darker navy/gold lines, opacity .95/.85, batched Path2D, single rAF.
 - 2026-12-24 TASK 31: constellation — 6 icons (removed videoBook/atomBook/classroom/school/calcRuler) + 6 math symbols, 36/18 nodes, link dist 115/95, same-icon pairs not linked, pulsing line alpha + sparkle segments on close links (max 20), gold pointer lines.
 - 2026-12-24 TASK 32: pencil cursor follower removed completely (HTML, .pf CSS, pencil JS); #cursorPattern loop + constellation untouched.
+- 2026-12-25 TASK 33: Student Portal (STUDENTS data, ?student=Name auto-login, floating #stuFab, homework PDF + WhatsApp CTA).
