@@ -226,3 +226,4 @@ Repo ka suggested layout:
 - 2026-12-25 TASK 33: Student Portal (STUDENTS data, ?student=Name auto-login, floating #stuFab, homework PDF + WhatsApp CTA).
 - 2026-12-25 TASK 33b: Subhan Homework 1 PDF link added.
 - 2026-12-25 TASK 33c: Subhan Homework 1 PDF link replaced.
+- 2026-12-25 TASK 34: Class 8 Notes (Mathematics, Domain>Sub-Domain>Exercise c8 cards, SITE Notes link, search).

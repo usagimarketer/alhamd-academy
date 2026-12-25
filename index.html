@@ -627,6 +627,15 @@ main{position:relative;z-index:1}
 .stu-hw{border:1px solid var(--ln);border-radius:12px;padding:12px;margin:10px 0;background:rgba(11,37,89,.03)}
 .stu-dl{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:9px 14px;border-radius:10px;background:#0b2559;color:#fff;text-decoration:none;font-weight:700;font-size:14px;min-height:44px}
 .stu-wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;padding:12px;border-radius:12px;background:#25D366;color:#fff;font-weight:700;text-decoration:none;min-height:44px}
+/* TASK 34: Class 8 Notes */
+.c8-card{display:flex;align-items:center;gap:12px;padding:14px 16px;margin:10px 0;border-radius:14px;background:#fff;border:1px solid rgba(11,37,89,.14);box-shadow:0 4px 14px rgba(11,37,89,.08);cursor:pointer;transition:.2s}
+.c8-card:hover{transform:translateY(-2px);border-color:#d9a100;box-shadow:0 8px 20px rgba(11,37,89,.14)}
+.c8-badge{flex:none;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#0b2559,#17408b);color:#fff;font:800 20px system-ui;display:flex;align-items:center;justify-content:center;border-bottom:2px solid #d9a100}
+.c8-tx{flex:1;min-width:0}.c8-tx b{display:block;font-size:15px;color:#0b2559}.c8-tx small{color:var(--mu);font-size:12px}
+.c8-pill{display:inline-block;padding:3px 10px;border-radius:20px;background:#fff8e1;color:#8a6500;font-size:11px;font-weight:700;border:1px solid rgba(217,161,0,.35)}
+.c8-dl{flex:none;padding:9px 14px;border-radius:10px;background:#0b2559;color:#fff;font-weight:700;font-size:13px;border:0;cursor:pointer;min-height:44px}
+button.c8-card{width:100%;text-align:left;font:inherit}
+@media(max-width:768px){.c8-card{padding:12px}.c8-dl{font-size:12px;padding:8px 10px}}
 </style>
 </head>
 <body>
@@ -658,6 +667,15 @@ const BRAND="./images/logo.webp";
    Naya sawal/exercise/unit add karne ke liye bas neeche wali list mein ek line barhayein.
    Aakhri level par Google Drive ka link paste karein (normal share link chalta hai). */
 const NOTES={
+ '8th Class Notes':{
+  'Mathematics':{
+   'Domain 2: Algebra':{
+    'Sub-Domain (ii): Expansion and Factorisation':{
+     'Exercise 2.16':'' // url empty => 'PDF jald add hoga'; paste Drive link later
+    }
+   }
+  }
+ },
  '10th Class Notes':{
   'Mathematics':{
    'Unit 02: Quadratic Equations and Inequalities':{
@@ -1037,7 +1055,8 @@ function openNotes(p){
     const classPrefix = p[0].split(' ')[0]; // "9th", "10th", ...
     const bookKey = classPrefix + ' Text Book';
     let defSubs = [];
-    if (BOOKS[bookKey]) { defSubs = Object.keys(BOOKS[bookKey]); }
+    if (p[0]==='8th Class Notes') { defSubs = []; }
+    else if (BOOKS[bookKey]) { defSubs = Object.keys(BOOKS[bookKey]); }
     else { defSubs = ['Urdu','English','Mathematics','Islamiat','Science','Computer','Pak Studies']; }
     const keys = Object.keys(n).filter(k=>k!=='');
     currentSubs = [...new Set([...keys, ...defSubs])];
@@ -1053,6 +1072,12 @@ function openNotes(p){
     currentSubs = Object.keys(n);
     if (currentSubs.length === 0) {
       h += `<p class="hint" style="margin-top:16px">Is hisse mein abhi notes add nahi hue. Jald add kiye jayenge.</p>`;
+    } else if (p[0]==='8th Class Notes') {
+      h += currentSubs.map((k,i)=>{
+        if (p.length===4) return `<div class="c8-card" style="cursor:default"><div class="c8-tx"><b>${esc(k)}</b><small>Exercise</small></div><button class="c8-dl" data-k="${i}">📄 Download PDF</button></div>`;
+        const bd = p.length===2 ? (k.match(/\d+/)||['•'])[0] : ((k.match(/\([^)]+\)/)||['•'])[0]);
+        return `<button class="c8-card" data-k="${i}"><span class="c8-badge"${bd.length>2?' style="font-size:14px"':''}>${esc(bd)}</span><span class="c8-tx"><b>${esc(k)}</b><small>${p.length===2?'Domain':'Sub-Domain'}</small></span></button>`;
+      }).join('');
     } else {
       h += currentSubs.map((k,i)=>`<button class="lk" data-k="${i}">${esc(k)}</button>`).join('');
     }
@@ -1063,6 +1088,7 @@ function openNotes(p){
  box.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const i=+b.dataset.b;i===0?go('home'):openNotes(p.slice(0,i))});
  box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
    const sub = currentSubs[+b.dataset.k];
+   if(p.length===4 && p[0]==='8th Class Notes'){const u=n[sub];if(typeof u==='string'&&u)window.open(u,'_blank','noopener');else toast('PDF jald add hoga');return}
    if(p.length===1 && /Past Papers$/.test(p[0])){openPastPapers(p[0].split(' ')[0], sub);return}
    if(p.length===1 && BOOKS[p[0]] && BOOKS[p[0]][sub]){openBook(BOOKS[p[0]][sub]);return}
    if(p.length===1 && p[0]==='9th Class Pairing' && sub==='Mathematics'){
@@ -1229,7 +1255,7 @@ const sIndex = () => {
     const hay=sNorm(text+' '+extra); SIDX.push({text, hay, tok:hay.split(/[^a-z0-9؀-ۿ]+/).filter(Boolean), action}); };
   SITE.forEach(c => c.l.forEach(([n,fn]) => add(n, c.t, fn)));
   for (const cls in BOOKS) for (const sub in BOOKS[cls]) add(BOOKS[cls][sub].title || (cls+' '+sub), cls+' '+sub+' book textbook kitab', () => openBook(BOOKS[cls][sub]));
-  ['9th','10th','11th','12th'].forEach(c => {
+  ['8th','9th','10th','11th','12th'].forEach(c => {
     add(c+' Class Notes', '', INFO(c+' Class Notes'));
     Object.keys(BOOKS[c+' Text Book'] || {}).forEach(sub => add(c+' '+sub+' Past Papers', 'past paper pastpapers', () => openPastPapers(c, sub)));
   });
@@ -1430,7 +1456,7 @@ const SITE=[
  {t:'Model Papers', c:'#f59e0b', k:'📝', l:CL('Model Papers')},
  {t:'Test Series',c:'#2196f3',k:'📝',l:CL('Test Series')},
  {t:'Text Books',c:'#4caf50',k:'📚',l:TB},
- {t:'Notes',c:'#ff9800',k:'🎓',l:CL('Class Notes')},
+ {t:'Notes',c:'#ff9800',k:'🎓',l:[['8th Class Notes', INFO('8th Class Notes')], ...CL('Class Notes')]},
  {t:'Past Papers',c:'#e91e63',k:'📑',l:CL('Past Papers')},
  {t:'Results',c:'#10b981',k:'📊',l:CL('Class Result')},
  {t:'Paper Maker',c:'#06b6d4',k:'📝',l:[['Paid Service (WhatsApp)', () => window.open('https://wa.me/923040947667?text=Assalam%20o%20Alaikum%20Sir,%20I%20want%20to%20know%20about%20the%20Paid%20Paper%20Maker%20Service.', '_blank')], ['Free Service (PaperDesk)', () => window.open('https://paperdesk.whisperperks.com/', '_blank')]]},
