@@ -660,6 +660,13 @@ button.c8-card{width:100%;text-align:left;font:inherit}
 .c8-toggle button.on{background:#0b2559;color:#fff}
 .c8-meta{font-size:12px;color:var(--mu);margin-top:4px}
 @media(max-width:768px){.c8-toggle button{padding:8px 10px;font-size:11px}}
+.c8-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px;align-items:center}
+.c8-navbtn,.c8-wa{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--ln);background:#fff;color:#0b2559;font:700 13px system-ui;cursor:pointer;text-decoration:none;min-height:44px}
+.c8-navbtn:hover{border-color:#d9a100;background:#fff8e1}
+.c8-wa{background:#25D366;color:#fff;border-color:#25D366}
+.c8-wa:hover{background:#1da851}
+.c8-backnotes{margin-left:auto}
+@media(max-width:768px){.c8-navbtn,.c8-wa{flex:1 1 46%;padding:10px;font-size:12px}.c8-backnotes{margin-left:0}}
 </style>
 </head>
 <body>
@@ -1118,8 +1125,15 @@ function openNotes(p){
     }
   }
  }
+ if (p[0]==='8th Class Notes' && p.length>=2) {
+  let par=NOTES['8th Class Notes'];for(const k of p.slice(1,-1))par=par[k];
+  const keys=Object.keys(par),cur=p[p.length-1],idx=keys.indexOf(cur);
+  h+=`<div class="c8-nav">${idx>0?`<button class="c8-navbtn" data-c8prev="${idx-1}">⬅ Previous</button>`:''}<a class="c8-wa" href="https://wa.me/?text=${encodeURIComponent(cur+' — '+location.href)}" target="_blank" rel="noopener">💬 Share on WhatsApp</a>${idx<keys.length-1?`<button class="c8-navbtn" data-c8next="${idx+1}">Next ➡</button>`:''}<button class="c8-navbtn c8-backnotes" data-c8home="1">📚 Back to Notes</button></div>`;
+  var c8keys=keys;
+ }
  h+=`<button class="btn" id="nback" style="margin-top:12px">⬅️ Wapas</button></div>`;
  const box=$('#nb');box.innerHTML=h;
+ box.querySelectorAll('[data-c8prev],[data-c8next],[data-c8home]').forEach(b=>b.onclick=()=>{const d=b.dataset;if(d.c8home)openNotes(['8th Class Notes']);else openNotes([...p.slice(0,-1),c8keys[+(d.c8prev??d.c8next)]])});
  const c8f=$('#c8Filter');if(c8f)c8f.oninput=()=>{const q=c8f.value.trim().toLowerCase();box.querySelectorAll('.c8-card,.lk').forEach(el=>{const t=el.closest('.c8-row')||el;t.style.display=(!q||t.textContent.toLowerCase().includes(q))?'':'none'})};
  box.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const i=+b.dataset.b;i===0?go('home'):openNotes(p.slice(0,i))});
  box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{

@@ -234,3 +234,4 @@ Repo ka suggested layout:
 - 2026-12-26 TASK 37: Exercise 2.16 embedded iframe viewer removed; per type (Handwritten/New) 👁 View (Drive /preview, new tab) + ⬇ Download (uc?export=download) icon buttons.
 - 2026-12-26 TASK 38-1: Class 8 Notes hub — stats line (countC8) + SNC 2025–26 / Updated pills + live filter input on Domain/Sub-Domain/Exercise lists.
 - 2026-12-26 TASK 38-2: Exercise 2.16 = one card with Handwritten|New segmented toggle, 👁/⬇ icon buttons and per-file view/download counters (localStorage c8_<id>_v/_d).
+- 2026-12-26 TASK 38-3: Class 8 Notes bottom nav (.c8-nav) — Previous/Next among siblings, Share on WhatsApp, Back to Notes (Mathematics and deeper levels).
