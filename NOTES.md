@@ -231,3 +231,4 @@ Repo ka suggested layout:
 - 2026-12-26 TASK 35b: 'Factorisation' -> 'Factorization'; Class 8 exercise = ONE row with two buttons (✍️ Handwritten / ✨ New).
 - 2026-12-26 TASK 31bc: constellation sprites — removed bulbBook, colorBulb, paperPlane; added ∫, d/dx, f(x), α, β, γ (pool = 3 icons + 12 math).
 - 2026-12-26 TASK 36: Exercise 2.16 Drive links (Handwritten + New) open in in-site embedded viewer (.c8-view, iframe /preview, .pdfblk toolbar cover, Close PDF, context menu blocked); no new tab.
+- 2026-12-26 TASK 37: Exercise 2.16 embedded iframe viewer removed; per type (Handwritten/New) 👁 View (Drive /preview, new tab) + ⬇ Download (uc?export=download) icon buttons.

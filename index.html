@@ -645,12 +645,11 @@ button.c8-card{width:100%;text-align:left;font:inherit}
 .c8-dl.c8-hw{background:#fff8e1;color:#7a5a00;border:1.5px solid #d9a100;padding:8px 10px;font-size:12px}
 .c8-dl.c8-new{background:#0b2559;color:#fff;border:1.5px solid #0b2559;padding:8px 10px;font-size:12px}
 @media(max-width:480px){.c8-btns{gap:4px}.c8-dl.c8-hw,.c8-dl.c8-new{padding:6px 8px;font-size:11px}}
-.c8-view{margin:10px 0 4px}
-.c8-view .pdfw{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--ln);background:#fff}
-.c8-view iframe{width:100%;height:70vh;border:0;display:block}
-.c8-view .pdfblk{position:absolute;top:0;right:0;width:96px;height:72px;background:transparent;z-index:2}
-.c8-close{margin-top:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--ln);background:#fff;color:var(--tx);font-weight:700;cursor:pointer;min-height:44px}
-@media(max-width:768px){.c8-view iframe{height:62vh}.c8-view .pdfblk{width:110px;height:80px}}
+.c8-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;border:1.5px solid var(--ln);background:#fff;color:#0b2559;font-size:18px;cursor:pointer;padding:0;min-height:40px}
+.c8-icon-btn:hover{border-color:#d9a100;background:#fff8e1}
+.c8-icon-btn.dl{background:#0b2559;color:#fff;border-color:#0b2559}
+.c8-icon-btn.dl:hover{background:#17408b}
+@media(max-width:768px){.c8-icon-btn{width:44px;height:44px}}
 </style>
 </head>
 <body>
@@ -1092,7 +1091,7 @@ function openNotes(p){
       h += `<p class="hint" style="margin-top:16px">Is hisse mein abhi notes add nahi hue. Jald add kiye jayenge.</p>`;
     } else if (p[0]==='8th Class Notes') {
       h += currentSubs.map((k,i)=>{
-        if (p.length===4 && n[k] && typeof n[k]==='object') return `<div class="c8-card" style="cursor:default"><div class="c8-tx"><b>${esc(k)}</b><small>Exercise</small></div><div class="c8-btns"><button class="c8-dl c8-hw" data-k="${i}" data-t="Handwritten" title="Handwritten">✍️ Handwritten</button><button class="c8-dl c8-new" data-k="${i}" data-t="New" title="New">✨ New</button></div></div><div class="c8-view" hidden></div>`;
+        if (p.length===4 && n[k] && typeof n[k]==='object') return `<div class="c8-row">`+['Handwritten','New'].filter(t=>t in n[k]).map(t=>`<div class="c8-card" style="cursor:default"><span class="c8-badge">${t[0]}</span><div class="c8-tx"><b>${esc(k)} — ${t}</b><span class="c8-pill ${t==='New'?'navy':'gold'}">${t}</span></div><div class="c8-btns"><button class="c8-icon-btn" type="button" data-k="${i}" data-t="${t}" data-a="v" title="View PDF" aria-label="View ${t} PDF">👁</button><button class="c8-icon-btn dl" type="button" data-k="${i}" data-t="${t}" data-a="d" title="Download PDF" aria-label="Download ${t} PDF">⬇</button></div></div>`).join('')+`</div>`;
         if (p.length===4) return `<div class="c8-card" style="cursor:default"><div class="c8-tx"><b>${esc(k)}</b><small>Exercise</small></div><button class="c8-dl" data-k="${i}">📄 Download PDF</button></div>`;
         const bd = p.length===2 ? (k.match(/\d+/)||['•'])[0] : ((k.match(/\([^)]+\)/)||['•'])[0]);
         return `<button class="c8-card" data-k="${i}"><span class="c8-badge"${bd.length>2?' style="font-size:14px"':''}>${esc(bd)}</span><span class="c8-tx"><b>${esc(k)}</b><small>${p.length===2?'Domain':'Sub-Domain'}</small></span></button>`;
@@ -1107,12 +1106,8 @@ function openNotes(p){
  box.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const i=+b.dataset.b;i===0?go('home'):openNotes(p.slice(0,i))});
  box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
    const sub = currentSubs[+b.dataset.k];
-   if(p.length===4 && p[0]==='8th Class Notes'){let u=n[sub];if(u&&typeof u==='object')u=u[b.dataset.t];const id=typeof u==='string'?dId(u):'';if(!id){toast('PDF jald add hoga');return}
-     box.querySelectorAll('.c8-view').forEach(x=>{x.hidden=true;x.innerHTML=''});
-     const v=b.closest('.c8-card').nextElementSibling;if(!v||!v.classList.contains('c8-view'))return;
-     v.innerHTML=`<div class="pdfw"><iframe src="https://drive.google.com/file/d/${id}/preview" loading="lazy" allow="autoplay"></iframe><div class="pdfblk"></div></div><button class="c8-close" type="button">Close PDF</button>`;
-     v.oncontextmenu=e=>e.preventDefault();v.hidden=false;
-     v.querySelector('.c8-close').onclick=()=>{v.hidden=true;v.innerHTML=''};return}
+   if(p.length===4 && p[0]==='8th Class Notes'){let u=n[sub];if(u&&typeof u==='object')u=u[b.dataset.t];const id=typeof u==='string'?dId(u):'';if(!id){toast('Link jald add hoga');return}
+     window.open(b.dataset.a==='d'?'https://drive.google.com/uc?export=download&id='+id+'&confirm=t':'https://drive.google.com/file/d/'+id+'/preview','_blank','noopener');return}
    if(p.length===1 && /Past Papers$/.test(p[0])){openPastPapers(p[0].split(' ')[0], sub);return}
    if(p.length===1 && BOOKS[p[0]] && BOOKS[p[0]][sub]){openBook(BOOKS[p[0]][sub]);return}
    if(p.length===1 && p[0]==='9th Class Pairing' && sub==='Mathematics'){
