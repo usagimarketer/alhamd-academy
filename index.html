@@ -667,13 +667,17 @@ button.c8-card{width:100%;text-align:left;font:inherit}
 .c8-btn-hw:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(217,161,0,.32)}
 .c8-btn-hw:active{transform:scale(.97)}
 @media(max-width:768px){.c8-card{flex-wrap:wrap}.c8-btns{width:100%;margin-top:10px}.c8-btn{flex:1 1 46%;padding:12px 10px;font-size:13px;min-height:48px}}
+.back-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:14px;border:1.5px solid rgba(11,37,89,.18);background:linear-gradient(135deg,#ffffff 0%,#f4f7fc 100%);color:#0b2559;font:700 14px system-ui,-apple-system,sans-serif;letter-spacing:.2px;box-shadow:0 4px 12px rgba(11,37,89,.10),inset 0 1px 0 #fff;cursor:pointer;min-height:44px;transition:transform .15s ease,box-shadow .2s ease,border-color .2s ease,background .2s ease}
+.back-btn:hover{transform:translateY(-2px);border-color:#d9a100;background:linear-gradient(135deg,#fff8e1 0%,#ffffff 100%);box-shadow:0 8px 20px rgba(11,37,89,.16)}
+.back-btn:active{transform:scale(.97)}
+@media(max-width:768px){.back-btn{padding:10px 16px;font-size:13px;width:auto}}
 </style>
 </head>
 <body>
 <div class="top"></div>
 <main class="wide">
 <section class="pg on" id="p-home"></section>
-<section class="pg" id="p-info"><div class="card"><h3 id="infot"></h3><p class="hint">Ye page abhi tayyar ho raha hai. Is ka content jald add kiya jayega.</p><button class="btn" onclick="go('home')">🏠 Home par wapas</button></div></section>
+<section class="pg" id="p-info"><div class="card"><h3 id="infot"></h3><p class="hint">Ye page abhi tayyar ho raha hai. Is ka content jald add kiya jayega.</p><button class="btn back-btn" onclick="go('home')">← Back to Home</button></div></section>
 <section class="pg" id="p-notes"><div id="nb"></div></section>
 <section class="pg" id="p-tools"><div id="tb"></div></section>
 <section class="pg" id="p-tuition"><div id="tub"></div></section>
@@ -779,7 +783,7 @@ function renderSymbolKeyboard(cat){
   box.innerHTML = `<div class="card"><h2 style="margin-bottom:6px">Math Symbol Keyboard</h2><p class="hint">Symbol par tap karein, copy ho jayega.</p>
   <div class="sym-tabs">${Object.keys(SYM).map(k => `<button class="sym-tab${k === cat ? ' on' : ''}" data-cat="${k}">${k}</button>`).join('')}</div>
   <div class="sym-grid">${SYM[cat].map(x => `<button class="sym-btn" data-sym="${esc(x)}">${esc(x)}</button>`).join('')}</div>
-  <button class="btn" data-home style="margin-top:16px">⬅️ Wapas</button></div>`;
+  <button class="btn back-btn" data-home style="margin-top:16px">← Back</button></div>`;
   box.onclick = e => {
     const t = e.target.closest('[data-cat],[data-sym],[data-home]'); if (!t) return;
     if (t.dataset.cat) renderSymbolKeyboard(t.dataset.cat);
@@ -793,7 +797,7 @@ function renderQuadSolver(){
   <div class="qs-in"><input id="qs-a" type="number" step="any" placeholder="a" inputmode="decimal"><input id="qs-b" type="number" step="any" placeholder="b" inputmode="decimal"><input id="qs-c" type="number" step="any" placeholder="c" inputmode="decimal"></div>
   <div class="qs-acts"><button class="btn" data-qs="solve">Solve</button><button class="btn" data-qs="clear">Clear</button></div>
   <div class="qs-out" id="qs-out" hidden></div>
-  <button class="btn" data-qs="home" style="margin-top:16px">⬅️ Wapas</button></div>`;
+  <button class="btn back-btn" data-qs="home" style="margin-top:16px">← Back</button></div>`;
   const gcd = (x, y) => y ? gcd(y, x % y) : Math.abs(x);
   const fr = (n, d) => { const g = gcd(n, d) || 1; n /= g; d /= g; if (d < 0) { n = -n; d = -d; } return d === 1 ? String(n) : n + '/' + d; };
   const f4 = n => String(parseFloat(n.toFixed(4)));
@@ -844,7 +848,7 @@ function renderCalc(){
   <div class="calc-toggle"><button data-v="DEG" class="on">DEG</button><button data-v="RAD">RAD</button></div>
   <div class="calc-display"><div class="calc-expr" id="cl-ex"></div><div class="calc-res" id="cl-rs">0</div></div>
   <div class="calc-grid">${rows.map(v => `<button class="calc-btn${cls(v)}" data-v="${v}">${lab[v] || v}</button>`).join('')}<button class="calc-btn op" data-v="±" style="grid-column:span 2">±</button><button class="calc-btn op" data-v="e" style="grid-column:span 3">e</button></div>
-  <button class="btn" data-v="home" style="margin-top:16px">⬅️ Wapas</button></div>`;
+  <button class="btn back-btn" data-v="home" style="margin-top:16px">← Back</button></div>`;
   /* safe evaluation: tokenizer + recursive-descent parser, no eval / new Function */
   const calc = src => {
     const T = [], re = /\s*(\d+\.?\d*|\.\d+|sin\(|cos\(|tan\(|log\(|ln\(|√\(|π|e|[-+−×÷*\/^%()])/y; let pos = 0, m, i = 0;
@@ -890,7 +894,7 @@ function renderGpaCalc(){
   <div id="gpa-rows">${SUBJ.map(row).join('')}</div>
   <div class="gpa-acts"><button class="btn" data-g="calc">Calculate</button><button class="btn" data-g="add" style="background:#fff;color:var(--pr);border:1px solid var(--pr)">+ Add Subject</button><button class="btn" data-g="clear" style="background:#fff;color:var(--mu);border:1px solid rgba(37,99,235,.25)">Clear</button></div>
   <div class="gpa-res" id="gpa-res" hidden></div>
-  <button class="btn" data-g="home" style="margin-top:16px">⬅️ Wapas</button></div>`;
+  <button class="btn back-btn" data-g="home" style="margin-top:16px">← Back</button></div>`;
   const grade = p => p >= 80 ? ['A+', 4] : p >= 70 ? ['A', 4] : p >= 60 ? ['B', 3] : p >= 50 ? ['C', 2] : p >= 40 ? ['D', 1] : ['F', 0];
   const calc = () => {
     const rs = [...box.querySelectorAll('.gpa-row')], out = []; let so = 0, st = 0, sg = 0;
@@ -921,7 +925,7 @@ function renderFormula(){
   <div class="fc-search"><input id="fc-q" type="search" placeholder="Search formula…" autocomplete="off"></div>
   <div class="fc-tabs">${cats.map(c => `<button class="fc-tab" data-fc-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div>
   <div class="fc-grid" id="fc-grid"></div>
-  <button class="btn" data-fc-home style="margin-top:16px">⬅️ Wapas</button></div>`;
+  <button class="btn back-btn" data-fc-home style="margin-top:16px">← Back</button></div>`;
   const draw = () => {
     const q = $('#fc-q').value.trim().toLowerCase(), list = [];
     (q ? cats : [cat]).forEach(c => FORMULAS[c].forEach((f, i) => { if (!q || (f[0] + ' ' + f[1]).toLowerCase().includes(q)) list.push([c, i, f]); }));
@@ -950,7 +954,7 @@ function renderUnitConverter(){
   <input id="uc-v" class="uc-in" type="number" step="any" inputmode="decimal" placeholder="Value" value="1">
   <div class="uc-row"><select id="uc-from"></select><button class="uc-swap" data-uc-swap aria-label="Swap">⇄</button><select id="uc-to"></select></div>
   <div class="uc-out"><span class="uc-val" id="uc-res"></span><button class="btn" data-uc-copy>Copy</button></div>
-  <button class="btn" data-uc-home style="margin-top:16px">⬅️ Wapas</button></div>`;
+  <button class="btn back-btn" data-uc-home style="margin-top:16px">← Back</button></div>`;
   const upd = () => {
     const v = parseFloat($('#uc-v').value), f = $('#uc-from').value, t = $('#uc-to').value, r = $('#uc-res');
     if (isNaN(v)) { r.textContent = ''; return; }
@@ -992,7 +996,7 @@ function renderTestGen(){
   <div class="tg-acts"><button class="btn" data-tg="gen">Generate</button></div>
   <div class="tg-hist" id="tg-hist"></div>
   <div id="tg-test"></div>
-  <button class="btn" data-tg="home" style="margin-top:16px">⬅️ Wapas</button></div>`;
+  <button class="btn back-btn" data-tg="home" style="margin-top:16px">← Back</button></div>`;
   const key = () => 'tg_hist_' + $('#tg-cls').value + '_' + $('#tg-sub').value;
   const getH = () => { try { return JSON.parse(localStorage.getItem(key())) || []; } catch (e) { return []; } };
   const hist = () => { const h = getH(); $('#tg-hist').innerHTML = h.length ? '<b>Last scores:</b> ' + h.map(x => `<span class="tg-chip">${x.s}/${x.n} <small>${esc(x.d)}</small></span>`).join('') : ''; };
@@ -1037,7 +1041,7 @@ function openTuition(){
    <button class="btn" type="submit">Register on WhatsApp</button></form>
   <p class="tu-note">Fee, timings aur demo class ki details WhatsApp par confirm hongi.</p>
   <a class="tu-wa" href="${WA}?text=${encodeURIComponent('Assalam o Alaikum Sir, mujhe online tuition ke baare mein maloomat chahiye.')}" target="_blank" rel="noopener" style="margin-top:12px">Direct WhatsApp Help</a>
-  <div><button class="btn" data-tu="home" style="margin-top:16px">⬅️ Wapas</button></div></div>`;
+  <div><button class="btn back-btn" data-tu="home" style="margin-top:16px">← Back</button></div></div>`;
   $('#tuForm').onsubmit = e => {
     e.preventDefault();
     const v = id => $('#' + id).value.trim(), n = v('tuName'), ph = v('tuPh');
@@ -1132,7 +1136,7 @@ function openNotes(p){
   h+=`<div class="c8-nav">${idx>0?`<button class="c8-navbtn" data-c8prev="${idx-1}">⬅ Previous</button>`:''}<a class="c8-wa" href="https://wa.me/?text=${encodeURIComponent(cur+' — '+location.href)}" target="_blank" rel="noopener">💬 Share on WhatsApp</a>${idx<keys.length-1?`<button class="c8-navbtn" data-c8next="${idx+1}">Next ➡</button>`:''}<button class="c8-navbtn c8-backnotes" data-c8home="1">📚 Back to Notes</button></div>`;
   var c8keys=keys;
  }
- h+=`<button class="btn" id="nback" style="margin-top:12px">⬅️ Wapas</button></div>`;
+ h+=`<button class="btn back-btn" id="nback" style="margin-top:12px">← Back</button></div>`;
  const box=$('#nb');box.innerHTML=h;
  box.querySelectorAll('[data-c8prev],[data-c8next],[data-c8home]').forEach(b=>b.onclick=()=>{const d=b.dataset;if(d.c8home)openNotes(['8th Class Notes']);else openNotes([...p.slice(0,-1),c8keys[+(d.c8prev??d.c8next)]])});
  const c8f=$('#c8Filter');if(c8f)c8f.oninput=()=>{const q=c8f.value.trim().toLowerCase();box.querySelectorAll('.c8-card,.lk').forEach(el=>{const t=el.closest('.c8-row')||el;t.style.display=(!q||t.textContent.toLowerCase().includes(q))?'':'none'})};
@@ -1273,7 +1277,7 @@ function openTextBooks(){
  $('#nb').innerHTML=`<div class="card"><div class="nbc"><button class="bcb" data-h="1">Home</button> › Punjab Text Books</div>
  <section class="cyc" aria-labelledby="cyc-title"><div class="cyc__head"><h2 id="cyc-title">Choose Your Class</h2><p>Punjab Text Books, select your class to open the PDFs</p></div>
  <div class="cyc__grid">${cls.map(([n,ic])=>`<button class="cyc__card" data-cls="${n}"><span class="cyc__icon" aria-hidden="true">${ic}</span><span class="cyc__num">${n}</span><span class="cyc__label">Class ${n}</span></button>`).join('')}</div></section>
- <button class="btn" id="nback" style="margin-top:12px">⬅️ Wapas</button></div>`;
+ <button class="btn back-btn" id="nback" style="margin-top:12px">← Back</button></div>`;
  const box=$('#nb');
  box.querySelector('[data-h]').onclick=()=>go('home');
  box.querySelectorAll('[data-cls]').forEach(b=>b.onclick=INFO(b.dataset.cls+'th Text Book'));
@@ -1416,7 +1420,7 @@ function openDeleted(cls, subject){
   const box = $('#dlb'), d = DELETED[cls + '|' + subject] || {}, ks = Object.keys(d), W = subject === 'Mathematics' ? 'Unit' : 'Chapter', num = k => /^\d+$/.test(k), nn = ks.filter(num).length, ex = ks.length - nn;
   box.innerHTML = `<div class="card"><h2 style="margin-bottom:4px">${esc(cls)} ${esc(subject)} — Deleted Syllabus (Mark on Book)</h2><p class="hint">${nn} ${W}s${ex ? ' + ' + ex : ''}</p>
   <div class="del-list">${ks.map(k => `<div class="del-row"><span class="del-n">${esc(num(k) ? k : k.charAt(0).toUpperCase())}</span><span class="del-t">${esc(!num(k) ? (d[k].title || k) : /^(Unit|Chapter)\b/i.test(d[k].title || '') ? d[k].title : (W + ' ' + k + (d[k].title ? ' — ' + d[k].title : '')))}</span><button class="del-dl" data-ch="${esc(k)}">📄 Download</button></div>`).join('')}</div>
-  <button class="btn" data-del-home style="margin-top:16px">⬅️ Wapas</button></div>`;
+  <button class="btn back-btn" data-del-home style="margin-top:16px">← Back</button></div>`;
   box.onclick = e => {
     const t = e.target.closest('[data-ch],[data-del-home]'); if (!t) return;
     if (t.dataset.ch) { const u = (d[t.dataset.ch] || {}).url; if (u) window.open(u, '_blank', 'noopener'); else toast('Link jald add hoga'); }
