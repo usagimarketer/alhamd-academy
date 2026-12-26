@@ -671,6 +671,24 @@ button.c8-card{width:100%;text-align:left;font:inherit}
 .back-btn:hover{transform:translateY(-2px);border-color:#d9a100;background:linear-gradient(135deg,#fff8e1 0%,#ffffff 100%);box-shadow:0 8px 20px rgba(11,37,89,.16)}
 .back-btn:active{transform:scale(.97)}
 @media(max-width:768px){.back-btn{padding:10px 16px;font-size:13px;width:auto}}
+/* TASK 41 micro-animations */
+.hc2,.c8-btn,.bk-act,.btn{transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease,background-color .2s ease,color .2s ease,border-color .2s ease,filter .2s ease}
+.hc2:active,.c8-btn:active,.bk-act:active,.btn:active{transform:scale(.95)}
+.magnetic,.back-btn,.social-btn.whatsapp,.stu-wa{will-change:auto}
+.year-tabs,.bu-tabs{position:relative}
+.tab-pill{position:absolute;left:0;top:0;border-radius:22px;background:var(--pr);pointer-events:none;z-index:0;opacity:0}
+.tab-pill.rdy{opacity:1;transition:transform .28s cubic-bezier(.4,0,.2,1),width .28s cubic-bezier(.4,0,.2,1),height .28s cubic-bezier(.4,0,.2,1)}
+.has-pill .year-btn,.has-pill .bu-tab{position:relative;z-index:1}
+.has-pill .year-btn:not(.g),.has-pill .bu-tab.on{background:transparent!important;border-color:var(--pr)}
+@media(hover:hover) and (pointer:fine){.search-input{transition:box-shadow .25s ease,border-color .25s ease,transform .25s ease}.search-input:focus{transform:scale(1.015);box-shadow:0 8px 28px rgba(37,99,235,.22)}}
+@media(hover:none){.search-input:focus{box-shadow:0 6px 22px rgba(37,99,235,.22)}}
+#searchResults[style*="block"]{animation:srIn .15s ease-out}
+@keyframes srIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.dd.dd-in{animation:ddIn .18s ease-out}
+@keyframes ddIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+.bk-act.pop svg{animation:heartPop .22s cubic-bezier(.34,1.56,.64,1)}
+@keyframes heartPop{0%{transform:scale(1)}40%{transform:scale(1.35,.8)}70%{transform:scale(.9,1.15) rotate(-6deg)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -1266,7 +1284,7 @@ function openBook(b){
  box.querySelectorAll('[data-rel]').forEach(x=>x.onclick=()=>openBook(kin[x.dataset.rel]));
  box.querySelectorAll('[data-n]').forEach(x=>x.onclick=()=>{const k=x.dataset.n;k==='h'?go('home'):k==='t'?openTextBooks():INFO(b.cls+' Text Book')()});
  $('#bkS').onclick=async()=>{const d={title:b.title,text:b.title+' - AlHamd Online Academy',url:location.href.split('#')[0]};try{if(navigator.share){await navigator.share(d)}else{await navigator.clipboard.writeText(d.url);toast('Link copy ho gaya')}}catch(e){}};
- $('#bkF').onclick=e=>{fav=!fav;e.currentTarget.classList.toggle('on',fav);try{localStorage.setItem('fav_'+b.title,fav?'1':'0')}catch(x){}};
+ $('#bkF').onclick=e=>{fav=!fav;e.currentTarget.classList.toggle('on',fav);try{localStorage.setItem('fav_'+b.title,fav?'1':'0')}catch(x){}const hb=e.currentTarget;hb.classList.remove('pop');void hb.offsetWidth;hb.classList.add('pop')};
  const bump=k=>{try{cnt=Object.assign({v:0,d:0},JSON.parse(localStorage.getItem(CK)||'{}'))}catch(e){}cnt[k]=(+cnt[k]||0)+1;try{localStorage.setItem(CK,JSON.stringify(cnt))}catch(e){}const el=box.querySelector('[data-mk="'+(k==='v'?'Views':'Downloads')+'"] b');if(el)el.textContent=String((parseInt(k==='v'?b.views:b.downloads)||0)+cnt[k])};
  const bkV=$('#bkV');if(bkV)bkV.onclick=()=>bump('v');
  const bkDel=$('#bkDel');if(bkDel)bkDel.onclick=()=>openDeleted('10th',b.title==='10th Class Mathematics'?'Mathematics':'Physics');
@@ -1561,7 +1579,7 @@ function buildSite(){const top=$('.top');top.className='top dk';
  top.innerHTML=`<button class="hm on" id="hmb" title="Home">${sv(`<path d='M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10'/>`)}</button>`+NAV.map((c,i)=>`<button data-m="${i}">${c.t} ▾</button>`).join('')+`<span style="flex:1"></span><input id="sri" class="sri" placeholder="Search…" hidden><button id="srb" title="Search">${sv(`<circle cx='11' cy='11' r='7'/><path d='M21 21l-5-5'/>`)}</button>`;
  const od=document.querySelector('.dd');if(od)od.remove();
  const dd=document.createElement('div');dd.className='dd';dd.hidden=true;document.body.append(dd);
- top.querySelectorAll('[data-m]').forEach(b=>b.onclick=e=>{e.stopPropagation();const c=NAV[+b.dataset.m],r=b.getBoundingClientRect();dd.innerHTML='';c.l.forEach(([n,f])=>{const x=document.createElement('button');x.textContent=n;if(/Class Syllabus/.test(n)){const bg=document.createElement('span');bg.className='new-badge';bg.textContent='NEW';x.append(bg)}x.onclick=()=>{dd.hidden=true;f()};dd.append(x)});dd.style.left=Math.max(0,Math.min(r.left,innerWidth-200))+'px';dd.style.top=r.bottom+'px';dd.hidden=false});
+ top.querySelectorAll('[data-m]').forEach(b=>b.onclick=e=>{e.stopPropagation();const c=NAV[+b.dataset.m],r=b.getBoundingClientRect();dd.innerHTML='';c.l.forEach(([n,f])=>{const x=document.createElement('button');x.textContent=n;if(/Class Syllabus/.test(n)){const bg=document.createElement('span');bg.className='new-badge';bg.textContent='NEW';x.append(bg)}x.onclick=()=>{dd.hidden=true;f()};dd.append(x)});dd.style.left=Math.max(0,Math.min(r.left,innerWidth-200))+'px';dd.style.top=r.bottom+'px';dd.style.transformOrigin=Math.round(r.left+r.width/2-parseFloat(dd.style.left))+'px 0';dd.hidden=false;dd.classList.remove('dd-in');void dd.offsetWidth;dd.classList.add('dd-in')});
  document.addEventListener('click',()=>{dd.hidden=true});$('#hmb').onclick=()=>go('home');
  const si=$('#sri');$('#srb').onclick=e=>{e.stopPropagation();si.hidden=!si.hidden;if(!si.hidden)si.focus()};si.onclick=e=>e.stopPropagation();
  si.oninput=()=>{go('home');const q=si.value.trim().toLowerCase();document.querySelectorAll('#site .lk').forEach(b=>{b.style.display=(!q||b.textContent.toLowerCase().includes(q))?'':'none'});document.querySelectorAll('#site .hc2').forEach(c=>{c.style.display=(!q||[...c.querySelectorAll('.lk')].some(b=>b.style.display!=='none'))?'':'none'})};
@@ -1757,6 +1775,30 @@ function openStudentPortal(){
  if(!q){const m=String(location.hash).match(/[#&]student=([^&]+)/);if(m)try{q=decodeURIComponent(m[1])}catch(e){q=m[1]}}
  const f=findStudent(q);if(f){try{localStorage.setItem('student_code',f.name)}catch(e){}}
  updateStuFab();addEventListener('DOMContentLoaded',updateStuFab);
+})();
+
+/* TASK 41 micro-animations JS */
+(function(){
+ /* Tab pill glide */
+ const TABS=[['.year-tabs','.year-btn:not(.g)'],['.bu-tabs','.bu-tab.on']];
+ function place(c,sel){const p=c.querySelector(':scope>.tab-pill'),a=c.querySelector(sel);if(!p||!a||!a.offsetWidth)return;p.style.width=a.offsetWidth+'px';p.style.height=a.offsetHeight+'px';p.style.transform='translate('+a.offsetLeft+'px,'+a.offsetTop+'px)'}
+ function init(){TABS.forEach(([cs,sel])=>document.querySelectorAll(cs+':not([data-pill])').forEach(c=>{c.dataset.pill='1';c.classList.add('has-pill');const p=document.createElement('span');p.className='tab-pill';c.prepend(p);place(c,sel);requestAnimationFrame(()=>{place(c,sel);requestAnimationFrame(()=>p.classList.add('rdy'))});new MutationObserver(()=>place(c,sel)).observe(c,{attributes:true,attributeFilter:['class'],subtree:true})}))}
+ let raf=0;const sched=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;init()})};
+ new MutationObserver(sched).observe(document.body,{childList:true,subtree:true});init();
+ let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>TABS.forEach(([cs,sel])=>document.querySelectorAll(cs).forEach(c=>place(c,sel))),120)},{passive:true});
+ /* Magnetic buttons (desktop mouse only) */
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const MS='.magnetic,.back-btn,.social-btn.whatsapp,.stu-wa';let cur=null;
+  const reset=b=>{if(b){b.style.transform='';b.style.transition=''}};
+  document.addEventListener('pointermove',e=>{if(e.pointerType&&e.pointerType!=='mouse')return;
+   let b=e.target.closest&&e.target.closest(MS);
+   if(!b&&cur){const r=cur.getBoundingClientRect();if(e.clientX<r.left-80||e.clientX>r.right+80||e.clientY<r.top-80||e.clientY>r.bottom+80){reset(cur);cur=null}else b=cur}
+   if(!b)return;if(cur&&cur!==b)reset(cur);cur=b;
+   const r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+   const m=6,tx=Math.max(-m,Math.min(m,dx/r.width*2*m)),ty=Math.max(-m,Math.min(m,dy/r.height*2*m));
+   b.style.transition='transform .12s ease-out';b.style.transform='translate3d('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px,0)'},{passive:true});
+  document.documentElement.addEventListener('pointerleave',()=>{reset(cur);cur=null},{passive:true});
+ }
 })();
 </script>
 <a id="waSticky" class="wa-sticky" href="https://wa.me/923040947667?text=Assalam%20o%20Alaikum%20Sir%2C%20mujhe%20AlHamd%20Online%20Academy%20ke%20baare%20mein%20maloomat%20chahiye" target="_blank" rel="noopener" aria-label="WhatsApp Sir USama"><svg viewBox="0 0 24 24" width="28" height="28" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
