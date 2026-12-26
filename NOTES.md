@@ -238,3 +238,4 @@ Repo ka suggested layout:
 - 2026-12-26 TASK 38-4: Class 8 Notes in global search (sIndex builds subject/domain/sub-domain/exercise/Handwritten+New entries from NOTES; same listener, cap 8).
 - 2026-12-26 TASK 38-2b: Exercise 2.16 toggle+icons replaced by two premium buttons (✨ New, ✍️ Handwritten) opening Drive /view in new tab; open counters c8_<id>_o; old .c8-toggle/.c8-icon-btn CSS removed.
 - 2026-12-26 TASK 39: all 'Wapas' back buttons (11 + p-info) now premium '← Back' / '← Back to Home' with shared .back-btn class; ids/handlers unchanged.
+- 2026-12-26 TASK 40: Class 8 Sub-Domain (iii) Linear Equations and Inequalities + Exercise 2.17 (New + Handwritten) added to NOTES data; rendering and search are generic, hub stats now 1 Domain · 2 Sub-Domain · 2 Exercise.
