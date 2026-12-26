@@ -229,3 +229,4 @@ Repo ka suggested layout:
 - 2026-12-25 TASK 34: Class 8 Notes (Mathematics, Domain>Sub-Domain>Exercise c8 cards, SITE Notes link, search).
 - 2026-12-26 TASK 35: Class 8 Exercise now has Handwritten + New PDF rows (H/N badge, gold/navy pill, own Download button).
 - 2026-12-26 TASK 35b: 'Factorisation' -> 'Factorization'; Class 8 exercise = ONE row with two buttons (✍️ Handwritten / ✨ New).
+- 2026-12-26 TASK 31bc: constellation sprites — removed bulbBook, colorBulb, paperPlane; added ∫, d/dx, f(x), α, β, γ (pool = 3 icons + 12 math).
