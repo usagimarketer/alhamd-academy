@@ -1313,6 +1313,18 @@ const sIndex = () => {
     add(c+' Class Notes', '', INFO(c+' Class Notes'));
     Object.keys(BOOKS[c+' Text Book'] || {}).forEach(sub => add(c+' '+sub+' Past Papers', 'past paper pastpapers', () => openPastPapers(c, sub)));
   });
+  /* Class 8 Notes (auto from NOTES): subject, domain, sub-domain, exercise (+ Handwritten/New) */
+  const C8='8th Class Notes', c8o = NOTES[C8] || {};
+  for (const sb in c8o) { const p1=[C8,sb];
+    add('8th Class '+sb+' Notes', 'class 8 8th '+sb+' math notes', () => openNotes(p1));
+    for (const dm in c8o[sb]) { const p2=[...p1,dm];
+      add(dm+' — 8th Class Notes', 'class 8 8th '+sb+' notes', () => openNotes(p2));
+      for (const sd in c8o[sb][dm]) { const p3=[...p2,sd];
+        add(sd.replace(/^Sub-Domain \([^)]*\):\s*/,'')+' — 8th Class Notes', 'class 8 8th '+sb+' '+dm+' '+sd, () => openNotes(p3));
+        for (const ex in c8o[sb][dm][sd]) { const v=c8o[sb][dm][sd][ex], ex2='class 8 8th '+sb+' notes '+sd;
+          add(ex+' — 8th Class Notes', ex2, () => openNotes(p3));
+          if (v && typeof v === 'object') for (const t in v) add(ex+' '+t, ex2+' pdf', () => openNotes(p3));
+        } } } }
   return SIDX;
 };
 const sTerms = w => (SEARCH_SYN[w] || SEARCH_SYN[w.replace(/s$/,'')] || '').split(' ').filter(t => t && !SEARCH_STOP[t] && t !== w);
