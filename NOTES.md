@@ -240,3 +240,4 @@ Repo ka suggested layout:
 - 2026-12-26 TASK 39: all 'Wapas' back buttons (11 + p-info) now premium '← Back' / '← Back to Home' with shared .back-btn class; ids/handlers unchanged.
 - 2026-12-26 TASK 40: Class 8 Sub-Domain (iii) Linear Equations and Inequalities + Exercise 2.17 (New + Handwritten) added to NOTES data; rendering and search are generic, hub stats now 1 Domain · 2 Sub-Domain · 2 Exercise.
 - 2026-12-26 TASK 41: 6 micro-animations (magnetic buttons desktop, squash :active, tab pill glide for year/board tabs, search focus/results expand, origin-aware nav dropdown, heart pop on favorite); CSS at end of <style>, JS IIFE at end of <script>, reduced-motion respected.
+- 2026-12-26 TASK 41 (revised spec): magnetic class on whatsapp/#stuFab/#annOpen, squash incl .lk/.back-btn, ddPop origin left/right, CSS-only search/heart anims, reduced-motion + scroll-behavior; heart JS removed.
