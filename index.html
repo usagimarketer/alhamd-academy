@@ -650,6 +650,11 @@ button.c8-card{width:100%;text-align:left;font:inherit}
 .c8-icon-btn.dl{background:#0b2559;color:#fff;border-color:#0b2559}
 .c8-icon-btn.dl:hover{background:#17408b}
 @media(max-width:768px){.c8-icon-btn{width:44px;height:44px}}
+.c8-stats{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 12px;font-size:13px;color:var(--mu)}
+.c8-stats small{color:var(--mu);font-weight:600}
+.c8-filter{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--ln);background:#fff;color:var(--tx);font:inherit;font-size:15px;margin:4px 0 12px}
+.c8-filter:focus{outline:2px solid var(--pr);border-color:transparent}
+@media(max-width:768px){.c8-filter{font-size:16px}}
 </style>
 </head>
 <body>
@@ -1042,6 +1047,7 @@ function openTools(kind){
   go({quad:'quad', calc:'calc', gpa:'gpa', formula:'formula', unit:'unit', test:'test'}[kind] || 'tools');
   window.scrollTo(0,0);
 }
+function countC8(){let d=0,s=0,e=0;const m=(NOTES['8th Class Notes']||{}).Mathematics||{};for(const a in m){d++;for(const b in m[a]){s++;e+=Object.keys(m[a][b]).length}}return {d,s,e}}
 function openNotes(p){
  let n=NOTES;for(const k of p)n=n[k];
  const bc=['Notes',...p].map((x,i)=>`<button class="bcb" data-b="${i}">${esc(x)}</button>`).join(' › ');
@@ -1078,6 +1084,7 @@ function openNotes(p){
     const keys = Object.keys(n).filter(k=>k!=='');
     currentSubs = [...new Set([...keys, ...defSubs])];
 
+    if (p[0]==='8th Class Notes') { const c=countC8(); h += `<div class="c8-stats"><span class="c8-pill">SNC 2025–26</span><span class="c8-pill gold">Updated</span><small>${c.d} Domain · ${c.s} Sub-Domain · ${c.e} Exercise</small></div>`; }
     h += `<div class="sub-grid">` + currentSubs.map((k,i)=>{
       const m = SUBMETA[k] || {bg:'#64708a', icon:'📚'};
       return `<button class="sub-card" data-k="${i}" style="background:${m.bg};color:${m.tx||'#fff'}">
@@ -1090,7 +1097,7 @@ function openNotes(p){
     if (currentSubs.length === 0) {
       h += `<p class="hint" style="margin-top:16px">Is hisse mein abhi notes add nahi hue. Jald add kiye jayenge.</p>`;
     } else if (p[0]==='8th Class Notes') {
-      h += currentSubs.map((k,i)=>{
+      h += `<input id="c8Filter" class="c8-filter" type="search" placeholder="Filter by name…" autocomplete="off">` + currentSubs.map((k,i)=>{
         if (p.length===4 && n[k] && typeof n[k]==='object') return `<div class="c8-row">`+['Handwritten','New'].filter(t=>t in n[k]).map(t=>`<div class="c8-card" style="cursor:default"><span class="c8-badge">${t[0]}</span><div class="c8-tx"><b>${esc(k)} — ${t}</b><span class="c8-pill ${t==='New'?'navy':'gold'}">${t}</span></div><div class="c8-btns"><button class="c8-icon-btn" type="button" data-k="${i}" data-t="${t}" data-a="v" title="View PDF" aria-label="View ${t} PDF">👁</button><button class="c8-icon-btn dl" type="button" data-k="${i}" data-t="${t}" data-a="d" title="Download PDF" aria-label="Download ${t} PDF">⬇</button></div></div>`).join('')+`</div>`;
         if (p.length===4) return `<div class="c8-card" style="cursor:default"><div class="c8-tx"><b>${esc(k)}</b><small>Exercise</small></div><button class="c8-dl" data-k="${i}">📄 Download PDF</button></div>`;
         const bd = p.length===2 ? (k.match(/\d+/)||['•'])[0] : ((k.match(/\([^)]+\)/)||['•'])[0]);
@@ -1103,6 +1110,7 @@ function openNotes(p){
  }
  h+=`<button class="btn" id="nback" style="margin-top:12px">⬅️ Wapas</button></div>`;
  const box=$('#nb');box.innerHTML=h;
+ const c8f=$('#c8Filter');if(c8f)c8f.oninput=()=>{const q=c8f.value.trim().toLowerCase();box.querySelectorAll('.c8-card,.lk').forEach(el=>{const t=el.closest('.c8-row')||el;t.style.display=(!q||t.textContent.toLowerCase().includes(q))?'':'none'})};
  box.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const i=+b.dataset.b;i===0?go('home'):openNotes(p.slice(0,i))});
  box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
    const sub = currentSubs[+b.dataset.k];

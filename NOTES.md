@@ -232,3 +232,4 @@ Repo ka suggested layout:
 - 2026-12-26 TASK 31bc: constellation sprites — removed bulbBook, colorBulb, paperPlane; added ∫, d/dx, f(x), α, β, γ (pool = 3 icons + 12 math).
 - 2026-12-26 TASK 36: Exercise 2.16 Drive links (Handwritten + New) open in in-site embedded viewer (.c8-view, iframe /preview, .pdfblk toolbar cover, Close PDF, context menu blocked); no new tab.
 - 2026-12-26 TASK 37: Exercise 2.16 embedded iframe viewer removed; per type (Handwritten/New) 👁 View (Drive /preview, new tab) + ⬇ Download (uc?export=download) icon buttons.
+- 2026-12-26 TASK 38-1: Class 8 Notes hub — stats line (countC8) + SNC 2025–26 / Updated pills + live filter input on Domain/Sub-Domain/Exercise lists.
