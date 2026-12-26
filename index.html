@@ -641,6 +641,10 @@ button.c8-card{width:100%;text-align:left;font:inherit}
 .c8-row .c8-card{margin:0;flex-wrap:wrap}.c8-row .c8-tx b{margin-bottom:4px}
 @media(max-width:768px){.c8-row .c8-dl{width:100%}}
 @media(max-width:768px){.c8-card{padding:12px}.c8-dl{font-size:12px;padding:8px 10px}}
+.c8-btns{display:flex;gap:6px;flex:none;align-items:center}
+.c8-dl.c8-hw{background:#fff8e1;color:#7a5a00;border:1.5px solid #d9a100;padding:8px 10px;font-size:12px}
+.c8-dl.c8-new{background:#0b2559;color:#fff;border:1.5px solid #0b2559;padding:8px 10px;font-size:12px}
+@media(max-width:480px){.c8-btns{gap:4px}.c8-dl.c8-hw,.c8-dl.c8-new{padding:6px 8px;font-size:11px}}
 </style>
 </head>
 <body>
@@ -675,7 +679,7 @@ const NOTES={
  '8th Class Notes':{
   'Mathematics':{
    'Domain 2: Algebra':{
-    'Sub-Domain (ii): Expansion and Factorisation':{
+    'Sub-Domain (ii): Expansion and Factorization':{
      'Exercise 2.16':{ 'Handwritten': '', 'New': '' } // paste Drive links later; empty => 'PDF jald add hoga'
     }
    }
@@ -1079,7 +1083,7 @@ function openNotes(p){
       h += `<p class="hint" style="margin-top:16px">Is hisse mein abhi notes add nahi hue. Jald add kiye jayenge.</p>`;
     } else if (p[0]==='8th Class Notes') {
       h += currentSubs.map((k,i)=>{
-        if (p.length===4 && n[k] && typeof n[k]==='object') return `<div class="c8-row">`+['Handwritten','New'].filter(t=>t in n[k]).map(t=>`<div class="c8-card" style="cursor:default"><span class="c8-badge">${t[0]}</span><div class="c8-tx"><b>${esc(k)} — ${t}</b><span class="c8-pill ${t==='New'?'navy':'gold'}">${t}</span></div><button class="c8-dl" data-k="${i}" data-t="${t}">📄 Download</button></div>`).join('')+`</div>`;
+        if (p.length===4 && n[k] && typeof n[k]==='object') return `<div class="c8-card" style="cursor:default"><div class="c8-tx"><b>${esc(k)}</b><small>Exercise</small></div><div class="c8-btns"><button class="c8-dl c8-hw" data-k="${i}" data-t="Handwritten" title="Handwritten">✍️ Handwritten</button><button class="c8-dl c8-new" data-k="${i}" data-t="New" title="New">✨ New</button></div></div>`;
         if (p.length===4) return `<div class="c8-card" style="cursor:default"><div class="c8-tx"><b>${esc(k)}</b><small>Exercise</small></div><button class="c8-dl" data-k="${i}">📄 Download PDF</button></div>`;
         const bd = p.length===2 ? (k.match(/\d+/)||['•'])[0] : ((k.match(/\([^)]+\)/)||['•'])[0]);
         return `<button class="c8-card" data-k="${i}"><span class="c8-badge"${bd.length>2?' style="font-size:14px"':''}>${esc(bd)}</span><span class="c8-tx"><b>${esc(k)}</b><small>${p.length===2?'Domain':'Sub-Domain'}</small></span></button>`;
