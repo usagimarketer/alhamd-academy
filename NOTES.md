@@ -236,3 +236,4 @@ Repo ka suggested layout:
 - 2026-12-26 TASK 38-2: Exercise 2.16 = one card with Handwritten|New segmented toggle, 👁/⬇ icon buttons and per-file view/download counters (localStorage c8_<id>_v/_d).
 - 2026-12-26 TASK 38-3: Class 8 Notes bottom nav (.c8-nav) — Previous/Next among siblings, Share on WhatsApp, Back to Notes (Mathematics and deeper levels).
 - 2026-12-26 TASK 38-4: Class 8 Notes in global search (sIndex builds subject/domain/sub-domain/exercise/Handwritten+New entries from NOTES; same listener, cap 8).
+- 2026-12-26 TASK 38-2b: Exercise 2.16 toggle+icons replaced by two premium buttons (✨ New, ✍️ Handwritten) opening Drive /view in new tab; open counters c8_<id>_o; old .c8-toggle/.c8-icon-btn CSS removed.
