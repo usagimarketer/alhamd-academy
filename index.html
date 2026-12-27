@@ -857,6 +857,11 @@ body{background-image:radial-gradient(circle at 15% 10%,rgba(255,255,255,.55),tr
 .unit-num small{font-size:9px;font-weight:800;letter-spacing:.3px;color:#0B2545;opacity:.85}
 .unit-name{font-weight:700}
 @media(max-width:768px){.hc2 h3 .new-badge{font-size:8px;padding:1px 5px;margin-left:3px;vertical-align:middle}}
+/* TASK 56: top loader */
+#topLoader{position:fixed;top:0;left:0;right:0;height:4px;z-index:99999;background:rgba(129,206,220,.18);pointer-events:none;overflow:hidden}
+#topLoader .tl-bar{display:block;height:100%;width:0%;background:linear-gradient(90deg,#1E6091,#81CEDC,#FFFFFF,#81CEDC);box-shadow:0 0 10px rgba(129,206,220,.9);transition:width .25s ease,opacity .3s}
+#topLoader.done .tl-bar{width:100%;opacity:0}
+@media(max-width:768px){#topLoader{height:3px}}
 </style>
 </head>
 <body>
@@ -1994,9 +1999,23 @@ function openStudentPortal(){
   site.addEventListener('pointerleave',()=>{reset(cur);cur=null},{passive:true})};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+
+/* TASK 56: top loading bar (page load + page switches) */
+(function(){
+ const init=()=>{const L=document.getElementById('topLoader');if(!L)return;const bar=L.firstElementChild;let t1=0,t2=0,last=0;
+ function run(){clearTimeout(t1);clearTimeout(t2);
+  L.classList.remove('done');bar.style.transition='none';bar.style.width='0%';bar.style.opacity='1';void bar.offsetWidth;
+  bar.style.transition='';requestAnimationFrame(()=>{bar.style.width='75%'});
+  t1=setTimeout(()=>{bar.style.width='';L.classList.add('done');t2=setTimeout(()=>{bar.style.transition='none';L.classList.remove('done');bar.style.width='0%';bar.style.opacity='';void bar.offsetWidth;bar.style.transition=''},450)},350)}
+ if(document.readyState==='complete')run();else addEventListener('load',run,{once:true});
+ document.addEventListener('click',e=>{const n=Date.now();if(n-last<300)return;
+  if(e.target.closest&&e.target.closest('[data-m],.lk,.unit-btn,.c8-card,.sub-card,.board-card')){last=n;run()}},{passive:true})};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
 </script>
 <a id="waSticky" class="wa-sticky" href="https://wa.me/923040947667?text=Assalam%20o%20Alaikum%20Sir%2C%20mujhe%20AlHamd%20Online%20Academy%20ke%20baare%20mein%20maloomat%20chahiye" target="_blank" rel="noopener" aria-label="WhatsApp Sir USama"><svg viewBox="0 0 24 24" width="28" height="28" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
 <canvas id="winterCanvas" aria-hidden="true"></canvas>
 <button id="stuFab" class="stu-fab" onclick="openStudentPortal()" aria-label="Student Portal"><span class="stu-fab-ic">🎓</span><span class="stu-fab-tag" id="stuFabTag">Student Portal</span></button>
+<div id="topLoader" aria-hidden="true"><span class="tl-bar"></span></div>
 </body>
 </html>
