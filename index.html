@@ -665,23 +665,42 @@ button.c8-card{width:100%;text-align:left;font:inherit}
 main,.top{position:relative;z-index:1}
 @media(max-width:768px){#winterCanvas{opacity:.85}}
 @media(prefers-reduced-motion:reduce){#winterCanvas{display:none}}
-:root{--w-midnight:#0B1D4D;--w-frost:#3B6EA5;--w-glacier:#7FB8E8;--w-mist:#BBD8E8;--w-snow:#F8FAFF;--w-silver:#C8CEDA;--w-lilac:#D7C9F0;--w-rose:#E8C4D3;--w-cream:#F6EDE3;--w-pine:#274E44;--pr:#0B1D4D;--accent-light:#F6EDE3;--bg:#F8FAFF;--tx:#0B1D4D;--ln:rgba(11,29,77,.14)}
-body{background-color:#F8FAFF!important;background-image:radial-gradient(circle at 12% 8%,rgba(127,184,232,.25),transparent 42%),radial-gradient(circle at 88% 18%,rgba(215,201,240,.22),transparent 45%),linear-gradient(180deg,#F8FAFF 0%,#BBD8E8 55%,#F8FAFF 100%)!important;background-attachment:fixed}
-.hero2{background:linear-gradient(135deg,#0B1D4D 0%,#3B6EA5 58%,#7FB8E8 100%)!important;border:1px solid rgba(200,206,218,.55)!important;border-bottom:3px solid #E8C4D3!important;box-shadow:0 14px 34px rgba(11,29,77,.28)!important}
-.hero-tag{color:#F6EDE3!important}
-.card,.hc2,.bk-box,.stu-card{background:rgba(248,250,255,.92)!important;border-color:rgba(200,206,218,.75)!important;color:#0B1D4D!important}
-.ci{background:#F6EDE3!important;border:1px solid rgba(59,110,165,.25)!important}
-.ci svg{stroke:#0B1D4D!important}
-.lk,.bk-tag,.bk-act{background:rgba(248,250,255,.85)!important;border-color:rgba(200,206,218,.8)!important;color:#0B1D4D!important}
-.lk:hover,.bk-tag:hover,.bk-act:hover{background:#D7C9F0!important;border-color:#7FB8E8!important;color:#0B1D4D!important}
-.top.dk{background:rgba(248,250,255,.94)!important;border-bottom:1px solid rgba(200,206,218,.8)!important}
-.top.dk button{color:#0B1D4D!important}
-.top.dk .hm.on{background:#0B1D4D!important;border-bottom:2px solid #E8C4D3!important}
-.dd{background:#0B1D4D!important}
-.dd button:hover{background:#3B6EA5!important}
-.new-badge,.upd-note{background:linear-gradient(135deg,#3B6EA5,#7FB8E8)!important;color:#F8FAFF!important}
-.stu-fab{background:linear-gradient(135deg,#0B1D4D,#274E44)!important;border-color:#E8C4D3!important}
-@media(max-width:768px){.card,.hc2,.bk-box{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(248,250,255,.96)!important}}
+/* TASK 45: Winter Night theme */
+:root{--night:#071621;--wind:#17435E;--snowflake:#357FA7;--cloud:#82B0C4;--sky:#81CEDC;--wit:#A9C2E4;--rowena:#002C55;--pr:#81CEDC;--accent-light:#17435E;--bg:#071621;--tx:#F0F9FF;--mu:#A9C2E4;--ln:rgba(129,206,220,.22)}
+html,body{background-color:#071621!important;color:#F0F9FF!important}
+body{background-image:radial-gradient(circle at 15% 12%,rgba(129,206,220,.18),transparent 42%),radial-gradient(circle at 85% 20%,rgba(53,127,167,.24),transparent 45%),linear-gradient(180deg,#071621 0%,#002C55 50%,#071621 100%)!important;background-attachment:fixed}
+.hero2{background:linear-gradient(135deg,#071621 0%,#17435E 55%,#357FA7 100%)!important;border:1px solid rgba(129,206,220,.4)!important;border-bottom:3px solid #81CEDC!important;box-shadow:0 14px 34px rgba(0,0,0,.45)!important}
+.hero-tag{color:#81CEDC!important}
+.card,.hc2,.bk-box,.stu-card,.c8-card,.c8-view{background:rgba(23,67,94,.52)!important;border-color:rgba(129,206,220,.28)!important;color:#F0F9FF!important}
+.top.dk{background:rgba(7,22,33,.92)!important;border-bottom:1px solid rgba(129,206,220,.25)!important}
+.top.dk button{color:#F0F9FF!important}
+.top.dk .hm.on{background:#357FA7!important;color:#071621!important}
+.ci{background:rgba(129,206,220,.16)!important;border-color:rgba(129,206,220,.35)!important}
+.ci svg{stroke:#81CEDC!important}
+.lk,.bk-tag,.bk-act,.c8-filter,input,select,textarea{background:rgba(7,22,33,.45)!important;border-color:rgba(129,206,220,.28)!important;color:#F0F9FF!important}
+.lk:hover,.bk-tag:hover,.bk-act:hover{background:rgba(129,206,220,.22)!important;border-color:#81CEDC!important;color:#F0F9FF!important}
+.new-badge,.upd-note{background:linear-gradient(135deg,#81CEDC,#82B0C4)!important;color:#071621!important}
+.btn{background:#357FA7!important;color:#F0F9FF!important}
+.back-btn{background:rgba(23,67,94,.7)!important;color:#F0F9FF!important;border-color:rgba(129,206,220,.35)!important}
+.search-input{background:#0d263c!important;color:#F0F9FF!important;border-color:rgba(129,206,220,.35)!important}
+.search-results{background:#0d263c!important;border-color:rgba(129,206,220,.35)!important}
+.search-item{color:#F0F9FF!important}
+.search-item:hover{background:#17435E!important;color:#81CEDC!important}
+.dd{background:#0d263c!important;border:1px solid rgba(129,206,220,.3)!important}
+.dd button{color:#F0F9FF!important}
+.dd button:hover{background:#357FA7!important;color:#071621!important}
+@media(max-width:768px){
+ .card,.hc2,.bk-box,.stu-card,.c8-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#0d263c!important}
+}
+/* readability on night theme */
+h1,h2,h3,h4,.hc2 h3,.c8-tx b,.bu-h,.tu-sub{color:#F0F9FF!important}
+.nbc,.nbc .bcb,.bcb{color:#81CEDC!important}
+.board-card{background:rgba(23,67,94,.6)!important;border-color:rgba(129,206,220,.28)!important;color:#F0F9FF!important}
+.board-card *{color:inherit}
+.board-card .board-name{background:rgba(129,206,220,.9)!important;color:#071621!important}
+.board-card .board-subject{color:#F0F9FF!important}.board-card .board-year{color:#A9C2E4!important}
+.c8-card{color:#F0F9FF!important}.c8-tx small,.c8-meta,.stu-card p,.mu{color:#A9C2E4!important}
+.c8-navbtn{background:rgba(23,67,94,.7)!important;color:#F0F9FF!important;border-color:rgba(129,206,220,.35)!important}
 </style>
 </head>
 <body>
@@ -1714,21 +1733,24 @@ function openStudentPortal(){
  const ctx=cv.getContext('2d');if(!ctx)return;
  const mob=matchMedia('(pointer:coarse)').matches||innerWidth<=768;
  let W=0,H=0,DPR=1,raf=0,last=0,rt=0;
- const N=mob?32:70,flakes=[],fog=[];
+ const N=mob?32:68,flakes=[],fog=[],bok=[];
  const R=(a,b)=>a+Math.random()*(b-a);
  function size(){const m=innerWidth<=768;DPR=Math.min(devicePixelRatio||1,m?1.5:2);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0)}
  function mk(init){return{x:R(0,W),y:init?R(0,H):-10,r:R(1,mob?2.8:3.4),v:R(18,48),ph:R(0,6.28),sw:R(.3,1),amp:R(8,22),a:R(.35,.7),ice:Math.random()<.4}}
  function setup(){flakes.length=0;for(let i=0;i<N;i++)flakes.push(mk(true));fog.length=0;
-  const cols=['rgba(187,216,232,.06)','rgba(248,250,255,.08)','rgba(187,216,232,.06)','rgba(248,250,255,.08)'];
-  for(let i=0;i<(mob?3:4);i++)fog.push({x:R(0,W),y:H*(.25+i*.2),rx:R(W*.35,W*.6),ry:R(70,140),v:R(4,10)*(i%2?-1:1),c:cols[i]})}
+  const cols=['rgba(130,176,196,.07)','rgba(169,194,228,.06)'];
+  bok.length=0;for(let i=0;i<(mob?8:12);i++)bok.push({x:R(0,W),y:R(0,H),r:R(10,mob?26:38),vx:R(-6,6),vy:R(-5,-1),ph:R(0,6.28),a:R(.05,.13),c:Math.random()<.5?'129,206,220':'130,176,196'});
+  for(let i=0;i<2;i++)fog.push({x:R(0,W),y:H*(.3+i*.3),rx:R(W*.35,W*.6),ry:R(70,140),v:R(4,10)*(i%2?-1:1),c:cols[i]})}
  function frame(t){raf=requestAnimationFrame(frame);
   const dt=Math.min(64,t-last||16);if(mob&&dt<32)return;last=t;const s=dt/1000;
   ctx.clearRect(0,0,W,H);
   for(const f of fog){f.x+=f.v*s;if(f.v>0&&f.x-f.rx>W)f.x=-f.rx;if(f.v<0&&f.x+f.rx<0)f.x=W+f.rx;
    ctx.fillStyle=f.c;ctx.beginPath();ctx.ellipse(f.x,f.y,f.rx,f.ry,0,0,6.2832);ctx.fill()}
+  for(const o of bok){o.x+=o.vx*s;o.y+=o.vy*s;o.ph+=s*.8;if(o.y<-o.r)o.y=H+o.r;if(o.x<-o.r)o.x=W+o.r;if(o.x>W+o.r)o.x=-o.r;
+   const g=ctx.createRadialGradient(o.x,o.y,0,o.x,o.y,o.r),al=o.a*(.7+.3*Math.sin(o.ph));g.addColorStop(0,'rgba('+o.c+','+al+')');g.addColorStop(1,'rgba('+o.c+',0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,6.2832);ctx.fill()}
   for(const p of flakes){p.y+=p.v*s;p.ph+=p.sw*s;const x=p.x+Math.sin(p.ph)*p.amp;
    if(p.y>H+10){Object.assign(p,mk(false))}
-   ctx.fillStyle=p.ice?'rgba(187,216,240,'+p.a+')':'rgba(255,255,255,'+p.a+')';
+   ctx.fillStyle=p.ice?'rgba(169,194,228,'+p.a+')':'rgba(240,249,255,'+p.a+')';
    ctx.beginPath();ctx.arc(x,p.y,p.r,0,6.2832);ctx.fill()}
  }
  function start(){if(!raf){last=0;raf=requestAnimationFrame(frame)}}
