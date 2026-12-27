@@ -701,22 +701,31 @@ h1,h2,h3,h4,.hc2 h3,.c8-tx b,.bu-h,.tu-sub{color:#F0F9FF!important}
 .board-card .board-subject{color:#F0F9FF!important}.board-card .board-year{color:#A9C2E4!important}
 .c8-card{color:#F0F9FF!important}.c8-tx small,.c8-meta,.stu-card p,.mu{color:#A9C2E4!important}
 .c8-navbtn{background:rgba(23,67,94,.7)!important;color:#F0F9FF!important;border-color:rgba(129,206,220,.35)!important}
-/* TASK 47: hanging-tag home cards */
-.hg{perspective:1100px;align-items:start}
-.hc2{position:relative;transform-origin:top center;transform:rotateX(5deg);transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .25s,border-color .25s;will-change:transform}
-.hc2::before{content:"";position:absolute;left:50%;top:-9px;width:26px;height:12px;transform:translateX(-50%);border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#81CEDC,#357FA7);border:1px solid rgba(255,255,255,.55);box-shadow:0 2px 6px rgba(0,0,0,.35);pointer-events:none}
-.hc2::after{content:"";position:absolute;left:50%;top:-2px;width:2px;height:10px;transform:translateX(-50%);background:rgba(129,206,220,.7);pointer-events:none}
-.hc2.expanded{transform:translateY(4px) rotateX(0deg) scale(1.03);z-index:5;border-color:#81CEDC!important;box-shadow:0 14px 30px rgba(7,22,33,.55),0 0 0 1px rgba(129,206,220,.5)!important}
-.hc2:not(.expanded){opacity:.88;filter:saturate(.9)}
-.hc2:not(.expanded):hover{opacity:1;transform:translateY(2px) rotateX(2deg)}
-@keyframes hangSwing{0%,100%{transform:rotateZ(-.8deg) rotateX(5deg)}50%{transform:rotateZ(.8deg) rotateX(5deg)}}
-.hc2.sway:not(.expanded){animation:hangSwing 3.8s ease-in-out infinite}
+/* TASK 48: 3D cubic cards + flip reveal + press tabs */
+.hg{align-items:start}
+.hc2{position:relative;border-radius:18px;background:linear-gradient(180deg,rgba(23,67,94,.72),rgba(7,22,33,.82))!important;border:1px solid rgba(129,206,220,.32)!important;box-shadow:0 7px 0 rgba(4,12,22,.78),0 14px 26px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.10)!important;transform-style:preserve-3d;transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,border-color .22s;will-change:transform}
+.hc2:hover{transform:translateY(-3px);box-shadow:0 10px 0 rgba(4,12,22,.78),0 20px 32px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.12)!important;border-color:rgba(129,206,220,.55)!important}
+.hc2:active{transform:translateY(2px);box-shadow:0 3px 0 rgba(4,12,22,.78),0 6px 14px rgba(0,0,0,.35)!important}
+.hc2.expanded{transform:translateY(-4px);border-color:#81CEDC!important;box-shadow:0 12px 0 rgba(4,12,22,.8),0 22px 38px rgba(0,0,0,.5),0 0 0 1px rgba(129,206,220,.55),inset 0 1px 0 rgba(255,255,255,.16)!important}
+.hc2 .link-list{transform-origin:top center;backface-visibility:hidden}
+.hc2.expanded .link-list{animation:flipReveal .34s cubic-bezier(.2,.85,.25,1) both}
+@keyframes flipReveal{0%{opacity:0;transform:rotateX(-78deg) translateY(-6px) scale(.98)}60%{opacity:1;transform:rotateX(6deg) translateY(0) scale(1.01)}100%{opacity:1;transform:none}}
+.hc2.flipNow{animation:cardTilt .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes cardTilt{0%{transform:rotateX(0) translateY(-4px)}45%{transform:rotateX(9deg) translateY(-6px) scale(1.015)}100%{transform:rotateX(0) translateY(-4px)}}
+.lk,.bk-tag,.bk-act,.year-btn,.bu-tab,.stu-dl{border-radius:10px!important;box-shadow:0 3px 0 rgba(4,12,22,.75),inset 0 1px 0 rgba(255,255,255,.08)!important;border:1px solid rgba(129,206,220,.28)!important}
+.lk,.bk-tag,.bk-act,.year-btn,.bu-tab,.c8-btn,.stu-dl{transition:transform .14s ease,box-shadow .14s ease,border-color .14s,background .14s!important}
+.lk:hover,.bk-tag:hover,.bk-act:hover,.year-btn:hover,.bu-tab:hover,.c8-btn:hover,.stu-dl:hover{transform:translateY(-2px);border-color:rgba(129,206,220,.6)!important}
+.lk:hover,.bk-tag:hover,.bk-act:hover,.year-btn:hover,.bu-tab:hover,.stu-dl:hover{box-shadow:0 5px 0 rgba(4,12,22,.75),inset 0 1px 0 rgba(255,255,255,.12)!important}
+.lk:active,.bk-tag:active,.bk-act:active,.year-btn:active,.bu-tab:active,.c8-btn:active,.stu-dl:active{transform:translateY(2px)}
+.lk:active,.bk-tag:active,.bk-act:active,.year-btn:active,.bu-tab:active,.stu-dl:active{box-shadow:0 1px 0 rgba(4,12,22,.75)!important}
+.year-btn:not(.g){background:#357FA7!important;color:#F0F9FF!important}
+.year-btn.g{background:rgba(7,22,33,.5)!important;color:#A9C2E4!important}
 @media(max-width:768px){
- .hc2{transform:rotateX(3deg)}
- .hc2.expanded{transform:translateY(3px) scale(1.02)}
- @keyframes hangSwing{0%,100%{transform:rotateZ(-.5deg) rotateX(3deg)}50%{transform:rotateZ(.5deg) rotateX(3deg)}}
+ .hc2{box-shadow:0 5px 0 rgba(4,12,22,.75),0 10px 18px rgba(0,0,0,.35)!important}
+ .hc2:hover{transform:translateY(-2px)}
+ .hc2.expanded .link-list{animation-duration:.28s}
 }
-@media(prefers-reduced-motion:reduce){.hc2,.hc2.sway{animation:none!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){.hc2,.lk,.year-btn,.hc2.flipNow,.hc2.expanded .link-list{animation:none!important;transition:none!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -1668,7 +1677,7 @@ function buildSite(){const top=$('.top');top.className='top dk';
      setEx(wasOpen ? null : this);
    });
  });
- // Hanging-tag attention: gentle sway + auto exclusive accordion cycle (user interaction pauses it)
+ // Auto exclusive accordion cycle with flip tilt (user interaction pauses it)
  const cards = [...site.querySelectorAll('.hc2')];
  function setEx(target){
    cards.forEach(c => {
@@ -1678,7 +1687,6 @@ function buildSite(){const top=$('.top');top.className='top dk';
      if (ic) ic.textContent = on ? '▲' : '▼';
    });
  }
- cards.forEach(c => c.classList.add('sway'));
  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
  if (!reduce) {
    let pauseUntil = 0, timer = 0;
@@ -1689,7 +1697,10 @@ function buildSite(){const top=$('.top');top.className='top dk';
      const home = document.getElementById('p-home');
      if (!home || !home.classList.contains('on') || document.hidden || scrollY >= 400 || Date.now() < pauseUntil) return;
      const i = cards.findIndex(c => c.classList.contains('expanded'));
-     setEx(cards[(i + 1) % cards.length]);
+     const nx = cards[(i + 1) % cards.length];
+     setEx(nx);
+     nx.classList.add('flipNow');
+     setTimeout(() => nx.classList.remove('flipNow'), 420);
    };
    const start = () => { if (!timer) timer = setInterval(tick, 3600); };
    const stop = () => { clearInterval(timer); timer = 0; };
