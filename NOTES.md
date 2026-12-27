@@ -245,3 +245,4 @@ Repo ka suggested layout:
 - 2026-12-26 TASK 43: Subhan homework: Exercise 2.17 — Linear Equations and Inequalities (New) added at top (2026-12-26, PDF link); Homework 1 unchanged.
 - 2026-12-27 TASK 44: Winter theme: constellation canvas + #cursorPattern removed (HTML/CSS/JS), #winterCanvas snow+fog added (single rAF, DPR cap, pauses when hidden, reduced-motion off), 10-shade winter palette applied.
 - 2026-12-27 TASK 45: Winter Night theme (7-colour palette override at end of <style> + readability fixes for headings/breadcrumbs/past-paper cards); #winterCanvas now snow 68/32 + icy bokeh 12/8 + 2 fog bands; replaces the day palette from TASK 44; constellation/cursor icons stay removed.
+- 2026-12-27 TASK 46: #winterCanvas upgraded to cinematic layered snow (3 depth layers, pre-rendered dot/crystal sprites, wind+gusts, bokeh+fog bands), z-index 2 above content; fixed .top losing sticky (removed it from 'main,.top' rule).
