@@ -1271,7 +1271,7 @@ function countC8(){let d=0,s=0,e=0;const m=(NOTES['8th Class Notes']||{}).Mathem
 function openNotes(p){
  let n=NOTES;for(const k of p)n=n[k];
  const bc=['Notes',...p].map((x,i)=>`<button class="bcb" data-b="${i}">${esc(x)}</button>`).join(' › ');
- let h=`<div class="card"><div class="nbc">${bc}</div><h3>${esc(p[p.length-1])}</h3>`;
+ let h=`<div class="card"><div class="nbc">${bc}</div><h3>${esc(p[p.length-1])}${p[0]==='10th Class Notes'&&p.length<=2?' <span class="new-badge">NEW</span>':''}</h3>`;
  let currentSubs = [];
  if(typeof n==='string'){
   const id=dId(n);
@@ -1563,7 +1563,7 @@ document.addEventListener('input', function(e) {
 
   // Render Results
   if (results.length > 0) {
-    resBox.innerHTML = results.map((r, i) => `<div class="search-item" data-idx="${i}">${esc(r.text)}</div>`).join('');
+    resBox.innerHTML = results.map((r, i) => `<div class="search-item" data-idx="${i}">${esc(r.text)}${r.text==='10th Class Notes'?' <span class="new-badge">NEW</span>':''}</div>`).join('');
     resBox.style.display = 'block';
   } else {
     let best = null, bd = 3;
@@ -1767,11 +1767,11 @@ function buildSite(){const top=$('.top');top.className='top dk';
  top.innerHTML=`<button class="hm on" id="hmb" title="Home">${sv(`<path d='M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10'/>`)}</button>`+NAV.map((c,i)=>`<button data-m="${i}">${c.t} ▾</button>`).join('')+`<span style="flex:1"></span><input id="sri" class="sri" placeholder="Search…" hidden><button id="srb" title="Search">${sv(`<circle cx='11' cy='11' r='7'/><path d='M21 21l-5-5'/>`)}</button>`;
  const od=document.querySelector('.dd');if(od)od.remove();
  const dd=document.createElement('div');dd.className='dd';dd.hidden=true;document.body.append(dd);
- top.querySelectorAll('[data-m]').forEach(b=>b.onclick=e=>{e.stopPropagation();const c=NAV[+b.dataset.m],r=b.getBoundingClientRect();dd.innerHTML='';c.l.forEach(([n,f])=>{const x=document.createElement('button');x.textContent=n;if(/Class Syllabus/.test(n)){const bg=document.createElement('span');bg.className='new-badge';bg.textContent='NEW';x.append(bg)}x.onclick=()=>{dd.hidden=true;f()};dd.append(x)});dd.style.left=Math.max(0,Math.min(r.left,innerWidth-200))+'px';dd.style.top=r.bottom+'px';dd.style.transformOrigin=(r.left+r.width/2<innerWidth/2?'0%':'100%')+' 0%';dd.hidden=false;dd.style.animation='none';void dd.offsetWidth;dd.style.animation='ddPop .18s ease-out'});
+ top.querySelectorAll('[data-m]').forEach(b=>b.onclick=e=>{e.stopPropagation();const c=NAV[+b.dataset.m],r=b.getBoundingClientRect();dd.innerHTML='';c.l.forEach(([n,f])=>{const x=document.createElement('button');x.textContent=n;if(/Class Syllabus/.test(n)||n==='10th Class Notes'){const bg=document.createElement('span');bg.className='new-badge';bg.textContent='NEW';x.append(bg)}x.onclick=()=>{dd.hidden=true;f()};dd.append(x)});dd.style.left=Math.max(0,Math.min(r.left,innerWidth-200))+'px';dd.style.top=r.bottom+'px';dd.style.transformOrigin=(r.left+r.width/2<innerWidth/2?'0%':'100%')+' 0%';dd.hidden=false;dd.style.animation='none';void dd.offsetWidth;dd.style.animation='ddPop .18s ease-out'});
  document.addEventListener('click',()=>{dd.hidden=true});$('#hmb').onclick=()=>go('home');
  const si=$('#sri');$('#srb').onclick=e=>{e.stopPropagation();si.hidden=!si.hidden;if(!si.hidden)si.focus()};si.onclick=e=>e.stopPropagation();
  si.oninput=()=>{go('home');const q=si.value.trim().toLowerCase();document.querySelectorAll('#site .lk').forEach(b=>{b.style.display=(!q||b.textContent.toLowerCase().includes(q))?'':'none'});document.querySelectorAll('#site .hc2').forEach(c=>{c.style.display=(!q||[...c.querySelectorAll('.lk')].some(b=>b.style.display!=='none'))?'':'none'})};
- const card=(c,i)=>{const hl=c.t.includes('Smart Syllabus');return `<div class="hc2${hl?' highlight-card':''}" style="--c:${c.c};--accent:${c.c};--glow:rgba(129,206,220,.24)"><div class="prism-sheen"></div>${circ(c.k,c.c)}<h3>${c.t}${hl?' <span class="new-badge">NEW</span>':''}${c.t==='Deleted Syllabus'?' <span class="upd-note">Updated</span>':''} <span class="toggle-icon" style="float:right; font-size:12px;">▼</span></h3><div class="link-list">${c.l.map((l,j)=>`<button class="lk" data-c="${i}" data-l="${j}">${l[0]}${hl?' <span class="new-badge">NEW</span>':''}</button>`).join('')}</div></div>`};
+ const card=(c,i)=>{const hl=c.t.includes('Smart Syllabus');return `<div class="hc2${hl?' highlight-card':''}" style="--c:${c.c};--accent:${c.c};--glow:rgba(129,206,220,.24)"><div class="prism-sheen"></div>${circ(c.k,c.c)}<h3>${c.t}${hl?' <span class="new-badge">NEW</span>':''}${c.t==='Deleted Syllabus'?' <span class="upd-note">Updated</span>':''} <span class="toggle-icon" style="float:right; font-size:12px;">▼</span></h3><div class="link-list">${c.l.map((l,j)=>`<button class="lk" data-c="${i}" data-l="${j}">${l[0]}${hl||l[0]==='10th Class Notes'?' <span class="new-badge">NEW</span>':''}</button>`).join('')}</div></div>`};
  const os=$('#site');if(os)os.remove();
  const site=document.createElement('div');site.id='site';
  const scr=i=>`document.querySelectorAll('#site .hc2')[${i}].scrollIntoView({behavior:'smooth',block:'center'})`;
