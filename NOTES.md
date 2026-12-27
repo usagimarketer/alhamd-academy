@@ -247,3 +247,4 @@ Repo ka suggested layout:
 - 2026-12-27 TASK 45: Winter Night theme (7-colour palette override at end of <style> + readability fixes for headings/breadcrumbs/past-paper cards); #winterCanvas now snow 68/32 + icy bokeh 12/8 + 2 fog bands; replaces the day palette from TASK 44; constellation/cursor icons stay removed.
 - 2026-12-27 TASK 46: #winterCanvas upgraded to cinematic layered snow (3 depth layers, pre-rendered dot/crystal sprites, wind+gusts, bokeh+fog bands), z-index 2 above content; fixed .top losing sticky (removed it from 'main,.top' rule).
 - 2026-12-27 TASK 46b: winter snow: larger flakes/crystals (near crystals 9–15px, mobile 7–12px), slower fall (mobile ×0.8), slower rotation, gentler wind; more crystals (mid 20%, near 35%).
+- 2026-12-27 TASK 47: home cards hanging-tag 3D style + gentle sway; auto exclusive accordion cycle every 3.6s (only on home, top of page, tab visible); pauses 12s on click/scroll; setEx() helper shared with click toggle.

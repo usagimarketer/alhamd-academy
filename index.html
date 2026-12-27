@@ -701,6 +701,22 @@ h1,h2,h3,h4,.hc2 h3,.c8-tx b,.bu-h,.tu-sub{color:#F0F9FF!important}
 .board-card .board-subject{color:#F0F9FF!important}.board-card .board-year{color:#A9C2E4!important}
 .c8-card{color:#F0F9FF!important}.c8-tx small,.c8-meta,.stu-card p,.mu{color:#A9C2E4!important}
 .c8-navbtn{background:rgba(23,67,94,.7)!important;color:#F0F9FF!important;border-color:rgba(129,206,220,.35)!important}
+/* TASK 47: hanging-tag home cards */
+.hg{perspective:1100px;align-items:start}
+.hc2{position:relative;transform-origin:top center;transform:rotateX(5deg);transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .25s,border-color .25s;will-change:transform}
+.hc2::before{content:"";position:absolute;left:50%;top:-9px;width:26px;height:12px;transform:translateX(-50%);border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#81CEDC,#357FA7);border:1px solid rgba(255,255,255,.55);box-shadow:0 2px 6px rgba(0,0,0,.35);pointer-events:none}
+.hc2::after{content:"";position:absolute;left:50%;top:-2px;width:2px;height:10px;transform:translateX(-50%);background:rgba(129,206,220,.7);pointer-events:none}
+.hc2.expanded{transform:translateY(4px) rotateX(0deg) scale(1.03);z-index:5;border-color:#81CEDC!important;box-shadow:0 14px 30px rgba(7,22,33,.55),0 0 0 1px rgba(129,206,220,.5)!important}
+.hc2:not(.expanded){opacity:.88;filter:saturate(.9)}
+.hc2:not(.expanded):hover{opacity:1;transform:translateY(2px) rotateX(2deg)}
+@keyframes hangSwing{0%,100%{transform:rotateZ(-.8deg) rotateX(5deg)}50%{transform:rotateZ(.8deg) rotateX(5deg)}}
+.hc2.sway:not(.expanded){animation:hangSwing 3.8s ease-in-out infinite}
+@media(max-width:768px){
+ .hc2{transform:rotateX(3deg)}
+ .hc2.expanded{transform:translateY(3px) scale(1.02)}
+ @keyframes hangSwing{0%,100%{transform:rotateZ(-.5deg) rotateX(3deg)}50%{transform:rotateZ(.5deg) rotateX(3deg)}}
+}
+@media(prefers-reduced-motion:reduce){.hc2,.hc2.sway{animation:none!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -1649,18 +1665,37 @@ function buildSite(){const top=$('.top');top.className='top dk';
 
      // Exclusive accordion: close all, then open the clicked one if it was closed
      const wasOpen = this.classList.contains('expanded');
-     site.querySelectorAll('.hc2').forEach(c => {
-       c.classList.remove('expanded');
-       const ic = c.querySelector('.toggle-icon');
-       if (ic) ic.textContent = '▼';
-     });
-     if (!wasOpen) {
-       this.classList.add('expanded');
-       const icon = this.querySelector('.toggle-icon');
-       if (icon) icon.textContent = '▲';
-     }
+     setEx(wasOpen ? null : this);
    });
  });
+ // Hanging-tag attention: gentle sway + auto exclusive accordion cycle (user interaction pauses it)
+ const cards = [...site.querySelectorAll('.hc2')];
+ function setEx(target){
+   cards.forEach(c => {
+     const on = c === target;
+     c.classList.toggle('expanded', on);
+     const ic = c.querySelector('.toggle-icon');
+     if (ic) ic.textContent = on ? '▲' : '▼';
+   });
+ }
+ cards.forEach(c => c.classList.add('sway'));
+ const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if (!reduce) {
+   let pauseUntil = 0, timer = 0;
+   const pause = () => { pauseUntil = Date.now() + 12000; };
+   site.addEventListener('click', pause, {passive:true});
+   addEventListener('scroll', pause, {passive:true});
+   const tick = () => {
+     const home = document.getElementById('p-home');
+     if (!home || !home.classList.contains('on') || document.hidden || scrollY >= 400 || Date.now() < pauseUntil) return;
+     const i = cards.findIndex(c => c.classList.contains('expanded'));
+     setEx(cards[(i + 1) % cards.length]);
+   };
+   const start = () => { if (!timer) timer = setInterval(tick, 3600); };
+   const stop = () => { clearInterval(timer); timer = 0; };
+   document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+   start();
+ }
 }
 
 const toastEl=document.createElement('div');toastEl.id='toast';document.body.append(toastEl);
