@@ -726,6 +726,34 @@ h1,h2,h3,h4,.hc2 h3,.c8-tx b,.bu-h,.tu-sub{color:#F0F9FF!important}
  .hc2.expanded .link-list{animation-duration:.28s}
 }
 @media(prefers-reduced-motion:reduce){.hc2,.lk,.year-btn,.hc2.flipNow,.hc2.expanded .link-list{animation:none!important;transition:none!important;transform:none!important}}
+/* TASK 49: Prism 3D cards + tabs (winter night) */
+.hg{perspective:900px;gap:16px}
+.hc2{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(140deg,rgba(23,67,94,.88),rgba(7,22,33,.95))!important;border:1px solid rgba(129,206,220,.28)!important;box-shadow:0 18px 36px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.18)!important;transform-style:preserve-3d;transition:transform .16s ease-out,box-shadow .25s,border-color .25s;will-change:transform}
+.hc2:hover,.hc2:active{border-color:var(--accent,#81CEDC)!important;box-shadow:0 20px 38px var(--glow,rgba(129,206,220,.24)),inset 0 1px 0 rgba(255,255,255,.32)!important}
+.prism-sheen{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 55%)}
+.hc2:hover .prism-sheen,.hc2:active .prism-sheen{opacity:1}
+.hc2 .ci,.hc2 h3,.hc2 .link-list{position:relative;transform:translateZ(18px)}
+.hc2 .ci{background:rgba(129,206,220,.16)!important;border:1px solid var(--accent,#81CEDC)!important}
+.hc2 h3{color:#F0F9FF!important}
+.hc2:not(.expanded){transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.hc2.expanded{transform:translateY(-4px) scale(1.02);border-color:var(--accent,#81CEDC)!important;z-index:5}
+.hc2.expanded .link-list{animation:flipReveal .32s cubic-bezier(.2,.85,.25,1) both}
+.lk,.year-btn,.bu-tab,.bk-tag{border-radius:10px!important;border:1px solid rgba(129,206,220,.3)!important;background:linear-gradient(180deg,rgba(23,67,94,.75),rgba(7,22,33,.88))!important;color:#F0F9FF!important;box-shadow:0 3px 0 rgba(4,12,22,.8),inset 0 1px 0 rgba(255,255,255,.12)!important;transition:transform .14s,box-shadow .14s,border-color .14s}
+.lk:hover,.year-btn:hover,.bu-tab:hover,.bk-tag:hover,.c8-btn:hover{transform:translateY(-2px);border-color:var(--accent,#81CEDC)!important}
+.lk:hover,.year-btn:hover,.bu-tab:hover,.bk-tag:hover{box-shadow:0 5px 0 rgba(4,12,22,.8),0 8px 16px rgba(129,206,220,.18)!important}
+.lk:active,.year-btn:active,.bu-tab:active,.c8-btn:active{transform:translateY(2px)}
+.lk:active,.year-btn:active,.bu-tab:active{box-shadow:0 1px 0 rgba(4,12,22,.8)!important}
+.has-pill .year-btn:not(.g),.has-pill .bu-tab.on{background:transparent!important}
+@media(max-width:768px){
+ .hg{grid-template-columns:repeat(2,1fr)!important;gap:10px!important}
+ .hc2{padding:12px 10px!important;border-radius:16px!important;text-align:center;box-shadow:0 10px 22px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.18)!important}
+ .hc2 .ci{width:42px!important;height:42px!important;margin:0 auto 6px!important}
+ .hc2 h3{font-size:14px!important;line-height:1.25;margin:0!important}
+ .hc2:not(.expanded) .toggle-icon{display:none}
+ .hc2.expanded{grid-column:1/-1;text-align:left;transform:none!important}
+ .hc2 .ci,.hc2 h3,.hc2 .link-list{transform:none}
+ .hc2:not(.expanded) .link-list{display:none}
+}
 </style>
 </head>
 <body>
@@ -1621,7 +1649,7 @@ function buildSite(){const top=$('.top');top.className='top dk';
  document.addEventListener('click',()=>{dd.hidden=true});$('#hmb').onclick=()=>go('home');
  const si=$('#sri');$('#srb').onclick=e=>{e.stopPropagation();si.hidden=!si.hidden;if(!si.hidden)si.focus()};si.onclick=e=>e.stopPropagation();
  si.oninput=()=>{go('home');const q=si.value.trim().toLowerCase();document.querySelectorAll('#site .lk').forEach(b=>{b.style.display=(!q||b.textContent.toLowerCase().includes(q))?'':'none'});document.querySelectorAll('#site .hc2').forEach(c=>{c.style.display=(!q||[...c.querySelectorAll('.lk')].some(b=>b.style.display!=='none'))?'':'none'})};
- const card=(c,i)=>{const hl=c.t.includes('Smart Syllabus');return `<div class="hc2${hl?' highlight-card':''}" style="--c:${c.c}">${circ(c.k,c.c)}<h3>${c.t}${hl?' <span class="new-badge">NEW</span>':''}${c.t==='Deleted Syllabus'?' <span class="upd-note">Updated</span>':''} <span class="toggle-icon" style="float:right; font-size:12px;">▼</span></h3><div class="link-list">${c.l.map((l,j)=>`<button class="lk" data-c="${i}" data-l="${j}">${l[0]}${hl?' <span class="new-badge">NEW</span>':''}</button>`).join('')}</div></div>`};
+ const card=(c,i)=>{const hl=c.t.includes('Smart Syllabus');return `<div class="hc2${hl?' highlight-card':''}" style="--c:${c.c};--accent:${c.c};--glow:rgba(129,206,220,.24)"><div class="prism-sheen"></div>${circ(c.k,c.c)}<h3>${c.t}${hl?' <span class="new-badge">NEW</span>':''}${c.t==='Deleted Syllabus'?' <span class="upd-note">Updated</span>':''} <span class="toggle-icon" style="float:right; font-size:12px;">▼</span></h3><div class="link-list">${c.l.map((l,j)=>`<button class="lk" data-c="${i}" data-l="${j}">${l[0]}${hl?' <span class="new-badge">NEW</span>':''}</button>`).join('')}</div></div>`};
  const os=$('#site');if(os)os.remove();
  const site=document.createElement('div');site.id='site';
  const scr=i=>`document.querySelectorAll('#site .hc2')[${i}].scrollIntoView({behavior:'smooth',block:'center'})`;
@@ -1825,6 +1853,22 @@ function openStudentPortal(){
  document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
  addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();setup()},120)},{passive:true});
  };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+/* TASK 49: prism tilt (desktop mouse only, delegated) */
+(function(){
+ if(matchMedia('(pointer:coarse)').matches||innerWidth<=768||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const init=()=>{const site=document.getElementById('site');if(!site)return;let cur=null;
+  const reset=c=>{if(c){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}};
+  site.addEventListener('pointermove',e=>{if(e.pointerType&&e.pointerType!=='mouse')return;
+   const c=e.target.closest&&e.target.closest('.hc2');
+   if(cur&&cur!==c){reset(cur);cur=null}
+   if(!c||c.classList.contains('expanded'))return;cur=c;
+   const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height,cl=v=>Math.max(-8,Math.min(8,v));
+   c.style.setProperty('--rx',cl(-(py-.5)*14)+'deg');c.style.setProperty('--ry',cl((px-.5)*14)+'deg');
+   c.style.setProperty('--mx',(px*100)+'%');c.style.setProperty('--my',(py*100)+'%')},{passive:true});
+  site.addEventListener('pointerleave',()=>{reset(cur);cur=null},{passive:true})};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>

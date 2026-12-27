@@ -249,3 +249,4 @@ Repo ka suggested layout:
 - 2026-12-27 TASK 46b: winter snow: larger flakes/crystals (near crystals 9–15px, mobile 7–12px), slower fall (mobile ×0.8), slower rotation, gentler wind; more crystals (mid 20%, near 35%).
 - 2026-12-27 TASK 47: home cards hanging-tag 3D style + gentle sway; auto exclusive accordion cycle every 3.6s (only on home, top of page, tab visible); pauses 12s on click/scroll; setEx() helper shared with click toggle.
 - 2026-12-27 TASK 48: TASK 47 hanging-tag/sway removed; 3D cubic .hc2 cards + flipReveal on link-list + cardTilt (flipNow) on auto-cycle; 3D press style for .lk/.bk-tag/.bk-act/.year-btn/.bu-tab/.stu-dl (.c8-btn only transform, keeps its gold premium look).
+- 2026-12-27 TASK 49: Prism 3D home cards (.prism-sheen, --accent/--glow vars, desktop mouse tilt via one delegated listener on #site), prism press tabs, mobile 2-col compact tiles (expanded card spans full row); .c8-btn keeps its gold premium look.
