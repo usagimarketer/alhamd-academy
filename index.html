@@ -856,6 +856,7 @@ body{background-image:radial-gradient(circle at 15% 10%,rgba(255,255,255,.55),tr
 .unit-num{flex-direction:column;gap:0;line-height:1}
 .unit-num small{font-size:9px;font-weight:800;letter-spacing:.3px;color:#0B2545;opacity:.85}
 .unit-name{font-weight:700}
+@media(max-width:768px){.hc2 h3 .new-badge{font-size:8px;padding:1px 5px;margin-left:3px;vertical-align:middle}}
 </style>
 </head>
 <body>
@@ -1771,7 +1772,7 @@ function buildSite(){const top=$('.top');top.className='top dk';
  document.addEventListener('click',()=>{dd.hidden=true});$('#hmb').onclick=()=>go('home');
  const si=$('#sri');$('#srb').onclick=e=>{e.stopPropagation();si.hidden=!si.hidden;if(!si.hidden)si.focus()};si.onclick=e=>e.stopPropagation();
  si.oninput=()=>{go('home');const q=si.value.trim().toLowerCase();document.querySelectorAll('#site .lk').forEach(b=>{b.style.display=(!q||b.textContent.toLowerCase().includes(q))?'':'none'});document.querySelectorAll('#site .hc2').forEach(c=>{c.style.display=(!q||[...c.querySelectorAll('.lk')].some(b=>b.style.display!=='none'))?'':'none'})};
- const card=(c,i)=>{const hl=c.t.includes('Smart Syllabus');return `<div class="hc2${hl?' highlight-card':''}" style="--c:${c.c};--accent:${c.c};--glow:rgba(129,206,220,.24)"><div class="prism-sheen"></div>${circ(c.k,c.c)}<h3>${c.t}${hl?' <span class="new-badge">NEW</span>':''}${c.t==='Deleted Syllabus'?' <span class="upd-note">Updated</span>':''} <span class="toggle-icon" style="float:right; font-size:12px;">▼</span></h3><div class="link-list">${c.l.map((l,j)=>`<button class="lk" data-c="${i}" data-l="${j}">${l[0]}${hl||l[0]==='10th Class Notes'?' <span class="new-badge">NEW</span>':''}</button>`).join('')}</div></div>`};
+ const card=(c,i)=>{const hl=c.t.includes('Smart Syllabus');return `<div class="hc2${hl?' highlight-card':''}" style="--c:${c.c};--accent:${c.c};--glow:rgba(129,206,220,.24)"><div class="prism-sheen"></div>${circ(c.k,c.c)}<h3>${c.t}${(hl||c.t==='Notes')?' <span class="new-badge">NEW</span>':''}${c.t==='Deleted Syllabus'?' <span class="upd-note">Updated</span>':''} <span class="toggle-icon" style="float:right; font-size:12px;">▼</span></h3><div class="link-list">${c.l.map((l,j)=>`<button class="lk" data-c="${i}" data-l="${j}">${l[0]}${hl||l[0]==='10th Class Notes'?' <span class="new-badge">NEW</span>':''}</button>`).join('')}</div></div>`};
  const os=$('#site');if(os)os.remove();
  const site=document.createElement('div');site.id='site';
  const scr=i=>`document.querySelectorAll('#site .hc2')[${i}].scrollIntoView({behavior:'smooth',block:'center'})`;

@@ -259,3 +259,4 @@ Repo ka suggested layout:
 - 2026-12-27 TASK 54: 9th–12th Class Notes unit list (class → subject) now .unit-btn cards (number badge, name without 'Unit NN:', chevron); other .lk and 8th c8 cards unchanged.
 - 2026-12-27 TASK 54b: unit cards show 'UNIT' under the badge number and full label 'Unit N — name'.
 - 2026-12-27 TASK 55: NEW badge on every 10th Class Notes link (home accordion, nav dropdown, class/subject page heading, global search result); existing .new-badge style reused.
+- 2026-12-27 TASK 55b: NEW badge on the home 'Notes' card title (mobile badge size tuned for 3-per-row tiles).
