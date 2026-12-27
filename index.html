@@ -1208,24 +1208,25 @@ function openTuition(){
   const box = $('#tub'), WA = 'https://wa.me/923040947667';
   const opt = a => a.map(x => `<option>${esc(x)}</option>`).join('');
   box.innerHTML = `<div class="card"><div class="nbc"><button class="bcb" data-tu="home">Home</button> › Online Tuition</div>
-  <h1 style="color:var(--tx)">Online Tuition</h1><p class="tu-sub">Sir USama (MS Mathematics) — 1-on-1 online classes for 9th–12th.</p>
-  <div class="tu-steps"><div class="tu-step"><b>1</b><span>Form bharein</span><small>naam, class, subject, time</small></div><div class="tu-step"><b>2</b><span>Rabta</span><small>Sir USama WhatsApp par jawab denge</small></div><div class="tu-step"><b>3</b><span>Demo class</span><small>details WhatsApp par confirm hongi</small></div></div>
+  <h1 style="color:var(--tx)">Online Tuition</h1><p class="tu-sub">1-on-1 online classes for 9th–12th by Sir USama (MS Mathematics)</p>
+  <div class="tu-steps"><div class="tu-step"><b>1</b><span>Fill the Form</span><small>Enter your name, class, subject and preferred time.</small></div><div class="tu-step"><b>2</b><span>Get a Reply</span><small>Sir USama will contact you on WhatsApp.</small></div><div class="tu-step"><b>3</b><span>Demo Class</span><small>Fee, timing and demo class details are confirmed on WhatsApp.</small></div></div>
+  <h2 style="font-size:18px;margin:4px 0 10px">Registration Form</h2>
   <form id="tuForm" class="tu-form" novalidate>
-   <label>Naam<input id="tuName" type="text" autocomplete="name" placeholder="Student ka naam" required></label>
+   <label>Full Name<input id="tuName" type="text" autocomplete="name" placeholder="e.g. Ali Khan" required></label>
    <label>Class<select id="tuCls">${opt(['9th','10th','11th','12th'])}</select></label>
-   <label>Subject<select id="tuSub">${opt(['Mathematics','Physics','Chemistry','Biology','English','Urdu','Computer','Islamiat-PakStudies'])}</select></label>
-   <label>Time<select id="tuTime">${opt(['Morning','Afternoon','Evening'])}</select></label>
-   <label>WhatsApp number<input id="tuPh" type="tel" inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx" required></label>
-   <label>Note (optional)<input id="tuNote" type="text" placeholder="Koi khaas baat"></label>
+   <label>Subject<select id="tuSub">${opt(['Mathematics','Physics','Chemistry','Biology','English','Urdu','Computer','Islamiat','Pakistan Studies'])}</select></label>
+   <label>Preferred Time<select id="tuTime">${opt(['Morning','Afternoon','Evening'])}</select></label>
+   <label>WhatsApp Number<input id="tuPh" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 03001234567" required></label>
+   <label>Note (Optional)<input id="tuNote" type="text" placeholder="e.g. I need help in Chapter 3"></label>
    <button class="btn" type="submit">Register on WhatsApp</button></form>
-  <p class="tu-note">Fee, timings aur demo class ki details WhatsApp par confirm hongi.</p>
-  <a class="tu-wa" href="${WA}?text=${encodeURIComponent('Assalam o Alaikum Sir, mujhe online tuition ke baare mein maloomat chahiye.')}" target="_blank" rel="noopener" style="margin-top:12px">Direct WhatsApp Help</a>
+  <p class="tu-note">Fee, timings and demo class details will be confirmed on WhatsApp.</p>
+  <a class="tu-wa" href="${WA}?text=${encodeURIComponent('Assalam o Alaikum Sir, I would like some information about online tuition.')}" target="_blank" rel="noopener" style="margin-top:12px">Direct Help on WhatsApp</a>
   <div><button class="btn back-btn" data-tu="home" style="margin-top:16px">← Back</button></div></div>`;
   $('#tuForm').onsubmit = e => {
     e.preventDefault();
     const v = id => $('#' + id).value.trim(), n = v('tuName'), ph = v('tuPh');
-    if (!n || !ph) { toast('Naam aur WhatsApp number likhein'); return; }
-    const m = ['Assalam o Alaikum Sir, mujhe online tuition ke liye register karna hai.', 'Name: ' + n, 'Class: ' + v('tuCls'), 'Subject: ' + v('tuSub'), 'Time: ' + v('tuTime'), 'Phone: ' + ph, 'Note: ' + (v('tuNote') || '-')].join('\n');
+    if (!n || !ph) { toast('Please enter your name and WhatsApp number.'); return; }
+    const m = ['Assalam o Alaikum Sir, I want to register for online tuition.', 'Name: ' + n, 'Class: ' + v('tuCls'), 'Subject: ' + v('tuSub'), 'Preferred Time: ' + v('tuTime'), 'WhatsApp: ' + ph, 'Note: ' + (v('tuNote') || '-')].join('\n');
     window.open(WA + '?text=' + encodeURIComponent(m), '_blank', 'noopener');
   };
   box.onclick = e => { if (e.target.closest('[data-tu="home"]')) go('home'); };
