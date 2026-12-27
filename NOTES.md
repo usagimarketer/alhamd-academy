@@ -252,3 +252,4 @@ Repo ka suggested layout:
 - 2026-12-27 TASK 49: Prism 3D home cards (.prism-sheen, --accent/--glow vars, desktop mouse tilt via one delegated listener on #site), prism press tabs, mobile 2-col compact tiles (expanded card spans full row); .c8-btn keeps its gold premium look.
 - 2026-12-27 TASK 50: LIGHT winter theme (dark text), hexagonal boxes (.hc2/.sub-card/.board-card/opened .lk via clip-path + layered border), mobile 3-per-row; winter canvas sprites recoloured icy blue (#81CEDC/#357FA7) for light bg.
 - 2026-12-27 TASK 50b: hexagonal shapes reverted (no clip-path/--hex left); rounded light prism cards + rounded inner tabs; light theme, icy snow and mobile 3-per-row kept.
+- 2026-12-27 TASK 51: Real winter look: white snow sprites (alpha far .35-.55, mid/near .65-.95), icy sky background, blue-gradient cards with colorful icons, light frosted sub-tabs, mobile 3-per-row kept.
