@@ -853,6 +853,9 @@ body{background-image:radial-gradient(circle at 15% 10%,rgba(255,255,255,.55),tr
 .unit-arrow{flex:none;font-size:22px;font-weight:700;color:rgba(255,255,255,.75);transition:transform .2s}
 .unit-btn:hover .unit-arrow{transform:translateX(4px);color:#FFD166}
 @media(max-width:768px){.unit-btn{padding:12px;gap:10px;margin:8px 0;border-radius:14px}.unit-num{width:38px;height:38px;font-size:15px;border-radius:10px}.unit-name{font-size:14px}.unit-arrow{font-size:18px}}
+.unit-num{flex-direction:column;gap:0;line-height:1}
+.unit-num small{font-size:9px;font-weight:800;letter-spacing:.3px;color:#0B2545;opacity:.85}
+.unit-name{font-weight:700}
 </style>
 </head>
 <body>
@@ -1324,7 +1327,7 @@ function openNotes(p){
       const isUnitLvl = p.length===2 && /^(9th|10th|11th|12th) Class Notes$/.test(p[0]);
       h += currentSubs.map((k,i)=>{
         const v=n[k];
-        if (isUnitLvl) { const m=k.match(/^Unit\s*0*(\d+)\s*:\s*(.*)$/i), num=m?m[1].padStart(2,'0'):String(i+1).padStart(2,'0'), name=m?m[2]:k; return `<button class="unit-btn" data-k="${i}"><span class="unit-num">${esc(num)}</span><span class="unit-name">${esc(name)}</span><span class="unit-arrow">›</span></button>`; }
+        if (isUnitLvl) { const m=k.match(/^Unit\s*0*(\d+)\s*:\s*(.*)$/i), num=m?m[1].padStart(2,'0'):String(i+1).padStart(2,'0'), name=m?'Unit '+Number(num)+' — '+m[2]:k; return `<button class="unit-btn" data-k="${i}"><span class="unit-num">${esc(num)}<small>UNIT</small></span><span class="unit-name">${esc(name)}</span><span class="unit-arrow">›</span></button>`; }
         if (v && typeof v==='object' && ('New' in v || 'Handwritten' in v)) { const cl=p[0].split(' ')[0]; return `<div class="c8-card" style="cursor:default"><span class="c8-badge" style="font-size:13px">${esc((k.match(/\d+(\.\d+)?/)||['•'])[0])}</span><div class="c8-tx"><b>${esc(k)}</b><span class="c8-pill">${esc(cl)} ${esc(p[1]||'')}</span><div class="c8-meta">${c8om(v)}</div></div><div class="c8-btns"><button type="button" class="c8-btn c8-btn-new" data-k="${i}" data-type="New">✨ New</button><button type="button" class="c8-btn c8-btn-hw" data-k="${i}" data-type="Handwritten">✍️ Handwritten</button></div></div>`; }
         return `<button class="lk" data-k="${i}">${esc(k)}</button>`;
       }).join('');

@@ -257,3 +257,4 @@ Repo ka suggested layout:
 - 2026-12-27 TASK 53: 10th Notes Mathematics: Unit 06: Vectors in Plane → Exercise 6.1 (New/Handwritten placeholders); openNotes renders any exercise object with New/Handwritten as c8-card with premium buttons (empty link → 'Link jald add hoga'); 10th units/exercises added to search index (cap 8).
 - 2026-12-27 TASK 53b: Exercise 6.1 (10th Math, Unit 06) New and Handwritten Drive links added.
 - 2026-12-27 TASK 54: 9th–12th Class Notes unit list (class → subject) now .unit-btn cards (number badge, name without 'Unit NN:', chevron); other .lk and 8th c8 cards unchanged.
+- 2026-12-27 TASK 54b: unit cards show 'UNIT' under the badge number and full label 'Unit N — name'.
