@@ -755,7 +755,7 @@ h1,h2,h3,h4,.hc2 h3,.c8-tx b,.bu-h,.tu-sub{color:#F0F9FF!important}
  .hc2:not(.expanded) .link-list{display:none}
 }
 /* TASK 50: LIGHT winter theme + hexagonal boxes + mobile 3-per-row */
-:root{--bg:#F4FAFE;--tx:#071621;--mu:#3B5B6E;--ln:rgba(53,127,167,.24);--pr:#357FA7;--accent-light:#E8F4FB;--sky:#81CEDC;--cloud:#82B0C4;--snow:#F8FAFF;--wind:#17435E;--hex:polygon(20% 0%,80% 0%,100% 50%,80% 100%,20% 100%,0% 50%);--hex-wide:polygon(7% 0%,93% 0%,100% 50%,93% 100%,7% 100%,0% 50%)}
+:root{--bg:#F4FAFE;--tx:#071621;--mu:#3B5B6E;--ln:rgba(53,127,167,.24);--pr:#357FA7;--accent-light:#E8F4FB;--sky:#81CEDC;--cloud:#82B0C4;--snow:#F8FAFF;--wind:#17435E}
 html,body{background-color:#F4FAFE!important;color:#071621!important}
 body{background-image:radial-gradient(circle at 12% 10%,rgba(129,206,220,.22),transparent 42%),radial-gradient(circle at 88% 18%,rgba(130,176,196,.20),transparent 45%),linear-gradient(180deg,#F8FAFF 0%,#E8F4FB 55%,#F8FAFF 100%)!important;background-attachment:fixed}
 .hero2{background:linear-gradient(135deg,#17435E 0%,#357FA7 55%,#82B0C4 100%)!important;border:1px solid rgba(129,206,220,.55)!important;border-bottom:3px solid #81CEDC!important;box-shadow:0 14px 34px rgba(23,67,94,.28)!important}
@@ -782,36 +782,26 @@ h1,h2,h3,h4,.bu-h,.tu-sub{color:#071621!important}
 .board-card .board-name{background:#357FA7!important;color:#fff!important}
 .board-card .board-subject{color:#071621!important}.board-card .board-year{color:#3B5B6E!important}
 .nbc,.nbc .bcb,.nbc a,.nbc span{color:#357FA7!important}
-/* hexagonal boxes */
-.hc2,.sub-card,.board-card{position:relative;clip-path:var(--hex)!important;border-radius:0!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:hidden}
-.hc2::before,.sub-card::before,.board-card::before{content:"";position:absolute;inset:0;background:rgba(129,206,220,.55);clip-path:inherit;z-index:0}
-.hc2::after,.sub-card::after,.board-card::after{content:"";position:absolute;inset:1.5px;background:#fff;clip-path:inherit;z-index:1}
-.hc2>*:not(.prism-sheen),.sub-card>*,.board-card>*{position:relative;z-index:2}
-.prism-sheen{z-index:1}
-.hc2.expanded{clip-path:var(--hex-wide)!important}
-.hc2.expanded::before{background:rgba(53,127,167,.6)}
-.hc2:hover::before,.sub-card:hover::before{background:rgba(53,127,167,.75)}
-.hc2.expanded .link-list{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.hc2.expanded .lk{position:relative;clip-path:var(--hex)!important;border-radius:0!important;background:transparent!important;border:0!important;box-shadow:none!important;min-height:76px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px 18px;font-size:13px}
-.hc2.expanded .lk::before{content:"";position:absolute;inset:0;background:rgba(129,206,220,.55);clip-path:inherit;z-index:-2}
-.hc2.expanded .lk::after{content:"";position:absolute;inset:1.5px;background:#fff;clip-path:inherit;z-index:-1}
-.hc2.expanded .lk:hover::after{background:#E8F4FB}
+/* TASK 50b: rounded prism cards (hex reverted) */
+.hc2,.sub-card,.board-card,.cyc__card{border-radius:16px!important;overflow:hidden;position:relative;background:rgba(255,255,255,.92)!important;border:1px solid rgba(53,127,167,.24)!important;color:#071621!important;box-shadow:0 10px 24px rgba(23,67,94,.10),inset 0 1px 0 rgba(255,255,255,.9)!important}
+.hc2:hover,.sub-card:hover,.board-card:hover{border-color:#357FA7!important;box-shadow:0 14px 28px rgba(53,127,167,.18)!important}
+.hc2.expanded{border-color:#357FA7!important;background:#fff!important;box-shadow:0 14px 32px rgba(53,127,167,.22)!important}
+.hc2.expanded .link-list{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px!important}
+.hc2.expanded .lk{border-radius:12px!important;background:#F4FAFE!important;border:1px solid rgba(53,127,167,.25)!important;color:#071621!important;min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 12px;font-size:13.5px;font-weight:600;box-shadow:none!important}
+.hc2.expanded .lk:hover{background:#E8F4FB!important;border-color:#357FA7!important;color:#17435E!important;transform:translateY(-1px)}
 @media(max-width:768px){
  .card,.hc2,.bk-box,.stu-card,.c8-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
  .hg{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
- .hc2{padding:16px 14px!important;min-height:108px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
- .hc2 .ci{width:32px!important;height:32px!important;margin:0 auto 4px!important}.hc2 .ci svg{width:17px!important;height:17px!important}
- .hc2 h3{font-size:11px!important;line-height:1.2!important;margin:0!important;word-break:break-word}
+ .hc2{padding:14px 10px!important;min-height:106px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:14px!important}
+ .hc2 .ci{width:32px!important;height:32px!important;margin:0 auto 5px!important}.hc2 .ci svg{width:17px!important;height:17px!important}
+ .hc2 h3{font-size:11.5px!important;line-height:1.2!important;margin:0!important}
  .hc2 .toggle-icon{display:none}
- .hc2.expanded{grid-column:1/-1;text-align:left;display:block;padding:18px 16px!important}
+ .hc2.expanded{grid-column:1/-1;display:block;text-align:left;padding:16px 14px!important}
  .hc2.expanded .link-list{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
- .hc2.expanded .lk{min-height:82px;padding:10px 12px;font-size:11px;line-height:1.2}
+ .hc2.expanded .lk{min-height:74px;padding:8px 8px;font-size:11.5px;line-height:1.2;border-radius:11px!important}
  .sub-grid{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
- .sub-card{padding:16px 10px!important;min-height:104px}
- .sub-ic{font-size:28px!important;margin-bottom:4px!important}.sub-name{font-size:11.5px!important}
- .c8-grid{grid-template-columns:repeat(3,1fr)!important}
- .c8-card:not(:has(.c8-btns)){clip-path:var(--hex);flex-direction:column;text-align:center;min-height:96px;padding:14px 12px}
- .c8-card:has(.c8-btns){width:100%}
+ .sub-card{border-radius:14px!important;padding:14px 8px!important;min-height:102px}
+ .sub-ic{font-size:26px!important;margin-bottom:4px!important}.sub-name{font-size:11.5px!important}
 }
 </style>
 </head>

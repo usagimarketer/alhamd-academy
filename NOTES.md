@@ -251,3 +251,4 @@ Repo ka suggested layout:
 - 2026-12-27 TASK 48: TASK 47 hanging-tag/sway removed; 3D cubic .hc2 cards + flipReveal on link-list + cardTilt (flipNow) on auto-cycle; 3D press style for .lk/.bk-tag/.bk-act/.year-btn/.bu-tab/.stu-dl (.c8-btn only transform, keeps its gold premium look).
 - 2026-12-27 TASK 49: Prism 3D home cards (.prism-sheen, --accent/--glow vars, desktop mouse tilt via one delegated listener on #site), prism press tabs, mobile 2-col compact tiles (expanded card spans full row); .c8-btn keeps its gold premium look.
 - 2026-12-27 TASK 50: LIGHT winter theme (dark text), hexagonal boxes (.hc2/.sub-card/.board-card/opened .lk via clip-path + layered border), mobile 3-per-row; winter canvas sprites recoloured icy blue (#81CEDC/#357FA7) for light bg.
+- 2026-12-27 TASK 50b: hexagonal shapes reverted (no clip-path/--hex left); rounded light prism cards + rounded inner tabs; light theme, icy snow and mobile 3-per-row kept.
