@@ -254,3 +254,4 @@ Repo ka suggested layout:
 - 2026-12-27 TASK 50b: hexagonal shapes reverted (no clip-path/--hex left); rounded light prism cards + rounded inner tabs; light theme, icy snow and mobile 3-per-row kept.
 - 2026-12-27 TASK 51: Real winter look: white snow sprites (alpha far .35-.55, mid/near .65-.95), icy sky background, blue-gradient cards with colorful icons, light frosted sub-tabs, mobile 3-per-row kept.
 - 2026-12-27 TASK 52: Online Tuition page fully English (labels, steps, placeholders, toast, WhatsApp prefill); form logic and numbers unchanged.
+- 2026-12-27 TASK 53: 10th Notes Mathematics: Unit 06: Vectors in Plane → Exercise 6.1 (New/Handwritten placeholders); openNotes renders any exercise object with New/Handwritten as c8-card with premium buttons (empty link → 'Link jald add hoga'); 10th units/exercises added to search index (cap 8).

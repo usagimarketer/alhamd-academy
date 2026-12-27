@@ -899,6 +899,12 @@ const NOTES={
     'Exercise 2.1':{
      'Question 01':'https://drive.google.com/file/d/1nQ7XCgD9FoUCdjb1nrchC2EtQnqpHT7E/view?usp=drive_link'
     }
+   },
+   'Unit 06: Vectors in Plane':{
+    'Exercise 6.1':{
+     'New':'',
+     'Handwritten':''
+    }
    }
   }
  }
@@ -1306,7 +1312,11 @@ function openNotes(p){
         return `<button class="c8-card" data-k="${i}"><span class="c8-badge"${bd.length>2?' style="font-size:14px"':''}>${esc(bd)}</span><span class="c8-tx"><b>${esc(k)}</b><small>${p.length===2?'Domain':'Sub-Domain'}</small></span></button>`;
       }).join('');
     } else {
-      h += currentSubs.map((k,i)=>`<button class="lk" data-k="${i}">${esc(k)}</button>`).join('');
+      h += currentSubs.map((k,i)=>{
+        const v=n[k];
+        if (v && typeof v==='object' && ('New' in v || 'Handwritten' in v)) { const cl=p[0].split(' ')[0]; return `<div class="c8-card" style="cursor:default"><span class="c8-badge" style="font-size:13px">${esc((k.match(/\d+(\.\d+)?/)||['•'])[0])}</span><div class="c8-tx"><b>${esc(k)}</b><span class="c8-pill">${esc(cl)} ${esc(p[1]||'')}</span><div class="c8-meta">${c8om(v)}</div></div><div class="c8-btns"><button type="button" class="c8-btn c8-btn-new" data-k="${i}" data-type="New">✨ New</button><button type="button" class="c8-btn c8-btn-hw" data-k="${i}" data-type="Handwritten">✍️ Handwritten</button></div></div>`; }
+        return `<button class="lk" data-k="${i}">${esc(k)}</button>`;
+      }).join('');
     }
   }
  }
@@ -1323,7 +1333,7 @@ function openNotes(p){
  box.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const i=+b.dataset.b;i===0?go('home'):openNotes(p.slice(0,i))});
  box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
    const sub = currentSubs[+b.dataset.k];
-   if(p.length===4 && p[0]==='8th Class Notes'){const card=b.closest('.c8-card'),ex=n[sub];
+   if(b.dataset.type){const card=b.closest('.c8-card'),ex=n[sub];
      const bt=b.dataset.type,url=ex&&ex[bt];if(!url){toast('Link jald add hoga');return}
      const id=dId(url);if(id){c8bump(id,'o');card.querySelector('.c8-meta').innerHTML=c8om(ex)}
      window.open(url,'_blank','noopener');return}
@@ -1509,6 +1519,13 @@ const sIndex = () => {
           add(ex+' — 8th Class Notes', ex2, () => openNotes(p3));
           if (v && typeof v === 'object') for (const t in v) add(ex+' '+t, ex2+' pdf', () => openNotes(p3));
         } } } }
+  /* 10th Class Notes (auto from NOTES): units and exercises with New/Handwritten */
+  const T='10th Class Notes', t0 = NOTES[T] || {};
+  for (const sb in t0) for (const un in t0[sb]) { const q=[T,sb,un], short=un.replace(/^Unit \d+:\s*/,'');
+    add(short+' — 10th Class Notes', '10th class tenth '+sb+' notes '+un, () => openNotes(q));
+    for (const ex in t0[sb][un]) { const v=t0[sb][un][ex];
+      add(ex+' — 10th '+short, '10th class tenth '+sb+' notes '+un, () => openNotes(q));
+      if (v && typeof v==='object' && ('New' in v || 'Handwritten' in v)) for (const t of ['New','Handwritten']) add(ex+' 10th '+t, '10th class '+sb+' '+un+' pdf', () => openNotes(q)); } }
   return SIDX;
 };
 const sTerms = w => (SEARCH_SYN[w] || SEARCH_SYN[w.replace(/s$/,'')] || '').split(' ').filter(t => t && !SEARCH_STOP[t] && t !== w);
