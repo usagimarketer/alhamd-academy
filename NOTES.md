@@ -243,3 +243,4 @@ Repo ka suggested layout:
 - 2026-12-26 TASK 41 (revised spec): magnetic class on whatsapp/#stuFab/#annOpen, squash incl .lk/.back-btn, ddPop origin left/right, CSS-only search/heart anims, reduced-motion + scroll-behavior; heart JS removed.
 - 2026-12-26 TASK 42: #stuFab redesigned as 66/62px circular Navy+Gold button with 🎓 icon + side tag (updateStuFab now sets #stuFabTag, not textContent), stacked above #waSticky with no overlap; pulse ring, reduced-motion safe.
 - 2026-12-26 TASK 43: Subhan homework: Exercise 2.17 — Linear Equations and Inequalities (New) added at top (2026-12-26, PDF link); Homework 1 unchanged.
+- 2026-12-27 TASK 44: Winter theme: constellation canvas + #cursorPattern removed (HTML/CSS/JS), #winterCanvas snow+fog added (single rAF, DPR cap, pauses when hidden, reduced-motion off), 10-shade winter palette applied.
