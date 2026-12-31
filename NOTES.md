@@ -261,3 +261,4 @@ Repo ka suggested layout:
 - 2026-12-27 TASK 55: NEW badge on every 10th Class Notes link (home accordion, nav dropdown, class/subject page heading, global search result); existing .new-badge style reused.
 - 2026-12-27 TASK 55b: NEW badge on the home 'Notes' card title (mobile badge size tuned for 3-per-row tiles).
 - 2026-12-27 TASK 56: top loading bar (#topLoader): runs on page load and short pulse on nav/lk/unit-btn/c8-card/sub-card/board-card clicks (300ms debounce); no intervals.
+- 2026-12-31 TASK 60: admission.html created (10th admissions, packages, validated form, WhatsApp auto-open + Copy/JSON, localStorage 'alhamd_admissions', admin view + CSV); Home hero gold CTA + 'Admissions Open' prepended to SITE.

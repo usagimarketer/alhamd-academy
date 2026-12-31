@@ -55,3 +55,4 @@ Last updated: 2026-11-19 · Also see `NOTES.md` (running change log + TODO).
 - Data on the live site (counters, saved items) is per-browser (localStorage) only.
 - Pasted code from the user may be cut off or use class names that do not exist (e.g. `.link-btn`, `.top-nav`); check the real names in `index.html` first and tell the user what was adapted.
 - Online Tuition page (p-tuition): registration form -> WhatsApp pre-filled; no backend.
+- Admissions page: `admission.html` (standalone, Navy+Gold). On submit it saves to localStorage key `alhamd_admissions`, builds a WhatsApp message with all fields and auto-opens wa.me/923040947667 (Option 1 click-to-chat, no bots/APIs); success card keeps a fallback WhatsApp button, Copy Details and JSON download. Admin <details> shows entries and exports CSV. Home has a gold CTA in the hero and an 'Admissions Open' card first in SITE.
