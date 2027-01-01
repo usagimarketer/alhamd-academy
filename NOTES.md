@@ -268,3 +268,4 @@ Repo ka suggested layout:
 - 2027-01-01: TASK 62 - Class 8 Math Sub-Domain (ii): Exercise 2.14 added (Handwritten + New Drive links). NEW badge added to 8th Class Notes tab (top menu, Notes card, 8th page heading, search). Tested 1200px + 390px: no JS errors, no horizontal overflow.
 - 2027-01-01: TASK 63 - "Official Board Links" tab/card removed permanently from SITE (tab, home card, dropdown, search index all gone). PROJECT_CONTEXT synced. Tested 1200px + 390px: 14 tabs, no JS errors, no horizontal overflow.
 - 2027-01-01: Footer sentence "Official BISE links open on bisesargodha.edu.pk." removed (Official Board Links tab is gone). Tested 1200px + 390px: no JS errors, no horizontal overflow.
+- 2027-01-01: Footer affiliation line replaced with "Aapki kamyabi, hamara mission" (board disclaimer remains on Board Updates page). Tested 1200px + 390px: no JS errors, no horizontal overflow.
