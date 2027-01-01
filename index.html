@@ -1380,6 +1380,7 @@ function openNotes(p){
  let n=NOTES;for(const k of p)n=n[k];
  const bc=['Notes',...p].map((x,i)=>`<button class="bcb" data-b="${i}">${esc(x)}</button>`).join(' › ');
  let h=`<div class="card"><div class="nbc">${bc}</div><h3>${esc(p[p.length-1])}${(p[0]==='10th Class Notes'||p[0]==='8th Class Notes')&&p.length<=2?' <span class="new-badge">NEW</span>':''}</h3>`;
+ if(p[0]==='10th Class Notes' && p[1]==='Mathematics'){h+=`<div class="c8-stats"><span class="c8-pill">PECTAA</span><span class="c8-pill gold">New Syllabus 2026-27</span></div>`;}
  let currentSubs = [];
  if(typeof n==='string'){
   const id=dId(n);
@@ -1436,7 +1437,7 @@ function openNotes(p){
       h += currentSubs.map((k,i)=>{
         const v=n[k];
         if (isUnitLvl) { const m=k.match(/^Unit\s*0*(\d+)\s*:\s*(.*)$/i), num=m?m[1].padStart(2,'0'):String(i+1).padStart(2,'0'), name=m?'Unit '+Number(num)+' — '+m[2]:k; return `<button class="unit-btn" data-k="${i}"><span class="unit-num">${esc(num)}<small>UNIT</small></span><span class="unit-name">${esc(name)}</span><span class="unit-arrow">›</span></button>`; }
-        if (v && typeof v==='object' && ('New' in v || 'Handwritten' in v)) { const cl=p[0].split(' ')[0]; return `<div class="c8-card" style="cursor:default"><span class="c8-badge" style="font-size:13px">${esc((k.match(/\d+(\.\d+)?/)||['•'])[0])}</span><div class="c8-tx"><b>${esc(k)}</b><span class="c8-pill">${esc(cl)} ${esc(p[1]||'')}</span><div class="c8-meta">${c8om(v)}</div></div><div class="c8-btns"><button type="button" class="c8-btn c8-btn-new" data-k="${i}" data-type="New">✨ New</button><button type="button" class="c8-btn c8-btn-hw" data-k="${i}" data-type="Handwritten">✍️ Handwritten</button></div></div>`; }
+        if (v && typeof v==='object' && ('New' in v || 'Handwritten' in v)) { const cl=p[0].split(' ')[0]; return `<div class="c8-card" style="cursor:default"><span class="c8-badge" style="font-size:13px">${esc((k.match(/\d+(\.\d+)?/)||['•'])[0])}</span><div class="c8-tx"><b>${esc(k)}</b><span class="c8-pill">${esc(p[0]==='10th Class Notes'&&p[1]==='Mathematics'?'PECTAA':(cl+' '+(p[1]||'')))}</span><div class="c8-meta">${c8om(v)}</div></div><div class="c8-btns"><button type="button" class="c8-btn c8-btn-new" data-k="${i}" data-type="New">✨ New</button><button type="button" class="c8-btn c8-btn-hw" data-k="${i}" data-type="Handwritten">✍️ Handwritten</button></div></div>`; }
         return `<button class="lk" data-k="${i}">${esc(k)}</button>`;
       }).join('');
     }
