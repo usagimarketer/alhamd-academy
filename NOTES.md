@@ -266,3 +266,4 @@ Repo ka suggested layout:
 2026-12-31 TASK 61 Wording '10th Class Admissions Open' -> '10 Class Test Series' (admission.html title/meta/H1/WhatsApp line, home CTA, SITE card). Text only.
 - 2027-01-01: NEW YEAR 2027 THEME - winter snow canvas + JS removed; new CSS-only theme block at end of <style> (midnight navy + gold, white cards, 2027 hero badge). Data/markup unchanged. Tested 1200px + 390px: no JS errors, no horizontal overflow, no backdrop-filter on mobile.
 - 2027-01-01: TASK 62 - Class 8 Math Sub-Domain (ii): Exercise 2.14 added (Handwritten + New Drive links). NEW badge added to 8th Class Notes tab (top menu, Notes card, 8th page heading, search). Tested 1200px + 390px: no JS errors, no horizontal overflow.
+- 2027-01-01: TASK 63 - "Official Board Links" tab/card removed permanently from SITE (tab, home card, dropdown, search index all gone). PROJECT_CONTEXT synced. Tested 1200px + 390px: 14 tabs, no JS errors, no horizontal overflow.
