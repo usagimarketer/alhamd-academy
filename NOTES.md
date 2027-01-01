@@ -263,3 +263,4 @@ Repo ka suggested layout:
 - 2026-12-27 TASK 56: top loading bar (#topLoader): runs on page load and short pulse on nav/lk/unit-btn/c8-card/sub-card/board-card clicks (300ms debounce); no intervals.
 - 2026-12-31 TASK 60: admission.html created (10th admissions, packages, validated form, WhatsApp auto-open + Copy/JSON, localStorage 'alhamd_admissions', admin view + CSV); Home hero gold CTA + 'Admissions Open' prepended to SITE.
 - 2026-12-31 TASK 60b: Class 8 Math Sub-Domain (iii): Exercise 2.18 added (New Drive link; Handwritten empty placeholder). Hub stats now 1 Domain · 2 Sub-Domain · 3 Exercise.
+2026-12-31 TASK 61 Wording '10th Class Admissions Open' -> '10 Class Test Series' (admission.html title/meta/H1/WhatsApp line, home CTA, SITE card). Text only.
