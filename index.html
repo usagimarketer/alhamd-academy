@@ -1820,7 +1820,6 @@ const SITE=[
  {t:'Smart Syllabus 2027', c:'#ef4444', k:'📑', l:[['9th Class Syllabus', () => window.open('https://drive.google.com/file/d/1Pyjevb4jM8RkniMj-XBjvL4_vrcTpJI6/view?usp=drive_link', '_blank')], ['10th Class Syllabus', () => window.open('https://drive.google.com/file/d/1iFzh0K2JFsb1PS7TG__JSCxO5oXv_0SF/view?usp=drive_link', '_blank')], ['11th Class Syllabus', () => window.open('https://drive.google.com/file/d/1mOB6A6Q0jyB3W3MXlP-56MmGxEurFBCz/view?usp=drive_link', '_blank')], ['12th Class Syllabus', () => window.open('https://drive.google.com/file/d/1C8ceE7veWo22Oy5vHMQjVNzZSIEmQFJd/view?usp=drivesdk', '_blank')]]},
  {t:'Deleted Syllabus', c:'#ef4444', k:'📑', l:[['Physics 10th — Mark on Book', () => openDeleted('10th','Physics')], ['Mathematics 10th — Mark on Book', () => openDeleted('10th','Mathematics')]]},
  {t:'Pairing Schemes',c:'#9c27b0',k:'📋',l:CL('Class Pairing')},
- {t:'Model Papers', c:'#f59e0b', k:'📝', l:CL('Model Papers')},
  {t:'Test Series',c:'#2196f3',k:'📝',l:CL('Test Series')},
  {t:'Text Books',c:'#4caf50',k:'📚',l:TB},
  {t:'Notes',c:'#ff9800',k:'🎓',l:[['8th Class Notes', INFO('8th Class Notes')], ...CL('Class Notes')]},
@@ -1886,7 +1885,7 @@ function buildSite(){const top=$('.top');top.className='top dk';
        <div class="search-container" style="margin-bottom: 20px; position: relative;">
   <input type="text" id="globalSearch" class="search-input" placeholder="🔍 Search books, notes, past papers..." autocomplete="off">
   <div id="searchResults" class="search-results" style="display:none;"></div>
-  <div class="search-chips"><div class="chip" role="button" tabindex="0" data-q="9th Math Book">9th Math Book</div><div class="chip" role="button" tabindex="0" data-q="10th Chemistry Book">10th Chemistry Book</div><div class="chip" role="button" tabindex="0" data-q="10th Past Papers">10th Past Papers</div><div class="chip" role="button" tabindex="0" data-q="Smart Syllabus 2027">Smart Syllabus 2027</div><div class="chip" role="button" tabindex="0" data-q="Model Papers">Model Papers</div><div class="chip" role="button" tabindex="0" data-q="Pairing Schemes">Pairing Schemes</div></div>
+  <div class="search-chips"><div class="chip" role="button" tabindex="0" data-q="9th Math Book">9th Math Book</div><div class="chip" role="button" tabindex="0" data-q="10th Chemistry Book">10th Chemistry Book</div><div class="chip" role="button" tabindex="0" data-q="10th Past Papers">10th Past Papers</div><div class="chip" role="button" tabindex="0" data-q="Smart Syllabus 2027">Smart Syllabus 2027</div><div class="chip" role="button" tabindex="0" data-q="Pairing Schemes">Pairing Schemes</div></div>
 </div>
        <div class="hg">${SITE.map((c,i)=>card(c,i)).join('')}</div>
        <div class="ftr">AlHamd Online Academy &bull; Muhammad Usama Hanif (BS Mathematics + MS Mathematics) &bull; Aapki kamyabi, hamara mission 🚀</div>
