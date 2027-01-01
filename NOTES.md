@@ -275,3 +275,4 @@ Repo ka suggested layout:
 - 2027-01-01: Board Updates card removed completely (home card, top menu, search hook). Board Updates page code/data left in place but unreachable. Tested 1200px + 390px: no JS errors, no horizontal overflow.
 - 2027-01-01: Model Papers home card + top menu entry + search chip removed. Underlying data/pages left in code (no visible entry). Tested 1200px + 390px: no JS errors, no horizontal overflow.
 - 2027-01-01: Leftover Model Papers code removed (10th Model Papers Mathematics redirect). Only remaining mention: a Board Updates record line (kept, it is data not the card). Tested 1200px + 390px: no JS errors, no horizontal overflow.
+- 2027-01-01: Final Model Papers leftovers removed: search synonym "model paper" and Board Updates record "BISE Sargodha Model Papers & Syllabus". Tested 1200px + 390px: no JS errors, no horizontal overflow.
