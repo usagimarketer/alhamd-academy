@@ -934,6 +934,11 @@ body{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org
  :root body .card,:root body .hc2,:root body .bk-box,:root body .board-card{background:#ffffff!important;box-shadow:0 4px 10px rgba(46,16,101,.06)!important}
  :root body .top.dk{box-shadow:none!important}
 }
+/* ===== Accordion OFF: all link lists always visible, no toggle ===== */
+.hc2 .link-list, .hc2.expanded .link-list, .hc2:not(.expanded) .link-list{display:flex!important;flex-direction:column;margin-top:10px}
+.hc2 .toggle-icon{display:none!important}
+.hc2, .hc2.expanded{transform:none!important;cursor:default}
+@media(max-width:768px){.hg{grid-template-columns:1fr!important;gap:12px!important}.hc2{display:block!important;text-align:left!important;min-height:0!important;padding:14px!important}.hc2 h3{text-align:left;font-size:17px!important}.hc2 .ci{margin:0 0 8px!important}.hc2 .link-list{display:flex!important;flex-direction:column;gap:8px}.hc2 .lk{font-size:15px!important;text-align:left}}
 </style>
 </head>
 <body>
@@ -1888,47 +1893,6 @@ function buildSite(){const top=$('.top');top.className='top dk';
    </div>`;
 
  $('#p-home').prepend(site);site.querySelectorAll('.lk').forEach(b=>b.onclick=()=>ALL[+b.dataset.c].l[+b.dataset.l][1]());
- // Accordion cards (desktop + mobile)
- site.querySelectorAll('.hc2').forEach(card => {
-   card.addEventListener('click', function(e) {
-     // Prevent triggering if a link inside was clicked
-     if (e.target.closest('.lk')) return; 
-
-     // Exclusive accordion: close all, then open the clicked one if it was closed
-     const wasOpen = this.classList.contains('expanded');
-     setEx(wasOpen ? null : this);
-   });
- });
- // Auto exclusive accordion cycle with flip tilt (user interaction pauses it)
- const cards = [...site.querySelectorAll('.hc2')];
- function setEx(target){
-   cards.forEach(c => {
-     const on = c === target;
-     c.classList.toggle('expanded', on);
-     const ic = c.querySelector('.toggle-icon');
-     if (ic) ic.textContent = on ? '▲' : '▼';
-   });
- }
- const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
- if (!reduce) {
-   let pauseUntil = 0, timer = 0;
-   const pause = () => { pauseUntil = Date.now() + 12000; };
-   site.addEventListener('click', pause, {passive:true});
-   addEventListener('scroll', pause, {passive:true});
-   const tick = () => {
-     const home = document.getElementById('p-home');
-     if (!home || !home.classList.contains('on') || document.hidden || scrollY >= 400 || Date.now() < pauseUntil) return;
-     const i = cards.findIndex(c => c.classList.contains('expanded'));
-     const nx = cards[(i + 1) % cards.length];
-     setEx(nx);
-     nx.classList.add('flipNow');
-     setTimeout(() => nx.classList.remove('flipNow'), 420);
-   };
-   const start = () => { if (!timer) timer = setInterval(tick, 3600); };
-   const stop = () => { clearInterval(timer); timer = 0; };
-   document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
-   start();
- }
 }
 
 const toastEl=document.createElement('div');toastEl.id='toast';document.body.append(toastEl);
