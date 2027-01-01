@@ -270,3 +270,4 @@ Repo ka suggested layout:
 - 2027-01-01: Footer sentence "Official BISE links open on bisesargodha.edu.pk." removed (Official Board Links tab is gone). Tested 1200px + 390px: no JS errors, no horizontal overflow.
 - 2027-01-01: Footer affiliation line replaced with "Aapki kamyabi, hamara mission" (board disclaimer remains on Board Updates page). Tested 1200px + 390px: no JS errors, no horizontal overflow.
 - 2027-01-01: Footer name changed to "Muhammad Usama Hanif (BS Mathematics + MS Mathematics)". Tested 1200px + 390px: no JS errors, no horizontal overflow.
+- 2027-01-01: Name changed everywhere on index.html: "Sir USama" -> "Muhammad Usama Hanif" (BS Mathematics + MS Mathematics on tuition page). Tested 1200px + 390px: no JS errors, no horizontal overflow.
