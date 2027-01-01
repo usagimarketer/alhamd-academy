@@ -939,6 +939,24 @@ body{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org
 .hc2 .toggle-icon{display:none!important}
 .hc2, .hc2.expanded{transform:none!important;cursor:default}
 @media(max-width:768px){.hg{grid-template-columns:1fr!important;gap:12px!important}.hc2{display:block!important;text-align:left!important;min-height:0!important;padding:14px!important}.hc2 h3{text-align:left;font-size:17px!important}.hc2 .ci{margin:0 0 8px!important}.hc2 .link-list{display:flex!important;flex-direction:column;gap:8px}.hc2 .lk{font-size:15px!important;text-align:left}}
+/* ===== 3D GLOSSY LOOK (desktop + mobile, CSS only, no blur, no images) ===== */
+:root body .hc2{position:relative;overflow:hidden;border-radius:22px!important;background:linear-gradient(165deg,#ffffff 0%,#fff8dc 100%)!important;border:1px solid rgba(217,161,0,.35)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -2px 0 rgba(217,161,0,.18),0 6px 0 #e9c35c,0 14px 24px rgba(120,80,0,.20)!important;transition:box-shadow .2s ease,border-color .2s ease}
+:root body .hc2::before{content:"";position:absolute;left:0;right:0;top:0;height:55%;border-radius:22px 22px 60% 60%/22px 22px 40% 40%;background:linear-gradient(180deg,rgba(255,255,255,.70) 0%,rgba(255,255,255,0) 100%);pointer-events:none;z-index:0}
+:root body .hc2>*{position:relative;z-index:1}
+:root body .hc2 h3{color:#2b1d00!important;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+:root body .hc2 .ci{background:linear-gradient(145deg,#fff6c7 0%,#f5b301 100%)!important;border:2px solid #fff!important;box-shadow:inset 0 2px 2px rgba(255,255,255,.8),0 5px 0 #c98f00,0 10px 16px rgba(120,80,0,.25)!important}
+:root body .hc2:hover{box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -2px 0 rgba(217,161,0,.18),0 8px 0 #e9c35c,0 22px 34px rgba(120,80,0,.28)!important;border-color:#f5b301!important}
+:root body .lk{position:relative;border-radius:14px!important;background:linear-gradient(180deg,#fffdf2 0%,#fff0b8 100%)!important;border:1px solid #e3b93f!important;border-left:1px solid #e3b93f!important;color:#3b2a00!important;font-weight:700!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.9),0 4px 0 #d9a100,0 8px 14px rgba(120,80,0,.16)!important}
+:root body .lk:hover{background:linear-gradient(180deg,#fff9d6 0%,#ffe680 100%)!important;color:#2b1d00!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.9),0 5px 0 #d9a100,0 10px 18px rgba(120,80,0,.22)!important}
+:root body .lk:active{transform:translateY(3px)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.9),0 1px 0 #d9a100!important}
+:root body .sub-card{border-radius:20px!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 6px 0 rgba(0,0,0,.18),0 12px 20px rgba(0,0,0,.18)!important}
+:root body .hero2{box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 8px 0 #0b1033,0 18px 30px rgba(46,16,101,.35)!important}
+@media(max-width:768px){
+ :root body .hc2{box-shadow:inset 0 2px 0 rgba(255,255,255,.95),0 4px 0 #e9c35c,0 8px 12px rgba(120,80,0,.14)!important}
+ :root body .hc2::before{height:45%}
+ :root body .lk{box-shadow:inset 0 2px 0 rgba(255,255,255,.9),0 3px 0 #d9a100,0 5px 8px rgba(120,80,0,.12)!important}
+ :root body .hero2{box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 5px 0 #0b1033,0 10px 16px rgba(46,16,101,.3)!important}
+}
 </style>
 </head>
 <body>
