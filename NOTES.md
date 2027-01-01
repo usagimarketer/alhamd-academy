@@ -265,3 +265,4 @@ Repo ka suggested layout:
 - 2026-12-31 TASK 60b: Class 8 Math Sub-Domain (iii): Exercise 2.18 added (New Drive link; Handwritten empty placeholder). Hub stats now 1 Domain · 2 Sub-Domain · 3 Exercise.
 2026-12-31 TASK 61 Wording '10th Class Admissions Open' -> '10 Class Test Series' (admission.html title/meta/H1/WhatsApp line, home CTA, SITE card). Text only.
 - 2027-01-01: NEW YEAR 2027 THEME - winter snow canvas + JS removed; new CSS-only theme block at end of <style> (midnight navy + gold, white cards, 2027 hero badge). Data/markup unchanged. Tested 1200px + 390px: no JS errors, no horizontal overflow, no backdrop-filter on mobile.
+- 2027-01-01: TASK 62 - Class 8 Math Sub-Domain (ii): Exercise 2.14 added (Handwritten + New Drive links). NEW badge added to 8th Class Notes tab (top menu, Notes card, 8th page heading, search). Tested 1200px + 390px: no JS errors, no horizontal overflow.
