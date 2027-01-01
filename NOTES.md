@@ -272,3 +272,4 @@ Repo ka suggested layout:
 - 2027-01-01: Footer name changed to "Muhammad Usama Hanif (BS Mathematics + MS Mathematics)". Tested 1200px + 390px: no JS errors, no horizontal overflow.
 - 2027-01-01: Name changed everywhere on index.html: "Sir USama" -> "Muhammad Usama Hanif" (BS Mathematics + MS Mathematics on tuition page). Tested 1200px + 390px: no JS errors, no horizontal overflow.
 - 2027-01-01: Results home card + top menu entry removed completely (SITE entry deleted; search index follows SITE). Board Updates Result filter untouched. Tested 1200px + 390px: no JS errors, no horizontal overflow.
+- 2027-01-01: Board Updates card removed completely (home card, top menu, search hook). Board Updates page code/data left in place but unreachable. Tested 1200px + 390px: no JS errors, no horizontal overflow.

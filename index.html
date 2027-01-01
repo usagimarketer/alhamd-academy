@@ -1642,7 +1642,6 @@ document.addEventListener('input', function(e) {
     for (const w of words) { const s = sWord(en, w); if (!s) return null; t += s; }
     return {text: en.text, action: en.action, score: t}; })
     .filter(Boolean);
-  BOARD_UPDATES.forEach(u => { const h = sNorm(u.title); let t = 0; for (const w of words) { if (!h.includes(w)) { t = 0; break; } t += 1; } if (t) results.push({text: 'Board Update — ' + u.title, action: () => openBoardUpdates(), score: t}); });
   Object.keys(DELETED).forEach(key => { const [c, sb] = key.split('|'), W = sb === 'Mathematics' ? 'Unit' : 'Chapter'; Object.keys(DELETED[key]).forEach(k => { const t = DELETED[key][k].title || '', isN = /^\d+$/.test(k); const h = sNorm(c + ' ' + sb + ' ' + (isN ? W + ' ' + k : '') + ' ' + t + ' deleted syllabus'); let sc = 0; for (const w of words) { if (!h.includes(w)) { sc = 0; break; } sc += 1; } if (sc) results.push({text: c + ' ' + sb + ' Deleted — ' + (!isN ? (t || k) : /^(Unit|Chapter)\b/i.test(t) ? t : W + ' ' + k + (t ? ' — ' + t : '')), action: () => openDeleted(c, sb), score: sc}); }); });
   results.sort((a, b) => b.score - a.score); results.length = Math.min(results.length, 8);
   SRES = results;
@@ -1819,7 +1818,6 @@ const SITE=[
   ['Direct Help on WhatsApp', () => window.open('https://wa.me/923040947667?text=Assalam%20o%20Alaikum%20Sir%2C%20mujhe%20abhi%20online%20tuition%20ke%20liye%20help%20chahiye','_blank','noopener')]
  ]},
  {t:'Smart Syllabus 2027', c:'#ef4444', k:'📑', l:[['9th Class Syllabus', () => window.open('https://drive.google.com/file/d/1Pyjevb4jM8RkniMj-XBjvL4_vrcTpJI6/view?usp=drive_link', '_blank')], ['10th Class Syllabus', () => window.open('https://drive.google.com/file/d/1iFzh0K2JFsb1PS7TG__JSCxO5oXv_0SF/view?usp=drive_link', '_blank')], ['11th Class Syllabus', () => window.open('https://drive.google.com/file/d/1mOB6A6Q0jyB3W3MXlP-56MmGxEurFBCz/view?usp=drive_link', '_blank')], ['12th Class Syllabus', () => window.open('https://drive.google.com/file/d/1C8ceE7veWo22Oy5vHMQjVNzZSIEmQFJd/view?usp=drivesdk', '_blank')]]},
- {t:'Board Updates', c:'#dc2626', k:'📢', l:[['BISE Sargodha — All Updates', () => openBoardUpdates()]]},
  {t:'Deleted Syllabus', c:'#ef4444', k:'📑', l:[['Physics 10th — Mark on Book', () => openDeleted('10th','Physics')], ['Mathematics 10th — Mark on Book', () => openDeleted('10th','Mathematics')]]},
  {t:'Pairing Schemes',c:'#9c27b0',k:'📋',l:CL('Class Pairing')},
  {t:'Model Papers', c:'#f59e0b', k:'📝', l:CL('Model Papers')},
