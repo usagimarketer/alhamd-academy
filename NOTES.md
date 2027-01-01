@@ -11,14 +11,14 @@ Last updated: 2026-11-10
 Ek single-file website (HTML + CSS + JS, sab ek hi file mein) jo **AlHamd Online Academy** ki hai.
 Is mein ek **Paper Maker** tool hai jis se MCQ aur long/short question papers print ke liye banaye jate hain.
 
-- Hosting: **GitHub repo -> Netlify** (auto deploy, jab bhi push ho site update hoti hai)
+- Hosting: **GitHub Pages** (`https://usagimarketer.github.io/alhamd-academy`). Jab bhi `main` par push hota hai, site auto update hoti hai. (Purane setup mein Netlify use hota tha; ab nahi.)
 - Koi framework ya build step nahi. Bas `index.html`.
 
 ## 2. Files
 
 | File | Kaam |
 |---|---|
-| `index.html` | **Live website.** Netlify yehi serve karta hai. Paper Maker access code se locked. |
+| `index.html` | **Live website.** GitHub Pages yehi serve karta hai. |
 | `website-ARTIFACT-claude-link.html` | Claude link wali copy (Claude account se request/manzoori wala lock). |
 | `website-standalone-no-lock.html` | Naya home page, bina kisi lock ke. |
 | `paper-backup.json` | Paper data: 15 MCQs, logo, settings. App ke **Restore** se wapas aata hai. |
@@ -74,7 +74,7 @@ Keys: `lang, lx, secs, inst, logo, logoSize, layout, mcq, det, style, font, ufon
 1. Change `index.html` mein karein
 2. Local mein browser mein khol kar check karein
 3. GitHub par commit + push
-4. Netlify khud deploy kar dega (Deploys tab mein status dekhein)
+4. GitHub Pages khud deploy kar dega (repo ke Actions / Deployments tab mein status dekhein)
 
 Repo ka suggested layout:
 ```
@@ -110,7 +110,7 @@ Repo ka suggested layout:
 - [x] Logo base64 se `images/logo.jpg` mein shift (index.html halki); SEO + og tags (GitHub Pages URL `https://usagimarketer.github.io/alhamd-academy`); `word-break` fix (2026-11-13)
 
 ## 8. Aage ka kaam (TODO)
-- [ ] Netlify project public hone ki tasdeeq (incognito mein test)
+- [x] (Obsolete: Netlify ab use nahi hota, site GitHub Pages par hai.)
 - [ ] Paper ke short aur long questions add karna (75 marks ka poora paper)
 - [ ] Notes, Text Books, Guess, Pairing, Past Papers pages mein title + link add/edit/delete ka option
 - [ ] Har kitab ke PDF links (`url`/`view`) aur cover images `BOOKS` mein bharna (abhi sirf 9th Mathematics ka hai); Tarjuma-tul-Quran ke entries bhi `BOOKS` mein hain (links khali)
@@ -279,3 +279,4 @@ Repo ka suggested layout:
 - 2027-01-01: Home card accordion turned OFF: auto-rotation (setInterval) and click toggle removed; all link lists always visible; toggle arrow hidden. Mobile shows cards in a single column. Tested 1200px + 390px: no JS errors, no horizontal overflow, 37/37 links visible, no class changes over time.
 - 2027-01-01: 3D glossy look added (CSS only): extruded gold shadows on cards, top gloss highlight, pill-style link buttons, lighter depth on mobile. No blur or new images on mobile. Tested 1200px + 390px: no JS errors, no horizontal overflow, 37/37 links visible.
 - 2027-01-01: Student Portal FAB pulse animation stopped (infinite -> none). Project rule: no infinite CSS animations. Tested 1200px + 390px: 0 infinite animations, no JS errors, no horizontal overflow.
+- 2027-01-01: Docs fixed: NOTES.md hosting now GitHub Pages (was wrongly Netlify); stale Netlify checklist item marked obsolete. No site code changed.
