@@ -1375,7 +1375,6 @@ function c8cnt(id,k){const m=id+k;if(C8M[m]==null){let n=0;try{n=+localStorage.g
 function c8bump(id,k){const n=c8cnt(id,k)+1;C8M[id+k]=n;try{localStorage.setItem('c8_'+id+'_'+k,n)}catch(e){}}
 function c8id(ex,t){const u=ex&&typeof ex==='object'?ex[t]:ex;return typeof u==='string'?dId(u):''}
 function c8om(ex){const g=t=>{const id=c8id(ex,t);return id?c8cnt(id,'o'):0};return '👁 New '+g('New')+' · Handwritten '+g('Handwritten')}
-function c8meta(card,ex,t){const id=c8id(ex,t);card.querySelector('.c8-meta').textContent='👁 '+(id?c8cnt(id,'v'):0)+' · ⬇ '+(id?c8cnt(id,'d'):0)}
 function countC8(){let d=0,s=0,e=0;const m=(NOTES['8th Class Notes']||{}).Mathematics||{};for(const a in m){d++;for(const b in m[a]){s++;e+=Object.keys(m[a][b]).length}}return {d,s,e}}
 function openNotes(p){
  let n=NOTES;for(const k of p)n=n[k];

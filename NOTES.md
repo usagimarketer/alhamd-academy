@@ -280,3 +280,4 @@ Repo ka suggested layout:
 - 2027-01-01: 3D glossy look added (CSS only): extruded gold shadows on cards, top gloss highlight, pill-style link buttons, lighter depth on mobile. No blur or new images on mobile. Tested 1200px + 390px: no JS errors, no horizontal overflow, 37/37 links visible.
 - 2027-01-01: Student Portal FAB pulse animation stopped (infinite -> none). Project rule: no infinite CSS animations. Tested 1200px + 390px: 0 infinite animations, no JS errors, no horizontal overflow.
 - 2027-01-01: Docs fixed: NOTES.md hosting now GitHub Pages (was wrongly Netlify); stale Netlify checklist item marked obsolete. No site code changed.
+- 2027-01-01: Dead function c8meta removed (no callers). .sidebar-wrap kept (used in markup, spacing). Tested 1200px + 390px: no JS errors, 8th Class notes page renders, no horizontal overflow.
