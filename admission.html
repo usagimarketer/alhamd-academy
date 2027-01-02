@@ -75,9 +75,14 @@ body{font-family:Lato,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 h1,h2{font-family:"Crimson Pro",Georgia,serif}
 .topbar{background:rgba(6,57,42,.96)}
 .badge,.btn-gold,.pop,#toast{color:#06392A}
+ /* ADM-GREEN: form fields in green (class-scoped to body.adm-green) */
+body.adm-green input[type=text],body.adm-green input[type=tel],body.adm-green input[type=email],body.adm-green select{background:#05271b;border-color:rgba(245,179,1,.45);color:#fff}
+body.adm-green input[type=text]::placeholder,body.adm-green input[type=tel]::placeholder,body.adm-green input[type=email]::placeholder{color:rgba(255,255,255,.45)}
+body.adm-green input[readonly]{background:#05271b;color:#f5b301}
+body.adm-green select option{background:#05271b;color:#fff}
 </style>
 </head>
-<body>
+<body class="adm-green">
 <div class="topbar"><div class="wrap"><a href="./index.html">← Back to AlHamd Academy</a></div></div>
 
 <main class="wrap">
