@@ -1001,9 +1001,45 @@ body.home-v2 .hc2.highlight-card{border-color:var(--v2-gold)!important;box-shado
  body.home-v2 .hc2{padding:16px!important}
  body.home-v2 .hc2 h3{font-size:20px!important}
 }
+/* ===== PHASE 2 (v2): base palette on ALL pages + Notes/Books pages ===== */
+body.v2{--v2-pr:#005136;--v2-pr2:#0F6B4A;--v2-gold:#FDBA45;--v2-gold-d:#7F5700;--v2-bg:#F8FAF9;--v2-ink:#191C1C;--v2-mu:#3F4943;--v2-ln:#BEC9C1;--v2-soft:#F2F4F3;--v2-chip:#DAE5DC;background:var(--v2-bg)!important;background-image:none!important;color:var(--v2-ink)!important;font-family:Lato,system-ui,sans-serif}
+body.v2 #site{background:none!important}
+body.v2 .top.dk{background:var(--v2-pr)!important;border-bottom:3px solid var(--v2-gold)!important}
+body.v2 .top.dk button{color:#fff!important}
+body.v2 .top.dk .hm.on{background:var(--v2-gold)!important;color:var(--v2-pr)!important}
+body.v2 .top.dk .hm.on svg{stroke:var(--v2-pr)!important}
+body.v2 #nb{font-family:Lato,system-ui,sans-serif}
+body.v2 #nb .card{background:#fff!important;border:1px solid var(--v2-ln)!important;border-top:3px solid var(--v2-gold)!important;border-radius:18px!important;box-shadow:0 1px 3px rgba(0,0,0,.06)!important;padding:22px!important}
+body.v2 #nb h1,body.v2 #nb h3{font-family:"Crimson Pro",Georgia,serif!important;color:var(--v2-ink)!important;font-weight:700!important}
+body.v2 #nb h3{font-size:26px!important}
+body.v2 #nb .nbc,body.v2 #nb .nbc .bcb,body.v2 #nb .bcb{color:var(--v2-pr)!important;font-size:14px!important}
+body.v2 #nb .c8-filter,body.v2 #nb input[type=search]{background:#fff!important;border:1px solid var(--v2-ln)!important;border-radius:999px!important;color:var(--v2-ink)!important}
+body.v2 #nb .c8-card{background:#fff!important;border:1px solid var(--v2-ln)!important;border-radius:16px!important;box-shadow:0 1px 2px rgba(0,0,0,.05)!important;color:var(--v2-ink)!important}
+body.v2 #nb .c8-card:hover{border-color:var(--v2-pr)!important}
+body.v2 #nb .c8-tx b{font-family:"Crimson Pro",Georgia,serif!important;font-size:19px!important;color:var(--v2-ink)!important}
+body.v2 #nb .c8-badge,body.v2 #nb .unit-num{background:var(--v2-pr)!important;color:#fff!important;border:0!important;box-shadow:none!important}
+body.v2 #nb .unit-num small{color:#fff!important}
+body.v2 #nb .c8-pill{background:var(--v2-chip)!important;color:var(--v2-pr)!important;border:0!important}
+body.v2 #nb .c8-pill.gold{background:#FFF1D6!important;color:var(--v2-gold-d)!important}
+body.v2 #nb .c8-btn-new{background:var(--v2-pr)!important;color:#fff!important;border:0!important;box-shadow:none!important}
+body.v2 #nb .c8-btn-hw{background:#FFF1D6!important;color:var(--v2-gold-d)!important;border:1px solid var(--v2-gold)!important;box-shadow:none!important}
+body.v2 #nb .c8-btn{border-radius:999px!important}
+body.v2 #nb .c8-meta,body.v2 #nb .c8-tx small{color:var(--v2-mu)!important}
+body.v2 #nb .unit-btn{background:#fff!important;color:var(--v2-ink)!important;border:1px solid var(--v2-ln)!important;border-left:4px solid var(--v2-pr)!important;border-radius:14px!important;box-shadow:0 1px 2px rgba(0,0,0,.05)!important}
+body.v2 #nb .unit-btn:hover{border-color:var(--v2-pr)!important;box-shadow:0 4px 12px rgba(0,81,54,.10)!important}
+body.v2 #nb .unit-name{color:var(--v2-ink)!important;font-family:"Crimson Pro",Georgia,serif!important;font-size:18px!important;font-weight:700!important}
+body.v2 #nb .unit-arrow{color:var(--v2-pr)!important}
+body.v2 #nb .sub-card{border-radius:16px!important}
+body.v2 #nb .lk{background:var(--v2-soft)!important;color:var(--v2-mu)!important;border:1px solid var(--v2-ln)!important;border-radius:999px!important;box-shadow:none!important}
+body.v2 #nb .lk:hover{background:var(--v2-chip)!important;color:var(--v2-pr)!important;border-color:var(--v2-pr)!important}
+body.v2 #nb .btn:not(.g):not(.r){background:var(--v2-gold)!important;color:#2b1c00!important;box-shadow:none!important}
+body.v2 #nb .c8-navbtn,body.v2 #nb .c8-wa{border-radius:999px!important}
+body.v2 #nb .c8-navbtn{background:#fff!important;color:var(--v2-pr)!important;border:1px solid var(--v2-ln)!important}
+body.v2 #nb .c8-wa{background:#25D366!important;color:#fff!important}
+body.v2 #nb .back-btn{background:var(--v2-gold)!important;color:#2b1c00!important;border:0!important}
 </style>
 </head>
-<body class="home-v2">
+<body class="home-v2 v2">
 <div class="top"></div>
 <main class="wide">
 <section class="pg on" id="p-home"></section>
