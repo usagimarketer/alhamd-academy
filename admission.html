@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Alhamd Online Academy | 10 Class Test Series</title>
 <meta name="description" content="10 Class Test Series at AlHamd Online Academy. First test free. Chapter-wise tests, exam-style papers and Smart Syllabus 2027.">
-<meta name="theme-color" content="#0A1A3A">
+<meta name="theme-color" content="#005136">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0A1A3A;--card:#0B1F4B;--gold:#F5B301;--gold2:#FFD24A;--line:#2b447c;--soft:#c5d0ea;--tx:#F4F7FF;--bad:#ff8a8a;--ok:#6ee7a8}
 *{box-sizing:border-box}
@@ -68,6 +69,64 @@ th{background:#07142f;color:var(--gold2)}
 dialog{background:var(--card);color:var(--tx);border:2px solid var(--gold);border-radius:16px;max-width:420px;width:calc(100% - 32px)}
 dialog::backdrop{background:rgba(0,0,0,.6)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* ===== v2 green + gold theme (appended; form logic and content unchanged) ===== */
+:root{--bg:#F8FAF9;--card:#FFFFFF;--gold:#FDBA45;--gold2:#F5A524;--line:#BEC9C1;--soft:#3F4943;--tx:#191C1C;--bad:#B42318;--ok:#005136}
+body{background:var(--bg)!important;background-image:none!important;color:var(--tx)!important;font-family:Lato,system-ui,sans-serif!important}
+.wrap{max-width:900px!important}
+.topbar{background:var(--v2-pr,#005136)!important;background:#005136!important;border-bottom:3px solid var(--gold)!important;box-shadow:0 2px 10px rgba(0,50,30,.16)!important}
+.topbar a{color:#fff!important}
+h1,h2,h3{font-family:"Crimson Pro",Georgia,serif!important;color:#005136!important;line-height:1.15!important}
+.hero{background:#fff!important;border:1px solid var(--line)!important;border-radius:20px!important;padding:28px!important;margin:18px 0!important;box-shadow:0 2px 8px rgba(0,50,30,.07)!important}
+.badge{background:linear-gradient(135deg,#FDE68A,var(--gold))!important;color:#2B1C00!important;border-radius:999px!important}
+.sub{color:var(--soft)!important;line-height:1.6!important}
+.btn{border-radius:12px!important;font-family:Lato,system-ui,sans-serif!important}
+.btn-gold{background:linear-gradient(135deg,#FDE68A,var(--gold))!important;color:#2B1C00!important;box-shadow:0 5px 14px rgba(245,165,36,.20)!important}
+.btn-gold:hover{background:linear-gradient(135deg,#FDE68A,#F5A524)!important}
+.btn-line{background:#fff!important;color:#005136!important;border:1px solid var(--line)!important}
+.btn-line:hover{background:#F2F4F3!important;border-color:#005136!important}
+.pk-grid{gap:14px!important}
+.pk{background:#fff!important;color:var(--tx)!important;border:1px solid var(--line)!important;border-radius:16px!important;box-shadow:0 1px 3px rgba(0,50,30,.05)!important}
+.pk:hover{border-color:#005136!important;box-shadow:0 5px 14px rgba(0,81,54,.10)!important}
+.pk[aria-pressed="true"]{border:2px solid #005136!important;background:#F2F8F4!important;box-shadow:0 0 0 3px rgba(0,81,54,.12)!important}
+.pk b{color:#191C1C!important}
+.pk .pr{color:#005136!important}
+.pk small{color:var(--soft)!important;line-height:1.5!important}
+.pk .mx{color:#7F5700!important}
+.pk .pop{background:var(--gold)!important;color:#2B1C00!important}
+form,.testbox,#success,details{background:#fff!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:0 1px 3px rgba(0,50,30,.05)!important}
+input[type=text],input[type=tel],input[type=email],select{background:#fff!important;color:var(--tx)!important;border:1px solid var(--line)!important;border-radius:12px!important}
+input:focus,select:focus,button:focus-visible,summary:focus-visible,.pk:focus-visible{outline:3px solid rgba(0,81,54,.22)!important;outline-offset:2px!important;border-color:#005136!important}
+label,.lbl{color:#191C1C!important}
+.opt,.hint{color:var(--soft)!important}
+.subs{gap:10px!important}
+.chk{background:#fff!important;color:#191C1C!important;border:1px solid var(--line)!important;border-radius:12px!important}
+.chk:has(input:checked){background:#F2F8F4!important;border-color:#005136!important}
+.chk input,.consent input{accent-color:#005136!important}
+.err{color:var(--bad)!important}
+#payBox{background:#F8FAF9!important;border:1px dashed #F5A524!important;border-radius:14px!important}
+.consent{color:#191C1C!important}
+#success{border:2px solid #005136!important}
+#success h2{color:#005136!important}
+.sid{background:#F2F8F4!important;border:1px dashed #005136!important;color:#005136!important}
+.sum{background:#F2F4F3!important;border:1px solid var(--line)!important;color:#191C1C!important}
+.testbox h2{margin-top:0!important}
+footer{color:var(--soft)!important}
+details summary{color:#005136!important}
+th{background:#005136!important;color:#fff!important}
+td{border-color:var(--line)!important}
+a{color:#005136!important}
+#toast{background:#005136!important;color:#fff!important}
+dialog{background:#fff!important;color:#191C1C!important;border:2px solid #005136!important}
+@media(max-width:600px){
+ .wrap{padding:0 12px!important}
+ .hero{padding:22px 18px!important;margin:12px 0!important;border-radius:16px!important}
+ h1{font-size:30px!important}
+ h2{font-size:24px!important}
+ form,.testbox,#success,details{padding:16px!important}
+ .pk-grid{grid-template-columns:1fr!important}
+ .acts .btn{flex:1 1 100%!important}
+ input[type=text],input[type=tel],input[type=email],select{font-size:16px!important}
+}
 </style>
 </head>
 <body>
