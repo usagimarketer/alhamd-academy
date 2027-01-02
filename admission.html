@@ -162,16 +162,6 @@ body.adm-green .subs .chk:has(input:checked){background:#0d5a3e;border-color:#f5
   </div>
  </section>
 
- <section aria-labelledby="th">
-  <h2 id="th">Take a Test</h2>
-  <div class="testbox">
-   <div class="row">
-    <div><label for="tSub">Subject</label><select id="tSub"><option value="">Choose subjects in the form first</option></select></div>
-    <div><label for="tCh">Chapter</label><select id="tCh"><option>Chapter 1</option><option>Chapter 2</option><option>Chapter 3</option><option>Full Book Paper</option></select></div>
-   </div>
-   <button class="btn btn-gold" id="startTest" type="button" style="margin-top:14px">Start Test</button>
-  </div>
- </section>
 
  <footer>
   <details>
@@ -220,18 +210,15 @@ body.adm-green .subs .chk:has(input:checked){background:#0d5a3e;border-color:#f5
   $('#payBox').style.display=pkg.price>0?'block':'none';
   $('#subMax').textContent='(choose 1 to '+pkg.max+')';
   const boxes=[...document.querySelectorAll('#subs input:checked')];boxes.slice(pkg.max).forEach(c=>c.checked=false);
-  syncTest();if(scroll)$('#fh').scrollIntoView({behavior:'smooth'})}
+  if(scroll)$('#fh').scrollIntoView({behavior:'smooth'})}
 
  /* subjects */
  const sb=$('#subs');SUBS.forEach(s=>{const l=document.createElement('label');l.className='chk';l.style.margin='0';
   l.innerHTML='<input type="checkbox" name="subjects"><span></span>';l.querySelector('input').value=s;l.querySelector('span').textContent=s;sb.append(l)});
  sb.addEventListener('change',e=>{const c=e.target;if(!pkg){c.checked=false;$('#e-package2').textContent='Please choose a package first.';return}
   const n=sb.querySelectorAll('input:checked').length;if(n>pkg.max){c.checked=false;toast('This package allows up to '+pkg.max+' subject'+(pkg.max>1?'s':'')+'.')}
-  $('#e-subjects').textContent='';syncTest()});
+  $('#e-subjects').textContent=''});
  const subjects=()=>[...sb.querySelectorAll('input:checked')].map(c=>c.value);
- function syncTest(){const t=$('#tSub'),s=subjects();t.innerHTML='';
-  if(!s.length){t.innerHTML='<option value="">Choose subjects in the form first</option>';return}
-  s.forEach(x=>{const o=document.createElement('option');o.textContent=x;t.append(o)})}
 
  /* helpers */
  const clean=v=>String(v||'').trim().replace(/\s+/g,' ');
@@ -295,13 +282,8 @@ body.adm-green .subs .chk:has(input:checked){background:#0d5a3e;border-color:#f5
  /* success actions */
  $('#copy').onclick=async()=>{if(!last)return;try{await navigator.clipboard.writeText(last.text);toast('Details copied')}catch(e){const t=document.createElement('textarea');t.value=last.text;document.body.append(t);t.select();try{document.execCommand('copy');toast('Details copied')}catch(x){alertBox('Copy failed. Please copy the details shown above.')}t.remove()}};
  $('#dl').onclick=()=>{if(!last)return;download('admission-'+last.d.id+'.json',JSON.stringify(last.d,null,2),'application/json')};
- $('#again').onclick=()=>{$('#form').reset();pkg=null;grid.querySelectorAll('.pk').forEach(b=>b.setAttribute('aria-pressed','false'));$('#pkShow').value='Not selected';$('#package').value='';$('#payBox').style.display='none';$('#subMax').textContent='(choose a package first)';syncTest();$('#success').style.display='none';$('#form').style.display='block';$('#packages').scrollIntoView({behavior:'smooth'})};
+ $('#again').onclick=()=>{$('#form').reset();pkg=null;grid.querySelectorAll('.pk').forEach(b=>b.setAttribute('aria-pressed','false'));$('#pkShow').value='Not selected';$('#package').value='';$('#payBox').style.display='none';$('#subMax').textContent='(choose a package first)';$('#success').style.display='none';$('#form').style.display='block';$('#packages').scrollIntoView({behavior:'smooth'})};
  function download(name,txt,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
-
- /* test */
- $('#startTest').onclick=()=>{const s=$('#tSub').value;if(!s){alertBox('Please choose your subjects in the admission form first.');return}
-  const id=last?last.d.id:(load().slice(-1)[0]||{}).id;
-  alertBox('Your '+s+' — '+$('#tCh').value+' test link will be shared on WhatsApp.'+(id?' Your Student ID: '+id+'.':' Please submit the admission form to get your Student ID.'))};
 
  /* admin */
  function render(){const a=load(),w=$('#tw');w.textContent='';if(!a.length){w.textContent='No saved entries on this device.';return}

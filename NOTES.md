@@ -292,3 +292,4 @@ Phase 3 (v2): Tuition + Tools (symbols/quad/calc/gpa/formula/unit/test-gen) + Bo
 - 2027-01-02: admission page: form inputs, selects and read-only package field changed from navy to green (class-scoped body.adm-green, CSS only). Tested 1280px + 390px: no JS errors, no horizontal overflow.
 - 2027-01-02: admission page: subject chips changed from navy to green (selected chip highlighted), class-scoped body.adm-green .subs .chk, CSS only. Tested 1280px + 390px: no JS errors, no horizontal overflow.
 - 2027-01-02: 10th Math Unit 02: Exercise 2.4 added (New Drive link, returned HTTP 200). Order: 2.1, 2.4, 2.6. Tested 1280px + 390px: no JS errors, no horizontal overflow, all three exercises listed.
+- 2027-01-02: admission page: "Take a Test" section removed (HTML + its JS: startTest handler, syncTest). Admin saved-entries box kept. Tested 1280px + 390px: no JS errors from page code, no horizontal overflow.
