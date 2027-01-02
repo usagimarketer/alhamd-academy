@@ -283,3 +283,4 @@ Repo ka suggested layout:
 - 2027-01-01: Dead function c8meta removed (no callers). .sidebar-wrap kept (used in markup, spacing). Tested 1200px + 390px: no JS errors, 8th Class notes page renders, no horizontal overflow.
 - 2027-01-01: 10th Class Mathematics notes: SNC replaced by PECTAA on exercise cards; header pills PECTAA + New Syllabus 2026-27 added (8th class unchanged). Tested 1200px + 390px: no JS errors, no horizontal overflow.
 - 2027-01-01: 10th Math Unit 02: Exercise 2.6 added (New Drive link). Tested 1200px + 390px: no JS errors, no horizontal overflow, 2.1 and 2.6 both show.
+- 2027-01-02: v2 redesign PHASE 1 (Home only, plain CSS, scoped to body.home-v2): green+gold palette, serif headings (Crimson Pro), white cards, pill links. Other pages unchanged. Added Crimson Pro + Lato fonts (display=swap). Tested 1280px + 390px: no JS errors, 37/37 links visible, no horizontal overflow.
