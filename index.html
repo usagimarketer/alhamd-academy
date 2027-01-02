@@ -1117,6 +1117,26 @@ body.v2 #nb .bk-cover{max-width:220px!important;margin:0 auto}
 body.v2 #nb .bk-meta{grid-template-columns:1fr 1fr!important}
 body.v2 .gpa-sum{grid-template-columns:1fr!important}
 }
+/* ===== PHASE 4: SIDEBAR LAYOUT (desktop >=1024px). Mobile unchanged. ===== */
+.sb-brand{display:none}
+@media(min-width:1024px){
+ body.v2 .top.dk{position:fixed!important;top:0;left:0;bottom:0;width:248px;height:100vh!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;overflow-y:auto!important;overflow-x:hidden!important;padding:16px 12px!important;gap:4px!important;border-bottom:0!important;border-right:3px solid var(--v2-gold)!important;z-index:50!important;white-space:normal!important;background:var(--v2-pr)!important;box-shadow:2px 0 12px rgba(0,40,25,.12)!important}
+ body.v2 .top.dk .sb-brand{display:flex!important;align-items:center;gap:10px;padding:4px 8px 16px;margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,.18)}
+ body.v2 .top.dk .sb-brand img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid var(--v2-gold);flex:none}
+ body.v2 .top.dk .sb-brand b{font-family:"Crimson Pro",Georgia,serif;font-size:21px;color:#fff;line-height:1.1}
+ body.v2 .top.dk button{width:100%!important;height:auto!important;min-height:44px;text-align:left!important;padding:10px 12px!important;border-radius:10px!important;font-size:15px!important;display:flex!important;align-items:center;justify-content:flex-start!important;flex:none}
+ body.v2 .top.dk .hm{width:100%!important;gap:10px;justify-content:flex-start!important;padding-left:12px!important}
+ body.v2 .top.dk .hm.on{background:var(--v2-gold)!important;color:var(--v2-pr)!important}
+ body.v2 .top.dk .hm.on svg{stroke:var(--v2-pr)!important}
+ body.v2 .top.dk button:not(.hm):hover{background:rgba(255,255,255,.12)!important}
+ body.v2 .top.dk span[style*="flex:1"], body.v2 .top.dk #sri, body.v2 .top.dk #srb{display:none!important}
+ body.v2 main{margin-left:272px!important;max-width:none!important;padding:24px 28px!important}
+ body.v2 main.wide{max-width:none!important}
+ body.v2 .dd{background:#fff!important;border:1px solid var(--v2-ln)!important}
+ body.v2 .dd button{color:var(--v2-ink)!important}
+ body.v2 .dd button:hover{background:var(--v2-chip)!important;color:var(--v2-pr)!important}
+ body.v2 #toast{bottom:28px}
+}
 </style>
 </head>
 <body class="home-v2 v2">
@@ -2022,10 +2042,10 @@ const ALL=SITE;
 function buildSite(){const top=$('.top');top.className='top dk';
  const ob=$('.brand');if(ob)ob.remove();
  const sv=p=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
- top.innerHTML=`<button class="hm on" id="hmb" title="Home">${sv(`<path d='M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10'/>`)}</button>`+NAV.map((c,i)=>`<button data-m="${i}">${c.t} ▾</button>`).join('')+`<span style="flex:1"></span><input id="sri" class="sri" placeholder="Search…" hidden><button id="srb" title="Search">${sv(`<circle cx='11' cy='11' r='7'/><path d='M21 21l-5-5'/>`)}</button>`;
+ top.innerHTML=`<div class="sb-brand"><img src="./images/logo.jpg" alt=""><b>AlHamd Academy</b></div><button class="hm on" id="hmb" title="Home">${sv(`<path d='M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10'/>`)}</button>`+NAV.map((c,i)=>`<button data-m="${i}">${c.t} ▾</button>`).join('')+`<span style="flex:1"></span><input id="sri" class="sri" placeholder="Search…" hidden><button id="srb" title="Search">${sv(`<circle cx='11' cy='11' r='7'/><path d='M21 21l-5-5'/>`)}</button>`;
  const od=document.querySelector('.dd');if(od)od.remove();
  const dd=document.createElement('div');dd.className='dd';dd.hidden=true;document.body.append(dd);
- top.querySelectorAll('[data-m]').forEach(b=>b.onclick=e=>{e.stopPropagation();const c=NAV[+b.dataset.m],r=b.getBoundingClientRect();dd.innerHTML='';c.l.forEach(([n,f])=>{const x=document.createElement('button');x.textContent=n;if(/Class Syllabus/.test(n)||n==='10th Class Notes'||n==='8th Class Notes'){const bg=document.createElement('span');bg.className='new-badge';bg.textContent='NEW';x.append(bg)}x.onclick=()=>{dd.hidden=true;f()};dd.append(x)});dd.style.left=Math.max(0,Math.min(r.left,innerWidth-200))+'px';dd.style.top=r.bottom+'px';dd.style.transformOrigin=(r.left+r.width/2<innerWidth/2?'0%':'100%')+' 0%';dd.hidden=false;dd.style.animation='none';void dd.offsetWidth;dd.style.animation='ddPop .18s ease-out'});
+ top.querySelectorAll('[data-m]').forEach(b=>b.onclick=e=>{e.stopPropagation();const c=NAV[+b.dataset.m],r=b.getBoundingClientRect();dd.innerHTML='';c.l.forEach(([n,f])=>{const x=document.createElement('button');x.textContent=n;if(/Class Syllabus/.test(n)||n==='10th Class Notes'||n==='8th Class Notes'){const bg=document.createElement('span');bg.className='new-badge';bg.textContent='NEW';x.append(bg)}x.onclick=()=>{dd.hidden=true;f()};dd.append(x)});const sbm=innerWidth>=1024;dd.style.left=(sbm?r.right+8:Math.max(0,Math.min(r.left,innerWidth-200)))+'px';dd.style.top=(sbm?r.top:r.bottom)+'px';dd.style.transformOrigin=(r.left+r.width/2<innerWidth/2?'0%':'100%')+' 0%';dd.hidden=false;dd.style.animation='none';void dd.offsetWidth;dd.style.animation='ddPop .18s ease-out'});
  document.addEventListener('click',()=>{dd.hidden=true});$('#hmb').onclick=()=>go('home');
  const si=$('#sri');$('#srb').onclick=e=>{e.stopPropagation();si.hidden=!si.hidden;if(!si.hidden)si.focus()};si.onclick=e=>e.stopPropagation();
  si.oninput=()=>{go('home');const q=si.value.trim().toLowerCase();document.querySelectorAll('#site .lk').forEach(b=>{b.style.display=(!q||b.textContent.toLowerCase().includes(q))?'':'none'});document.querySelectorAll('#site .hc2').forEach(c=>{c.style.display=(!q||[...c.querySelectorAll('.lk')].some(b=>b.style.display!=='none'))?'':'none'})};
